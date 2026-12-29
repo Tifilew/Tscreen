@@ -417,7 +417,7 @@
         <button data-close="cloudModal">✕</button>
       </div>
       <div class="cloud-field"><span>Project URL</span><input id="cloudUrlInput" type="text" placeholder="https://xxxx.supabase.co" /></div>
-      <div class="cloud-field"><span>Anon / Publishable Key</span><input id="cloudKeyInput" type="password" placeholder="eyJ..." /></div>
+      <div class="cloud-field"><span>Anon / Publishable Key</span><input id="cloudKeyInput" type="password" placeholder="sb_publishable_... или eyJ..." /></div>
       <div class="cloud-field"><span>Profile ID (ключ профиля для ПК и телефона)</span><input id="cloudProfileInput" type="text" placeholder="tifi-main" /></div>
       <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;cursor:pointer">
         <input id="cloudAutoSyncInput" type="checkbox" /> Автосинхронизация при изменениях
@@ -588,7 +588,7 @@
     function loadCachedCoins() { try { const r = JSON.parse(localStorage.getItem(COINS_CACHE_KEY) || "null"); if (!r?.items?.length || Date.now() - r.ts > 6 * 3600 * 1000) return null; return r.items; } catch { return null; } }
     function saveCachedCoins(items) { safeSetItem(COINS_CACHE_KEY, JSON.stringify({ ts: Date.now(), items })); }
 
-    // Supabase cloud config & sync
+    // Supabase cloud config & sync (supports both sb_publishable_... and legacy eyJ... JWT keys)
     let cloudTimer = null;
     function getCloudCfg() {
       try { return { url: "", key: "", profileId: "tifi-main", autoSync: true, ...(JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null") || {}) }; }
@@ -601,6 +601,12 @@
       if (!el) return;
       el.textContent = (cfg.url && cfg.key && cfg.profileId) ? "SB" : "OFF";
       el.style.color = (cfg.url && cfg.key && cfg.profileId) ? "var(--up)" : "var(--muted)";
+    }
+    function cloudHeaders(key, extra = {}) {
+      const cleanKey = String(key || "").trim();
+      const h = { apikey: cleanKey, ...extra };
+      if (cleanKey.startsWith("eyJ")) h.Authorization = `Bearer ${cleanKey}`;
+      return h;
     }
 
     function getSnapshot() {
@@ -634,7 +640,7 @@
       const { url, key, profileId } = getCloudCfg();
       if (!url || !key || !profileId) return false;
       const endpoint = `${url.replace(/\/+$/, "")}/rest/v1/screener_profiles?profile_id=eq.${encodeURIComponent(profileId)}&select=payload,updated_at`;
-      const res = await fetch(endpoint, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(7000) });
+      const res = await fetch(endpoint, { headers: cloudHeaders(key), signal: AbortSignal.timeout(7000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rows = await res.json();
       if (!rows?.[0]?.payload) { if (!quiet) toast("В Supabase пока нет записи для этого профиля"); return false; }
@@ -651,7 +657,7 @@
       const body = [{ profile_id: profileId, payload: getSnapshot(), updated_at: new Date().toISOString() }];
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        headers: cloudHeaders(key, { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }),
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(7000)
       });
