@@ -7,29 +7,93 @@
   <title>TifiScreener — TradingView Style Terminal</title>
   <style>
     :root, html[data-theme="dark"] {
-      --bg: #0b0e14; --panel: #131722; --panel-2: #1e222d; --border: #2a2e39;
-      --text: #d1d4dc; --muted: #787b86; --accent: #2962ff; --accent-ink: #ffffff;
-      --up: #26a69a; --down: #ef5350; --alert: #f59e0b; --grid: rgba(120, 123, 134, 0.14);
-      --overlay-bg: rgba(19, 23, 34, 0.92); --photo-bg: #0b0e14;
+      --bg: #0b0e14; --panel: #0e1117; --panel-2: #06070a; --border: #3a3f4b;
+      --text: #e5e7eb; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --up: #26a69a; --down: #ef5350; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.12);
+      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --overlay-bg: rgba(10, 12, 18, 0.92); --photo-bg: #0b0e14;
     }
     html[data-theme="light"] {
-      --bg: #f3f6fb; --panel: #ffffff; --panel-2: #f0f3fa; --border: #e0e3eb;
-      --text: #131722; --muted: #787b86; --accent: #2962ff; --accent-ink: #ffffff;
-      --up: #089981; --down: #f23645; --alert: #d97706; --grid: rgba(19, 23, 34, 0.08);
-      --overlay-bg: rgba(255, 255, 255, 0.95); --photo-bg: #f8fafc;
+      --bg: #11141a; --panel: #0b0d12; --panel-2: #050608; --border: #4b5563;
+      --text: #f3f4f6; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --up: #26a69a; --down: #ef5350; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
+      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.24);
+      --overlay-bg: rgba(10, 12, 18, 0.94); --photo-bg: #0b0e14;
     }
+    html[data-theme="oled"] {
+      --bg: #000000; --panel: #050608; --panel-2: #020304; --border: #374151;
+      --text: #f3f4f6; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --up: #10b981; --down: #f43f5e; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.1);
+      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --overlay-bg: rgba(4, 5, 8, 0.95); --photo-bg: #000000;
+    }
+    html[data-theme="midnight"] {
+      --bg: #071324; --panel: #080d16; --panel-2: #04060b; --border: #3b4b63;
+      --text: #e5e7eb; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --up: #2dd4bf; --down: #fb7185; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.12);
+      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --overlay-bg: rgba(8, 13, 22, 0.94); --photo-bg: #071324;
+    }
+    html[data-theme="nord"] {
+      --bg: #1b2028; --panel: #0c0f14; --panel-2: #050608; --border: #4c566a;
+      --text: #eceff4; --muted: #9aa5b8; --accent: #6b7280; --accent-ink: #ffffff;
+      --up: #a3be8c; --down: #bf616a; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
+      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --overlay-bg: rgba(12, 15, 20, 0.95); --photo-bg: #1b2028;
+    }
+    html[data-theme="emerald"] {
+      --bg: #06130e; --panel: #070e0b; --panel-2: #040705; --border: #3b5248;
+      --text: #e5e7eb; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --up: #34d399; --down: #f87171; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
+      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --overlay-bg: rgba(7, 14, 11, 0.94); --photo-bg: #06130e;
+    }
+    html[data-theme="sunset"] {
+      --bg: #180d14; --panel: #0d080c; --panel-2: #050305; --border: #524650;
+      --text: #f3f4f6; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --up: #4ade80; --down: #fb7185; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
+      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --overlay-bg: rgba(13, 8, 12, 0.94); --photo-bg: #180d14;
+    }
+
+    @keyframes waveSheen {
+      0% { background-position: 0% 50%; border-color: #6b7280; }
+      50% { background-position: 100% 50%; border-color: #ffffff; }
+      100% { background-position: 0% 50%; border-color: #6b7280; }
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, sans-serif; overflow: hidden; }
     .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
-    button, input, select { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 4px; height: 28px; padding: 0 7px; font-size: 11px; cursor: pointer; white-space: nowrap; }
-    button:hover { background: #2a2e39; color: #fff; }
-    html[data-theme="light"] button:hover { background: #e6e9f0; color: #131722; }
-    input[type="text"], input[type="number"], input[type="password"] { cursor: text; }
-    input[type="color"] { width: 28px; height: 24px; padding: 1px; border-radius: 4px; }
-    button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
-    button.active { background: rgba(41, 98, 255, 0.18); border-color: var(--accent); color: #fff; }
-    html[data-theme="light"] button.active { color: var(--accent); }
-    button.danger { border-color: rgba(239, 83, 80, 0.55); color: #ff8a88; }
+
+    button, input, select, a.nav-link-btn {
+      background: #050608;
+      color: #f3f4f6;
+      border: 1px solid #4b5563;
+      border-radius: 4px;
+      height: 28px;
+      padding: 0 7px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    button:hover, select:hover, a.nav-link-btn:hover {
+      background: linear-gradient(115deg, #050608 0%, #2b303a 28%, #9ca3af 48%, #ffffff 52%, #374151 74%, #050608 100%);
+      background-size: 260% 260%;
+      animation: waveSheen 2.2s ease-in-out infinite;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45), 0 0 12px rgba(209, 213, 219, 0.28);
+    }
+    input[type="text"], input[type="number"], input[type="password"] { cursor: text; background: #050608; }
+    input[type="color"] { width: 28px; height: 24px; padding: 1px; border-radius: 4px; background: #050608; }
+    button.primary { background: #050608; color: #ffffff; border-color: #9ca3af; font-weight: 600; }
+    button.active { background: #090b10; border-color: #d1d5db; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(156, 163, 175, 0.45); }
+    button.danger { background: #050608; border-color: #6b7280; color: #e5e7eb; }
     .up { color: var(--up); } .down { color: var(--down); }
 
     .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; }
@@ -38,13 +102,11 @@
     .top-left { overflow-x: auto; scrollbar-width: none; }
     .top-left::-webkit-scrollbar { display: none; }
     .top-right { flex-shrink: 0; }
-    .brand { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12px; margin-right: 4px; color: #fff; flex-shrink: 0; }
-    html[data-theme="light"] .brand { color: #131722; }
-    .brand-badge { background: var(--accent); color: #fff; padding: 2px 5px; border-radius: 4px; font-size: 10px; }
-    .nav-btn { background: transparent; border-color: transparent; color: var(--muted); padding: 0 7px; height: 26px; font-size: 11px; font-weight: 500; flex-shrink: 0; }
-    .nav-btn.active { background: var(--panel-2); border-color: var(--border); color: #fff; }
-    html[data-theme="light"] .nav-btn.active { color: #131722; }
-    .pill { font-size: 10px; padding: 1px 5px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .brand { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12px; margin-right: 4px; color: var(--text); flex-shrink: 0; }
+    .brand-badge { background: #050608; color: #ffffff; border: 1px solid #9ca3af; padding: 2px 5px; border-radius: 4px; font-size: 10px; }
+    .nav-btn, a.nav-link-btn { background: #050608; border-color: #374151; color: #d1d5db; padding: 0 7px; height: 26px; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+    .nav-btn.active { background: #0a0d12; border-color: #e5e7eb; color: #ffffff; }
+    .pill { font-size: 10px; padding: 1px 5px; border-radius: 999px; border: 1px solid #4b5563; background: #050608; color: #d1d5db; }
     .dot-live { width: 6px; height: 6px; border-radius: 999px; background: var(--up); display: inline-block; }
 
     .subbar { min-height: 36px; padding: 2px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; z-index: 25; position: relative; }
@@ -53,33 +115,33 @@
     .sub-group.scroll-left::-webkit-scrollbar { display: none; }
     .sub-group.actions-right { flex-shrink: 0; }
     .sub-sep { width: 1px; height: 16px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
-    .tf-btn { height: 24px; padding: 0 6px; font-size: 11px; background: transparent; border-color: transparent; color: var(--muted); flex-shrink: 0; }
-    .tf-btn.active { background: rgba(41, 98, 255, 0.2); color: #5b8cff; border-color: rgba(41, 98, 255, 0.45); font-weight: 600; }
-    .tf-pencil { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; font-size: 11px; color: var(--muted); background: transparent; border-color: transparent; flex-shrink: 0; }
+    .tf-btn { height: 24px; padding: 0 6px; font-size: 11px; background: #050608; border-color: #374151; color: #d1d5db; flex-shrink: 0; }
+    .tf-btn.active { background: #0b0e14; color: #ffffff; border-color: #ffffff; font-weight: 600; }
+    .tf-pencil { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; font-size: 11px; color: #e5e7eb; background: #050608; border-color: #374151; flex-shrink: 0; }
 
     #tfPickerPopover { position: fixed; top: 80px; left: 190px; z-index: 45; width: 236px; display: none; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 11px; }
     #tfPickerPopover.open { display: flex; }
     .tf-grid-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .tf-pick-item { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; background: var(--panel-2); }
-    .tf-pick-item.fav { border-color: var(--accent); color: #fff; font-weight: 600; }
+    .tf-pick-item { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px; border: 1px solid #4b5563; border-radius: 4px; cursor: pointer; background: #050608; }
+    .tf-pick-item.fav { border-color: #ffffff; color: #ffffff; font-weight: 600; }
 
     .workspace { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; }
     .tool-rail { width: 44px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 6px 0 12px; gap: 1px; overflow-y: auto; scrollbar-width: none; z-index: 25; }
     .tool-rail::-webkit-scrollbar { display: none; }
     .tool-row { position: relative; width: 44px; height: 32px; display: flex; align-items: center; justify-content: center; }
-    .tool-btn { width: 34px; height: 30px; padding: 0; display: grid; place-items: center; background: transparent; border: none; border-radius: 4px; color: #b2b5be; }
-    .tool-btn.active { background: rgba(41, 98, 255, 0.2); color: #5b8cff; }
+    .tool-btn { width: 34px; height: 30px; padding: 0; display: grid; place-items: center; background: #050608; border: 1px solid #374151; border-radius: 4px; color: #d1d5db; }
+    .tool-btn.active { background: #0b0e14; border-color: #ffffff; color: #ffffff; }
     .tool-star { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); font-size: 8px; color: var(--muted); cursor: pointer; opacity: 0; }
     .tool-row:hover .tool-star, .tool-star.fav { opacity: 0.9; }
-    .tool-star.fav { color: var(--alert); opacity: 1; }
+    .tool-star.fav { color: #ffffff; opacity: 1; }
     .tool-sep { width: 26px; height: 1px; background: var(--border); margin: 4px 0; flex-shrink: 0; }
 
     #favToolbar { position: fixed; left: 58px; top: 92px; z-index: 38; display: none; align-items: center; gap: 2px; padding: 3px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); user-select: none; touch-action: none; }
     #favToolbar.open { display: flex; }
     .fav-grip { cursor: grab; color: var(--muted); padding: 0 4px; font-size: 11px; touch-action: none; }
-    .fav-grip:active { cursor: grabbing; color: #fff; }
-    .fav-tool-btn { width: 28px; height: 26px; padding: 0; display: grid; place-items: center; background: transparent; border: none; border-radius: 4px; color: #b2b5be; }
-    .fav-tool-btn.active { background: rgba(41, 98, 255, 0.22); color: #5b8cff; }
+    .fav-grip:active { cursor: grabbing; color: var(--text); }
+    .fav-tool-btn { width: 28px; height: 26px; padding: 0; display: grid; place-items: center; background: #050608; border: 1px solid #374151; border-radius: 4px; color: #d1d5db; }
+    .fav-tool-btn.active { background: #0b0e14; border-color: #ffffff; color: #ffffff; }
 
     .stage { flex: 1; position: relative; min-width: 0; display: flex; flex-direction: column; }
     .ohlc-strip { position: absolute; left: 10px; top: 8px; z-index: 12; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 4px; padding: 4px 9px; font-size: 11px; max-width: calc(100% - 110px); pointer-events: none; }
@@ -99,7 +161,7 @@
       #tradeWindow { width: calc(100vw - 54px); left: 46px !important; right: auto !important; }
     }
 
-    #landingPage { position: fixed; inset: 0; z-index: 110; display: none; overflow-y: auto; background: radial-gradient(circle at 15% 10%, rgba(41,98,255,0.22), transparent 42%), var(--bg); }
+    #landingPage { position: fixed; inset: 0; z-index: 110; display: none; overflow-y: auto; background: radial-gradient(circle at 15% 10%, rgba(156,163,175,0.18), transparent 42%), var(--bg); }
     #landingPage.open { display: block; }
     .lp-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; display: flex; flex-direction: column; gap: 36px; }
     .lp-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
@@ -117,36 +179,53 @@
     #gridMode { display: none; position: absolute; inset: 0; z-index: 16; background: var(--bg); padding: 10px; gap: 10px; overflow: auto; align-content: start; }
     #gridMode.open { display: grid; }
     .grid-filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
-    .grid-card { background: var(--panel); border: 1.5px solid var(--border); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-height: 230px; }
-    .grid-card.selected { border-color: var(--accent); }
-    .grid-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; flex-wrap: wrap; }
-    .grid-card canvas { width: 100%; flex: 1; min-height: 150px; border-radius: 4px; background: var(--bg); cursor: crosshair; touch-action: none; }
-    .fav-dot { width: 13px; height: 13px; border-radius: 999px; border: 1px solid var(--border); padding: 0; opacity: 0.45; }
-    .fav-dot.active { opacity: 1; outline: 2px solid var(--text); }
+    .grid-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 280px; background: var(--panel); border: 1px dashed #6b7280; border-radius: 10px; padding: 24px; text-align: center; }
+    .grid-card {
+      background: var(--panel);
+      border: 1.5px solid #4b5563;
+      border-radius: 6px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 170px;
+      transition: border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .grid-card:hover {
+      background: linear-gradient(125deg, #0b0e14 0%, #1d222b 32%, #9ca3af 50%, #ffffff 53%, #262c36 74%, #0b0e14 100%);
+      background-size: 280% 280%;
+      animation: waveSheen 2.6s ease-in-out infinite;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 18px rgba(156, 163, 175, 0.25);
+    }
+    .grid-card.selected { border-color: #ffffff; }
+    .grid-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10px; flex-wrap: wrap; background: #050608; padding: 4px 6px; border-radius: 4px; border: 1px solid #374151; }
+    .grid-tf-sel { height: 20px; padding: 0 4px; font-size: 10px; background: #050608; border-color: #6b7280; color: #ffffff; }
+    .grid-card canvas { width: 100%; flex: 1; min-height: 110px; border-radius: 4px; background: var(--bg); cursor: crosshair; touch-action: none; }
+    .grid-card canvas.grabbing { cursor: grabbing; }
+    .fav-dot { width: 12px; height: 12px; border-radius: 999px; border: 1px solid #9ca3af; padding: 0; opacity: 0.5; }
+    .fav-dot.active { opacity: 1; outline: 2px solid #ffffff; }
 
-    #objToolbar { position: fixed; left: 58px; bottom: 18px; z-index: 36; display: none; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; font-size: 11px; cursor: grab; user-select: none; touch-action: none; }
+    #objToolbar { position: fixed; left: 58px; bottom: 18px; z-index: 36; display: none; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); border: 1px solid #9ca3af; border-radius: 6px; font-size: 11px; cursor: grab; user-select: none; touch-action: none; }
     #objToolbar.open { display: flex; }
     #objToolbar:active { cursor: grabbing; }
 
-    #chartSettingsModal .modal-box, #cloudModal .modal-box { width: min(540px, 100%); }
+    #chartSettingsModal .modal-box { width: min(540px, 100%); }
     .tv-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
     .tv-sec { display: none; flex-direction: column; gap: 10px; font-size: 12px; }
     .tv-sec.active { display: flex; }
     .tv-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 8px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; }
     .tv-colors { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .cloud-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; margin-bottom: 10px; }
-    .cloud-field input { height: 32px; font-size: 12px; }
 
     #objectsDrawer { position: absolute; right: 0; top: 0; bottom: 0; width: 268px; z-index: 24; display: none; flex-direction: column; background: var(--panel); border-left: 1px solid var(--border); }
     #objectsDrawer.open { display: flex; }
-    .obj-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 12px; cursor: pointer; }
-    .obj-item.active { background: var(--panel-2); border-left: 3px solid var(--accent); }
+    .obj-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 12px; cursor: pointer; background: #050608; }
+    .obj-item.active { background: #0b0e14; border-left: 3px solid #ffffff; }
 
     #plusAlertBtn { position: absolute; right: 86px; z-index: 15; width: 24px; height: 24px; padding: 0; border-radius: 999px; font-weight: 700; display: none; place-items: center; }
-    #alertConfig { position: absolute; right: 118px; top: 52px; z-index: 28; width: 270px; display: none; flex-direction: column; gap: 9px; padding: 12px; background: var(--panel); border: 1px solid var(--alert); border-radius: 8px; font-size: 12px; }
+    #alertConfig { position: absolute; right: 118px; top: 52px; z-index: 28; width: 270px; display: none; flex-direction: column; gap: 9px; padding: 12px; background: var(--panel); border: 1px solid #9ca3af; border-radius: 8px; font-size: 12px; }
     #alertConfig.open { display: flex; }
 
-    #tradeWindow { position: absolute; right: 24px; top: 60px; z-index: 35; width: 350px; max-width: 92vw; max-height: 84vh; background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; display: none; flex-direction: column; overflow: hidden; }
+    #tradeWindow { position: absolute; right: 24px; top: 60px; z-index: 35; width: 350px; max-width: 92vw; max-height: 84vh; background: var(--panel); border: 1px solid #9ca3af; border-radius: 8px; display: none; flex-direction: column; overflow: hidden; }
     #tradeWindow.open { display: flex; }
     #tradeWindow.collapsed { height: 38px !important; }
     .tw-head { height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; background: var(--panel-2); border-bottom: 1px solid var(--border); cursor: grab; user-select: none; font-size: 12px; font-weight: 600; }
@@ -159,14 +238,14 @@
     #replayBar.open { display: flex; }
 
     .coins-drawer { width: 0; overflow: hidden; transition: width 0.16s ease; background: var(--panel); border-left: 0 solid var(--border); display: flex; flex-direction: column; }
-    .coins-drawer.open { width: 382px; border-left-width: 1px; }
+    .coins-drawer.open { width: 392px; border-left-width: 1px; }
     .dr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 10px 0; }
     .dr-tab { height: 28px; font-size: 12px; }
-    .coin-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 12px; cursor: pointer; }
-    .coin-row:hover { background: var(--panel-2); }
+    .coin-row { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 6px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 12px; cursor: pointer; background: #050608; }
+    .coin-row:hover { background: #0e1218; }
     .flag-group { display: inline-flex; align-items: center; gap: 3px; }
 
-    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-bg.open { display: flex; }
     .modal-box { width: min(980px, 100%); max-height: 90vh; overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
     .modal-box.photo-wide { width: min(1180px, 100%); }
@@ -175,16 +254,16 @@
     th { color: var(--muted); background: var(--panel-2); }
     .shot-thumb { width: 112px; height: 62px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; display: block; }
     .alert-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; background: var(--panel-2); font-size: 12px; flex-wrap: wrap; }
-    .alert-row.triggered { border-color: var(--alert); }
+    .alert-row.triggered { border-color: #ffffff; }
 
     #savingOverlay { position: fixed; inset: 0; z-index: 120; background: var(--overlay-bg); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; backdrop-filter: blur(4px); }
     #savingOverlay.open { display: flex; }
-    .spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 999px; animation: spin 0.8s linear infinite; }
+    .spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: #ffffff; border-radius: 999px; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     #toasts { position: fixed; right: 12px; bottom: 52px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
-    .toast { background: var(--panel); border: 1px solid var(--alert); border-left: 4px solid var(--alert); border-radius: 6px; padding: 10px 12px; font-size: 12px; cursor: pointer; }
-    .toast.trade-hit { border-color: var(--accent); border-left-color: var(--accent); }
+    .toast { background: #050608; border: 1px solid #9ca3af; border-left: 4px solid #ffffff; border-radius: 6px; padding: 10px 12px; font-size: 12px; cursor: pointer; }
+    .toast.trade-hit { border-color: #ffffff; border-left-color: #ffffff; }
   </style>
 </head>
 <body>
@@ -193,16 +272,17 @@
       <header class="lp-nav">
         <div class="brand" style="margin:0;font-size:16px"><span class="brand-badge">TV</span><span>TifiScreener</span></div>
         <div style="display:flex;gap:8px;align-items:center">
-          <button id="landingThemeBtn" style="height:30px">Тема: Dark</button>
+          <select id="landingThemeSel" style="height:30px"></select>
+          <a class="nav-link-btn" href="https://tifilew.github.io/Tradely/" target="_blank" rel="noopener noreferrer" style="height:30px">Tradely</a>
           <button id="landingGridBtn" style="height:30px">Скринер</button>
           <button id="landingEnterBtn" class="primary" style="height:30px">Открыть терминал</button>
         </div>
       </header>
       <div class="lp-hero">
         <div>
-          <span class="pill">Bybit &amp; OKX · Supabase Sync · GitHub Pages</span>
-          <h1 class="lp-h1">Камера как в TradingView и облачный синк</h1>
-          <p class="lp-lead">Свободный сдвиг вправо без обрезки свечей, инвертированный вертикальный сдвиг, pinch-to-zoom и сохранение профиля в Supabase + JSON-бэкапы.</p>
+          <span class="pill">Bybit &amp; OKX · LocalStorage · JSON Backup</span>
+          <h1 class="lp-h1">Горизонтальный луч по ПКМ и 3-круговые позиции</h1>
+          <p class="lp-lead">ПКМ ставит строго горизонтальный луч вправо, все линии по умолчанию белые, Long/Short — 3 круга (SL / Вход / TP), скринер до 6×6.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button id="heroEnterBtn" class="primary" style="height:36px;padding:0 16px">Запустить график</button>
             <button id="heroGridBtn" style="height:36px;padding:0 16px">Открыть скринер</button>
@@ -218,8 +298,8 @@
       </div>
       <div class="lp-grid">
         <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Фильтр бирж</h3><p style="margin:0;color:var(--muted);font-size:13px">Bybit — только Bybit, OKX — только OKX.</p></div>
-        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Supabase БД</h3><p style="margin:0;color:var(--muted);font-size:13px">Синхронизация настроек, алертов, рисунков и сделок.</p></div>
-        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">GitHub Pages</h3><p style="margin:0;color:var(--muted);font-size:13px">Один index.html, ключи хранятся локально в браузере.</p></div>
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Скринер до 6×6</h3><p style="margin:0;color:var(--muted);font-size:13px">Пустой по умолчанию — добавляйте монеты из правого списка.</p></div>
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Локальные бэкапы</h3><p style="margin:0;color:var(--muted);font-size:13px">Автосохранение в браузере и экспорт/импорт JSON.</p></div>
       </div>
     </div>
   </section>
@@ -235,6 +315,7 @@
         <button class="nav-btn" id="openTradesBtn">История <span id="tradeCount" class="pill">0</span></button>
         <button class="nav-btn" id="openObjectsBtn">Объекты <span id="objCount" class="pill">0</span></button>
         <button class="nav-btn" id="openConstructorBtn">Сетка</button>
+        <a class="nav-link-btn" href="https://tifilew.github.io/Tradely/" target="_blank" rel="noopener noreferrer" title="Дневник трейдера Tradely">Tradely</a>
       </div>
       <div class="top-right">
         <span class="pill" style="display:inline-flex;align-items:center;gap:4px"><span id="feedDot" class="dot-live"></span><span id="feedLabel">ALL WS</span></span>
@@ -242,11 +323,10 @@
         <select id="feedSourceSel"><option value="ALL" selected>Все</option><option value="BYBIT">Bybit</option><option value="OKX">OKX</option></select>
         <button id="refreshCoinsBtn">↻ Пары</button>
         <button id="reconnectWsBtn">↻ WS</button>
-        <button id="openCloudBtn">Облако <span id="cloudStatusDot" class="pill">OFF</span></button>
+        <select id="themeSel" title="Тема оформления"></select>
         <button id="exportJsonBtn">Экспорт</button>
         <button id="importJsonBtn">Импорт</button>
         <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none" />
-        <button id="themeToggleBtn">☀/☾</button>
         <button id="manualSaveBtn" class="primary">Сохр.</button>
       </div>
     </header>
@@ -312,8 +392,8 @@
 
         <div id="objToolbar">
           <span id="objKindLabel" class="mono pill">OBJ</span>
-          <label>Линия <input id="objColor" type="color" value="#2962ff" style="width:20px;height:20px;padding:0;border:none;background:none" /></label>
-          <label id="objFillWrap">Заливка <input id="objFill" type="color" value="#2962ff" style="width:20px;height:20px;padding:0;border:none;background:none" /></label>
+          <label>Линия <input id="objColor" type="color" value="#ffffff" style="width:20px;height:20px;padding:0;border:none;background:none" /></label>
+          <label id="objFillWrap">Заливка <input id="objFill" type="color" value="#9ca3af" style="width:20px;height:20px;padding:0;border:none;background:none" /></label>
           <select id="objStyle" style="height:22px"><option value="solid">Линия</option><option value="dashed">Пунктир</option></select>
           <button id="objDelete" class="danger" style="height:22px">Удалить</button>
         </div>
@@ -345,7 +425,7 @@
             <div class="tw-tabs"><button id="sideLong" class="active" style="border-color:var(--up)">LONG</button><button id="sideShort" style="border-color:var(--down)">SHORT</button></div>
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);background:var(--panel-2);padding:7px 9px;border-radius:6px;border:1px solid var(--border)">
               <span class="mono">Цена: <strong id="twLivePrice" style="color:var(--text)">—</strong></span>
-              <span class="mono">Вход: <strong id="twEntryLabel" style="color:#5b8cff">—</strong></span>
+              <span class="mono">Вход: <strong id="twEntryLabel" style="color:#ffffff">—</strong></span>
             </div>
             <button id="twEnterMarketBtn" class="primary" style="height:32px">Зайти в сделку по текущей цене</button>
             <div class="tw-row">
@@ -412,28 +492,6 @@
 
   <div id="savingOverlay"><div class="spinner"></div><div style="font-weight:600">Сохранение...</div></div>
 
-  <div id="cloudModal" class="modal-bg">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <strong>Облачная база (Supabase)</strong>
-        <button data-close="cloudModal">✕</button>
-      </div>
-      <div class="cloud-field"><span>Project URL</span><input id="cloudUrlInput" type="text" placeholder="https://xxxx.supabase.co" /></div>
-      <div class="cloud-field"><span>Anon / Publishable Key</span><input id="cloudKeyInput" type="password" placeholder="sb_publishable_... или eyJ..." /></div>
-      <div class="cloud-field"><span>Profile ID (ключ профиля для ПК и телефона)</span><input id="cloudProfileInput" type="text" placeholder="tifi-main" /></div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;cursor:pointer">
-        <input id="cloudAutoSyncInput" type="checkbox" /> Автосинхронизация при изменениях
-      </label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between">
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button id="cloudPullBtn">Загрузить из БД</button>
-          <button id="cloudPushBtn" class="primary">Выгрузить в БД</button>
-        </div>
-        <button id="cloudSaveCfgBtn">Сохранить ключи</button>
-      </div>
-    </div>
-  </div>
-
   <div id="chartSettingsModal" class="modal-bg">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -452,11 +510,11 @@
         <div class="tv-row"><span>Цвет линии</span><input id="tvLineColor" type="color" /></div>
       </div>
       <div id="tvTabIndicators" class="tv-sec">
-        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgEma" type="checkbox" checked /> EMA</label><div class="tv-colors"><input id="tvEmaLen" type="number" min="2" max="200" value="21" style="width:68px" /><input id="tvEmaColor" type="color" /></div></div>
-        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgVol" type="checkbox" checked /> Объёмы</label><span class="pill">Авто</span></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgEma" type="checkbox" /> EMA (выкл по умолч.)</label><div class="tv-colors"><input id="tvEmaLen" type="number" min="2" max="200" value="21" style="width:68px" /><input id="tvEmaColor" type="color" /></div></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgVol" type="checkbox" checked /> Объёмы (Volume)</label><span class="pill">Активен</span></div>
       </div>
       <div id="tvTabCanvas" class="tv-sec">
-        <div class="tv-row"><span>Тема</span><select id="cfgTheme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+        <div class="tv-row"><span>Тема</span><select id="cfgTheme"></select></div>
         <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgGrid" type="checkbox" checked /> Сетка</label><input id="tvGridColor" type="color" /></div>
         <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgMagnet" type="checkbox" /> Магнит OHLC</label></div>
         <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgAuto" type="checkbox" checked /> Авто-масштаб цены</label></div>
@@ -492,15 +550,33 @@
     </div>
   </div>
 
-  <div id="constructorModal" class="modal-bg"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>Конструктор сетки</strong><button data-close="constructorModal">✕</button></div><div style="display:flex;gap:12px;flex-wrap:wrap"><select id="gridCols"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select id="gridRows"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><button id="applyGridBtn" class="primary">Применить</button></div></div></div>
+  <div id="constructorModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>Конструктор сетки (до 6×6)</strong><button data-close="constructorModal">✕</button></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <label>Колонки <select id="gridCols"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+        <label>Строки <select id="gridRows"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+        <button id="applyGridBtn" class="primary">Применить</button>
+      </div>
+    </div>
+  </div>
+
   <div id="photoModal" class="modal-bg"><div class="modal-box photo-wide"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong id="photoTitle">Карточка сделки</strong><button data-close="photoModal">✕</button></div><canvas id="photoCanvas" width="1120" height="620" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)"></canvas><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px"><button id="dlPhotoBtn" class="primary">Скачать PNG</button></div></div></div>
   <div id="toasts"></div>
 
   <script>
-    const LS_KEY = "tifiscreener_tv_v20";
+    const LS_KEY = "tifiscreener_tv_v23";
     const COINS_CACHE_KEY = "tifiscreener_coins_cache_v3";
-    const CLOUD_CFG_KEY = "tifiscreener_cloud_cfg_v1";
-    const FAV_COLORS = ["#ef4444", "#22c55e", "#2962ff", "#f59e0b", "#a855f7"];
+    const FAV_COLORS = ["#ef4444", "#22c55e", "#9ca3af", "#f59e0b", "#a855f7"];
+    const THEMES = [
+      { id: "dark", label: "Dark" },
+      { id: "light", label: "Light" },
+      { id: "oled", label: "OLED Black" },
+      { id: "midnight", label: "Midnight" },
+      { id: "nord", label: "Nord" },
+      { id: "emerald", label: "Emerald" },
+      { id: "sunset", label: "Sunset" }
+    ];
     const ALL_TFS = [
       { id: "1s", label: "1с", sec: 1 }, { id: "5s", label: "5с", sec: 5 }, { id: "15s", label: "15с", sec: 15 },
       { id: "1m", label: "1м", sec: 60 }, { id: "5m", label: "5м", sec: 300 }, { id: "15m", label: "15м", sec: 900 },
@@ -514,32 +590,34 @@
     const TOOLS = [
       { id: "cursor", label: "Курсор", t: "Перекрестие / камера", p: "M12 4v16M4 12h16M12 8a4 4 0 100 8 4 4 0 000-8z", sep: true },
       { id: "trend", label: "Тренд", t: "Тренд", p: "M5 19L19 5" },
+      { id: "ray", label: "Луч", t: "Горизонтальный луч вправо (также ПКМ)", p: "M4 12h16M16 8l4 4-4 4" },
       { id: "hline", label: "Гориз", t: "Горизонтальная", p: "M3 12h18" },
       { id: "vline", label: "Верт", t: "Вертикальная", p: "M12 3v18" },
       { id: "channel", label: "Канал", t: "Канал", p: "M4 15L18 5M6 20L20 10", sep: true },
       { id: "fib", label: "Фибо", t: "Фибо", p: "M4 6h16M4 10.5h16M4 14.5h16M4 19h16" },
       { id: "rect", label: "Зона", t: "Зона", p: "M4 6h16v12H4z" },
-      { id: "longpos", label: "Long", t: "Long", p: "M4 12h16M4 6h16M4 18h16M12 6v12" },
-      { id: "shortpos", label: "Short", t: "Short", p: "M4 12h16M4 6h16M4 18h16M12 6v12" },
+      { id: "longpos", label: "Long", t: "Long (3 круга: SL / Вход / TP)", p: "M12 5a2 2 0 100 4 2 2 0 000-4zm0 5a2 2 0 100 4 2 2 0 000-4zm0 5a2 2 0 100 4 2 2 0 000-4z" },
+      { id: "shortpos", label: "Short", t: "Short (3 круга: TP / Вход / SL)", p: "M12 5a2 2 0 100 4 2 2 0 000-4zm0 5a2 2 0 100 4 2 2 0 000-4zm0 5a2 2 0 100 4 2 2 0 000-4z" },
       { id: "ruler", label: "Линейка", t: "Линейка", p: "M3 8h18v8H3z", sep: true },
       { id: "trash", label: "Очист", t: "Очистить", p: "M5 7h14M9 7V5h6v2m-7 0l1 12h6l1-12" }
     ];
     const TV_DEFAULTS = {
       chartType: "candles", upBody: "#26a69a", upBorder: "#26a69a", upWick: "#26a69a",
       downBody: "#ef5350", downBorder: "#ef5350", downWick: "#ef5350",
-      lineColor: "#2962ff", emaLen: 21, emaColor: "#2962ff", gridColor: "#2a2e39", countdown: true
+      lineColor: "#ffffff", emaLen: 21, emaColor: "#ffffff", gridColor: "#ffffff", countdown: true
     };
 
     let coins = DEFAULT_COINS.map(c => ({ ...c }));
     const state = {
       theme: "dark", skipLanding: false, mode: "chart", marketFilter: "ALL", quoteFilter: "USDT",
       drawerTab: "all", drawerFlagFilter: "", grid: { cols: 2, rows: 2 }, selectedGridSlot: 0, gridFavFilter: "",
+      gridSlots: [], gridInitialized: true,
       active: coins[0], tf: "5m", favTfs: ["1m", "5m", "15m", "1h", "4h"], precision: "auto", entryManual: false,
-      slotTfs: {}, slotViews: {}, favs: {}, favTools: ["trend", "hline", "fib", "rect", "longpos", "shortpos", "ruler"],
+      slotTfs: {}, slotViews: {}, favs: {}, favTools: ["trend", "ray", "hline", "fib", "rect", "longpos", "shortpos", "ruler"],
       showFavToolbar: true, feedSource: "ALL", tool: "cursor", selectedId: null, magnet: false,
-      showVol: true, showEma: true, showGrid: true, autoPrice: true, tv: { ...TV_DEFAULTS },
+      showVol: true, showEma: false, showGrid: true, autoPrice: true, tv: { ...TV_DEFAULTS },
       barSpacing: 9, offsetBars: 0, priceMul: 1, pricePan: 0,
-      crosshair: null, activeAxisTag: null, hoverAlertId: null, plusTimer: null, drag: null, draft: null, shiftMeasure: null,
+      crosshair: null, alertPreviewPrice: null, hoverAlertId: null, drag: null, draft: null, shiftMeasure: null,
       series: {}, drawings: {}, alerts: [], trades: [], activePositions: [],
       order: { kind: "MARKET", side: "LONG", lev: 20, inf: false },
       replay: { active: false, playing: false, index: null, speed: 1 }
@@ -549,7 +627,7 @@
     const keyOf = (c) => `${c.ex}:${c.mkt}:${c.sym}`;
     const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const hexToRgba = (hex, alpha) => {
-      const h = (hex || "#2962ff").replace("#", "");
+      const h = (hex || "#9ca3af").replace("#", "");
       const n = parseInt(h.length === 3 ? h.split("").map(x => x + x).join("") : h, 16);
       return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, alpha))})`;
     };
@@ -590,31 +668,12 @@
     function loadCachedCoins() { try { const r = JSON.parse(localStorage.getItem(COINS_CACHE_KEY) || "null"); if (!r?.items?.length || Date.now() - r.ts > 6 * 3600 * 1000) return null; return r.items; } catch { return null; } }
     function saveCachedCoins(items) { safeSetItem(COINS_CACHE_KEY, JSON.stringify({ ts: Date.now(), items })); }
 
-    let cloudTimer = null;
-    function getCloudCfg() {
-      try { return { url: "", key: "", profileId: "tifi-main", autoSync: true, ...(JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null") || {}) }; }
-      catch { return { url: "", key: "", profileId: "tifi-main", autoSync: true }; }
-    }
-    function setCloudCfg(cfg) { safeSetItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); updateCloudBadge(); }
-    function updateCloudBadge() {
-      const cfg = getCloudCfg();
-      const el = $("cloudStatusDot");
-      if (!el) return;
-      el.textContent = (cfg.url && cfg.key && cfg.profileId) ? "SB" : "OFF";
-      el.style.color = (cfg.url && cfg.key && cfg.profileId) ? "var(--up)" : "var(--muted)";
-    }
-    function cloudHeaders(key, extra = {}) {
-      const cleanKey = String(key || "").trim();
-      const h = { apikey: cleanKey, ...extra };
-      if (cleanKey.startsWith("eyJ")) h.Authorization = `Bearer ${cleanKey}`;
-      return h;
-    }
-
     function getSnapshot() {
       const leanTrades = state.trades.slice(0, 50).map(({ shot, ...rest }) => rest);
       return {
         theme: state.theme, skipLanding: state.skipLanding, mode: state.mode, marketFilter: state.marketFilter, quoteFilter: state.quoteFilter,
         drawerTab: state.drawerTab, drawerFlagFilter: state.drawerFlagFilter, grid: state.grid, gridFavFilter: state.gridFavFilter,
+        gridSlots: state.gridSlots, gridInitialized: true,
         customCoins: coins.filter(c => c.custom), activeKey: keyOf(state.active), tf: state.tf, favTfs: state.favTfs, precision: state.precision,
         favTools: state.favTools, showFavToolbar: state.showFavToolbar, feedSource: state.feedSource, slotTfs: state.slotTfs, slotViews: state.slotViews, favs: state.favs,
         cfg: { showVol: state.showVol, showEma: state.showEma, showGrid: state.showGrid, magnet: state.magnet, autoPrice: state.autoPrice },
@@ -624,53 +683,35 @@
     function applySnapshot(r) {
       if (!r) return;
       Object.assign(state, r);
+      state.gridSlots = Array.isArray(r.gridSlots) ? r.gridSlots : [];
+      state.gridInitialized = true;
+      state.grid = {
+        cols: Math.max(1, Math.min(6, Number(r.grid?.cols || 2))),
+        rows: Math.max(1, Math.min(6, Number(r.grid?.rows || 2)))
+      };
       state.tv = { ...TV_DEFAULTS, ...(r.tv || {}) };
-      if (r.cfg) { state.showVol = r.cfg.showVol; state.showEma = r.cfg.showEma; state.showGrid = r.cfg.showGrid; state.magnet = r.cfg.magnet; state.autoPrice = r.cfg.autoPrice; }
+      if (r.cfg) { state.showVol = r.cfg.showVol ?? true; state.showEma = r.cfg.showEma ?? false; state.showGrid = r.cfg.showGrid ?? true; state.magnet = Boolean(r.cfg.magnet); state.autoPrice = r.cfg.autoPrice ?? true; }
       const custom = Array.isArray(r.customCoins) ? r.customCoins : [], base = loadCachedCoins() || DEFAULT_COINS, map = new Map();
       [...custom, ...base].forEach(c => map.set(keyOf(c), { quote: detectQuote(c.sym), ...c }));
       coins = Array.from(map.values());
       state.active = coins.find(c => keyOf(c) === r.activeKey) || coins[0];
     }
-    function saveAll(syncCloud = true) {
-      safeSetItem(LS_KEY, JSON.stringify(getSnapshot()));
-      if (syncCloud) scheduleCloudPush();
-    }
+    function saveAll() { safeSetItem(LS_KEY, JSON.stringify(getSnapshot())); }
     function loadAll() { try { const r = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (r) applySnapshot(r); else { const c = loadCachedCoins(); if (c) { coins = c; state.active = coins[0]; } } } catch {} }
 
-    async function cloudPull(quiet = false) {
-      const { url, key, profileId } = getCloudCfg();
-      if (!url || !key || !profileId) return false;
-      const endpoint = `${url.replace(/\/+$/, "")}/rest/v1/screener_profiles?profile_id=eq.${encodeURIComponent(profileId)}&select=payload,updated_at`;
-      const res = await fetch(endpoint, { headers: cloudHeaders(key), signal: AbortSignal.timeout(7000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const rows = await res.json();
-      if (!rows?.[0]?.payload) { if (!quiet) toast("В Supabase пока нет записи для этого профиля"); return false; }
-      applySnapshot(rows[0].payload);
-      saveAll(false);
-      applyTheme(state.theme); syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar(); renderAlerts(); renderTrades(); syncMode();
-      if (!quiet) toast("Загружено из Supabase");
-      return true;
+    function populateThemeSelects() {
+      const html = THEMES.map(t => `<option value="${t.id}">${t.label}</option>`).join("");
+      $("themeSel").innerHTML = html;
+      $("cfgTheme").innerHTML = html;
+      $("landingThemeSel").innerHTML = html;
     }
-    async function cloudPush(showToast = false) {
-      const { url, key, profileId } = getCloudCfg();
-      if (!url || !key || !profileId) return false;
-      const endpoint = `${url.replace(/\/+$/, "")}/rest/v1/screener_profiles?on_conflict=profile_id`;
-      const body = [{ profile_id: profileId, payload: getSnapshot(), updated_at: new Date().toISOString() }];
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: cloudHeaders(key, { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }),
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(7000)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      if (showToast) toast("Сохранено в Supabase");
-      return true;
-    }
-    function scheduleCloudPush() {
-      const cfg = getCloudCfg();
-      if (!cfg.autoSync || !cfg.url || !cfg.key || !cfg.profileId) return;
-      clearTimeout(cloudTimer);
-      cloudTimer = setTimeout(() => cloudPush(false).catch(() => {}), 1500);
+    function applyTheme(t) {
+      state.theme = THEMES.some(x => x.id === t) ? t : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      $("themeSel").value = state.theme;
+      $("cfgTheme").value = state.theme;
+      $("landingThemeSel").value = state.theme;
+      syncMode();
     }
 
     function syncTvControls() {
@@ -703,8 +744,8 @@
       });
     }
     function renderLandingBars() { const h = [36, 48, 42, 60, 74, 65, 88, 70, 58, 82, 96, 84, 72, 92, 110, 102]; $("lpBars").innerHTML = h.map((v, i) => `<div class="lp-bar" style="height:${v}%;background:${i === 0 || v >= h[i - 1] ? "var(--up)" : "var(--down)"}"></div>`).join(""); }
-    function showSaveOverlay(ms = 350) { saveAll(false); cloudPush(true).catch(() => toast("Локально сохранено (облако недоступно)")); $("savingOverlay").classList.add("open"); setTimeout(() => $("savingOverlay").classList.remove("open"), ms); }
-    window.addEventListener("beforeunload", () => saveAll(false));
+    function showSaveOverlay(ms = 300) { saveAll(); $("savingOverlay").classList.add("open"); setTimeout(() => $("savingOverlay").classList.remove("open"), ms); toast("Сохранено локально"); }
+    window.addEventListener("beforeunload", () => saveAll());
 
     function playSound1s() {
       try { const Ctx = window.AudioContext || window.webkitAudioContext, ctx = new Ctx(), osc = ctx.createOscillator(), g = ctx.createGain(); osc.type = "sawtooth"; osc.frequency.setValueAtTime(880, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.5); g.gain.setValueAtTime(0.25, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1); osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 1); } catch {}
@@ -712,7 +753,7 @@
     function toast(msg, fn, cls = "") {
       const el = document.createElement("div"); el.className = `toast ${cls}`; el.textContent = msg;
       if (fn) el.onclick = () => { fn(); el.remove(); };
-      $("toasts").appendChild(el); setTimeout(() => el.remove(), 8000);
+      $("toasts").appendChild(el); setTimeout(() => el.remove(), 4500);
     }
 
     function ensureSeries(coin) {
@@ -736,13 +777,39 @@
       const t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / len2));
       return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
     }
+
+    function getPositionCircles(o, vt, isLong) {
+      const x1 = vt.xOf(o.i1), y1 = vt.yOf(o.p1);
+      const rawY2 = vt.yOf(o.p2);
+      const dist = Math.max(24, Math.abs(rawY2 - y1));
+      const yEntry = y1;
+      const yTp = isLong ? y1 - dist : y1 + dist;
+      const ySl = isLong ? y1 + dist : y1 - dist;
+      const xCircle = Math.max(28, Math.min(vt.plotW - 28, x1));
+      return { xCircle, ySl, yEntry, yTp };
+    }
+
     function hitTestObject(o, x, y, vt) {
       const x1 = vt.xOf(o.i1), y1 = vt.yOf(o.p1), x2 = vt.xOf(o.i2), y2 = vt.yOf(o.p2);
+      if (o.type === "ray") {
+        if (x >= x1 - 12 && x <= vt.plotW && Math.abs(y - y1) <= 10) return "move";
+        return null;
+      }
+      if (o.type === "longpos" || o.type === "shortpos") {
+        const c = getPositionCircles(o, vt, o.type === "longpos");
+        if (Math.hypot(x - c.xCircle, y - c.ySl) <= 14) return "sl";
+        if (Math.hypot(x - c.xCircle, y - c.yEntry) <= 14) return "move";
+        if (Math.hypot(x - c.xCircle, y - c.yTp) <= 14) return "tp";
+        return null;
+      }
       if (Math.hypot(x - x1, y - y1) <= 14) return "p1";
       if (Math.hypot(x - x2, y - y2) <= 14) return "p2";
       if (o.type === "hline") return Math.abs(y - y1) <= 11 ? "move" : null;
       if (o.type === "vline") return Math.abs(x - x1) <= 11 ? "move" : null;
-      if (["rect","ruler","fib","longpos","shortpos"].includes(o.type)) { const left = Math.min(x1, x2), right = Math.max(x1, x2), top = Math.min(y1, y2), bot = Math.max(y1, y2); return (x >= left - 6 && x <= right + 6 && y >= top - 6 && y <= bot + 6) ? "move" : null; }
+      if (["rect","ruler","fib"].includes(o.type)) {
+        const left = Math.min(x1, x2), right = Math.max(x1, x2), top = Math.min(y1, y2), bot = Math.max(y1, y2);
+        return (x >= left - 6 && x <= right + 6 && y >= top - 6 && y <= bot + 6) ? "move" : null;
+      }
       return distToSeg(x, y, x1, y1, x2, y2) <= 11 ? "move" : null;
     }
 
@@ -756,7 +823,7 @@
     }
 
     function getTransformFor(coin, w, h, view) {
-      const axisW = w < 520 ? 58 : 76, axisH = 24, plotW = Math.max(40, w - axisW), plotH = Math.max(40, h - axisH);
+      const axisW = w < 520 ? 54 : 74, axisH = 22, plotW = Math.max(30, w - axisW), plotH = Math.max(30, h - axisH);
       const full = ensureSeries(coin);
       const arr = (coin === state.active && state.replay.active && state.replay.index != null) ? full.slice(0, state.replay.index) : full;
       clampView(view, arr.length);
@@ -790,7 +857,7 @@
       const style = state.tv.chartType || "candles";
       const bw = Math.max(1.5, vt.spacing * (isMini ? 0.65 : 0.72));
       if (style === "line") {
-        ctx.strokeStyle = state.tv.lineColor || "#2962ff";
+        ctx.strokeStyle = state.tv.lineColor || "#ffffff";
         ctx.lineWidth = isMini ? 1.4 : 2;
         ctx.beginPath();
         vt.slice.forEach((b, i) => {
@@ -839,25 +906,38 @@
       if (pos) { if (tpL) pos.tp = Number(tpL.p1); if (slL) pos.sl = Number(slL.p1); if (inL) pos.entry = Number(inL.p1); }
     }
 
-    function drawPositionBox(ctx, d, x1, y1, x2, y2, isLong, isMini) {
-      const left = Math.min(x1, x2), width = Math.max(isMini ? 48 : 110, Math.abs(x2 - x1));
-      const entryP = d.p1, spanP = Math.abs(d.p2 - d.p1) || Math.max(entryP * 0.01, 1);
-      const targetP = isLong ? entryP + spanP : Math.max(0.000001, entryP - spanP);
-      const stopP = isLong ? Math.max(0.000001, entryP - spanP * 0.5) : entryP + spanP * 0.5;
-      const yEntry = y1, yTarget = isLong ? Math.min(y1, y2) : Math.max(y1, y2);
-      const yStop = isLong ? Math.max(y1, y2 + Math.abs(y2 - y1) * 0.5) : Math.min(y1, y2 - Math.abs(y2 - y1) * 0.5);
-      ctx.fillStyle = "rgba(38, 166, 154, 0.22)"; ctx.fillRect(left, Math.min(yEntry, yTarget), width, Math.abs(yTarget - yEntry));
-      ctx.fillStyle = "rgba(239, 83, 80, 0.22)"; ctx.fillRect(left, Math.min(yEntry, yStop), width, Math.abs(yStop - yEntry));
+    function drawPositionCircles(ctx, d, vt, isLong, isSel, isMini) {
+      const c = getPositionCircles(d, vt, isLong);
+      const rCircle = isMini ? 6 : 8;
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(c.xCircle, c.ySl);
+      ctx.lineTo(c.xCircle, c.yTp);
+      ctx.stroke();
       ctx.setLineDash([]);
-      ctx.strokeStyle = "#26a69a"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(left, yTarget); ctx.lineTo(left + width, yTarget); ctx.stroke();
-      ctx.strokeStyle = "#ef5350"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(left, yStop); ctx.lineTo(left + width, yStop); ctx.stroke();
-      ctx.strokeStyle = "#d1d4dc"; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(left, yEntry); ctx.lineTo(left + width, yEntry); ctx.stroke();
-      if (!isMini) {
-        const tpPct = Math.abs((targetP - entryP) / (entryP || 1)) * 100, slPct = Math.abs((entryP - stopP) / (entryP || 1)) * 100, rr = slPct > 0 ? (tpPct / slPct).toFixed(2) : "—";
-        ctx.fillStyle = "#131722"; ctx.fillRect(left, yEntry - 11, 164, 22);
-        ctx.strokeStyle = isLong ? "#26a69a" : "#ef5350"; ctx.lineWidth = 1; ctx.strokeRect(left, yEntry - 11, 164, 22);
-        ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(`${isLong ? "LONG" : "SHORT"} · R:R ${rr} · +${tpPct.toFixed(2)}%`, left + 6, yEntry + 4);
-      }
+
+      const drawNode = (y, fill, border, label) => {
+        ctx.beginPath();
+        ctx.arc(c.xCircle, y, rCircle, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.lineWidth = isSel ? 2.6 : 1.8;
+        ctx.strokeStyle = border;
+        ctx.stroke();
+        if (!isMini) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "10px monospace";
+          ctx.fillText(label, c.xCircle + rCircle + 6, y + 3);
+        }
+      };
+
+      drawNode(c.ySl, "#ef5350", "#ffffff", "SL");
+      drawNode(c.yEntry, "#ffffff", "#0b0e14", isLong ? "LONG ENTRY" : "SHORT ENTRY");
+      drawNode(c.yTp, "#26a69a", "#ffffff", "TP");
+      ctx.restore();
     }
 
     function drawObjects(ctx, coin, vt, isMini = false) {
@@ -865,17 +945,25 @@
       list.forEach(d => {
         const x1 = vt.xOf(d.i1), y1 = vt.yOf(d.p1), x2 = vt.xOf(d.i2), y2 = vt.yOf(d.p2);
         const isSel = d.id === state.selectedId && coin === state.active;
-        ctx.save(); ctx.strokeStyle = d.color || "#2962ff"; ctx.fillStyle = d.color || "#2962ff"; ctx.lineWidth = isSel ? 2.6 : 1.8;
+        const strokeCol = d.color || "#ffffff";
+        ctx.save(); ctx.strokeStyle = strokeCol; ctx.fillStyle = strokeCol; ctx.lineWidth = isSel ? 2.6 : 1.8;
         if (d.style === "dashed") ctx.setLineDash([6, 4]);
-        if (d.type === "hline") { ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(vt.plotW, y1); ctx.stroke(); if (d.role) { ctx.setLineDash([]); ctx.font = "10px monospace"; ctx.fillText(`${d.role} ${fmtPrice(d.p1)}`, 8, y1 - 4); } }
+        if (d.type === "ray") {
+          const rx = Math.max(0, Math.min(vt.plotW, x1));
+          ctx.beginPath(); ctx.moveTo(rx, y1); ctx.lineTo(vt.plotW, y1); ctx.stroke();
+          ctx.setLineDash([]); ctx.beginPath(); ctx.arc(rx, y1, isSel ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
+        } else if (d.type === "hline") { ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(vt.plotW, y1); ctx.stroke(); if (d.role) { ctx.setLineDash([]); ctx.font = "10px monospace"; ctx.fillText(`${d.role} ${fmtPrice(d.p1)}`, 8, y1 - 4); } }
         else if (d.type === "vline") { ctx.beginPath(); ctx.moveTo(x1, 0); ctx.lineTo(x1, vt.plotH); ctx.stroke(); }
         else if (d.type === "channel") { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.moveTo(x1, y1 + 48); ctx.lineTo(x2, y2 + 48); ctx.stroke(); }
         else if (d.type === "fib") { [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1].forEach(lv => { const fy = y1 + (y2 - y1) * lv; ctx.beginPath(); ctx.moveTo(Math.min(x1, x2), fy); ctx.lineTo(Math.max(x1, x2, x1 + 120), fy); ctx.stroke(); }); }
-        else if (d.type === "rect") { ctx.fillStyle = hexToRgba(d.fillColor || d.color || "#2962ff", 0.18); ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); }
-        else if (d.type === "longpos" || d.type === "shortpos") drawPositionBox(ctx, d, x1, y1, x2, y2, d.type === "longpos", isMini);
-        else if (d.type === "ruler") { ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.font = "11px monospace"; ctx.fillText(`${(((d.p2 - d.p1) / (d.p1 || 1)) * 100).toFixed(2)}%`, x1 + 4, y1 - 4); }
+        else if (d.type === "rect") { ctx.fillStyle = hexToRgba(d.fillColor || "#9ca3af", 0.22); ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); }
+        else if (d.type === "longpos" || d.type === "shortpos") drawPositionCircles(ctx, d, vt, d.type === "longpos", isSel, isMini);
+        else if (d.type === "ruler") { ctx.fillStyle = hexToRgba("#9ca3af", 0.16); ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.font = "11px monospace"; ctx.fillText(`${(((d.p2 - d.p1) / (d.p1 || 1)) * 100).toFixed(2)}%`, x1 + 4, y1 - 4); }
         else { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
-        if (isSel) { ctx.setLineDash([]); ctx.fillStyle = cssVar("--panel"); [[x1, y1], [x2, y2]].forEach(([hx, hy]) => { ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }); }
+        if (isSel && d.type !== "ray" && d.type !== "longpos" && d.type !== "shortpos") {
+          ctx.setLineDash([]); ctx.fillStyle = cssVar("--panel");
+          [[x1, y1], [x2, y2]].forEach(([hx, hy]) => { ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+        }
         ctx.restore();
       });
     }
@@ -883,7 +971,7 @@
     function drawEma(ctx, vt) {
       if (!state.showEma || !vt.arr.length) return;
       const len = Math.max(2, Math.min(200, Number(state.tv.emaLen || 21))), k = 2 / (len + 1);
-      ctx.strokeStyle = state.tv.emaColor || "#2962ff"; ctx.lineWidth = 1.4; ctx.beginPath();
+      ctx.strokeStyle = state.tv.emaColor || "#ffffff"; ctx.lineWidth = 1.4; ctx.beginPath();
       let ema = vt.arr[0].c, on = false;
       for (let i = 0; i < vt.arr.length; i++) {
         ema = i === 0 ? vt.arr[i].c : vt.arr[i].c * k + ema * (1 - k);
@@ -896,9 +984,9 @@
       const o = getDraws().find(x => x.id === state.selectedId);
       if (!o) { $("objToolbar").classList.remove("open"); return; }
       $("objToolbar").classList.add("open"); $("objKindLabel").textContent = (o.role || o.type).toUpperCase();
-      $("objColor").value = o.color || "#2962ff"; $("objStyle").value = o.style || "solid";
+      $("objColor").value = o.color || "#ffffff"; $("objStyle").value = o.style || "solid";
       $("objFillWrap").style.display = o.type === "rect" ? "inline-flex" : "none";
-      $("objFill").value = o.fillColor || o.color || "#2962ff";
+      $("objFill").value = o.fillColor || "#9ca3af";
     }
     function renderObjectsDrawer() {
       const list = getDraws(); $("objCount").textContent = String(list.length);
@@ -915,28 +1003,41 @@
       const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
       const vt = getTransformFor(state.active, r.width, r.height, state);
       ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
-      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#2a2e39", 0.55); for (let i = 0; i <= 6; i++) { const y = (vt.plotH / 6) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vt.plotW, y); ctx.stroke(); } }
+      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.16); for (let i = 0; i <= 6; i++) { const y = (vt.plotH / 6) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vt.plotW, y); ctx.stroke(); } }
       if (state.showVol && vt.slice.length) { const maxV = Math.max(...vt.slice.map(x => x.v), 1); vt.slice.forEach((c, i) => { const vh = (c.v / maxV) * (vt.plotH * 0.16); ctx.fillStyle = c.c >= c.o ? hexToRgba(state.tv.upBody, 0.32) : hexToRgba(state.tv.downBody, 0.32); ctx.fillRect(vt.xOf(vt.start + i) - vt.spacing * 0.35, vt.plotH - vh, vt.spacing * 0.7, vh); }); }
       drawSeriesBars(ctx, vt, false);
       drawEma(ctx, vt);
       drawObjects(ctx, state.active, vt, false);
 
-      if (state.shiftMeasure) { const m = state.shiftMeasure, x1 = vt.xOf(m.i1), y1 = vt.yOf(m.p1), x2 = vt.xOf(m.i2), y2 = vt.yOf(m.p2); const pct = ((m.p2 - m.p1) / (m.p1 || 1)) * 100, bars = Math.round(m.i2 - m.i1); ctx.save(); ctx.fillStyle = "rgba(41,98,255,0.16)"; ctx.strokeStyle = "#2962ff"; ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.fillStyle = cssVar("--text"); ctx.font = "11px monospace"; ctx.fillText(`${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% · ${bars} bars`, Math.min(x1, x2) + 6, Math.max(16, Math.min(y1, y2) - 8)); ctx.restore(); }
+      if (state.shiftMeasure) { const m = state.shiftMeasure, x1 = vt.xOf(m.i1), y1 = vt.yOf(m.p1), x2 = vt.xOf(m.i2), y2 = vt.yOf(m.p2); const pct = ((m.p2 - m.p1) / (m.p1 || 1)) * 100, bars = Math.round(m.i2 - m.i1); ctx.save(); ctx.fillStyle = "rgba(156,163,175,0.2)"; ctx.strokeStyle = "#ffffff"; ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.fillStyle = "#ffffff"; ctx.font = "11px monospace"; ctx.fillText(`${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% · ${bars} bars`, Math.min(x1, x2) + 6, Math.max(16, Math.min(y1, y2) - 8)); ctx.restore(); }
 
       state.alerts.filter(a => a.active && a.key === keyOf(state.active)).forEach(a => {
         const ay = vt.yOf(a.price);
-        ctx.save(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(0, ay); ctx.lineTo(vt.plotW, ay); ctx.stroke(); ctx.setLineDash([]);
-        drawAxisTag(ctx, vt.plotW, vt.axisW, ay, `⋮ ${fmtPrice(a.price)}`, "#f59e0b", "#080a0f");
+        ctx.save(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(0, ay); ctx.lineTo(vt.plotW, ay); ctx.stroke(); ctx.setLineDash([]);
+        drawAxisTag(ctx, vt.plotW, vt.axisW, ay, `⋮ ${fmtPrice(a.price)}`, "#9ca3af", "#050608");
         ctx.restore();
       });
+
+      const previewP = state.alertPreviewPrice ?? (state.crosshair && state.crosshair.x > vt.plotW - 120 ? vt.pOf(state.crosshair.y) : null);
+      if (previewP != null && Number.isFinite(previewP)) {
+        const py = vt.yOf(previewP);
+        ctx.save();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(vt.plotW, py); ctx.stroke();
+        ctx.setLineDash([]);
+        drawAxisTag(ctx, vt.plotW, vt.axisW, py, `+ ${fmtPrice(previewP)}`, "#374151", "#ffffff");
+        ctx.restore();
+      }
 
       ctx.fillStyle = cssVar("--panel"); ctx.fillRect(0, vt.plotH, r.width, vt.axisH); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH);
 
       if (state.crosshair && state.crosshair.x <= vt.plotW && state.crosshair.y <= vt.plotH) {
         const cx = state.crosshair.x, cy = state.crosshair.y;
-        ctx.save(); ctx.strokeStyle = "rgba(120, 123, 134, 0.45)"; ctx.setLineDash([4, 4]);
+        ctx.save(); ctx.strokeStyle = "rgba(255, 255, 255, 0.35)"; ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(vt.plotW, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, vt.plotH); ctx.stroke(); ctx.setLineDash([]);
-        drawAxisTag(ctx, vt.plotW, vt.axisW, cy, fmtPrice(vt.pOf(cy)), cssVar("--panel-2"), cssVar("--text"));
+        drawAxisTag(ctx, vt.plotW, vt.axisW, cy, fmtPrice(vt.pOf(cy)), "#050608", "#ffffff");
         ctx.restore();
       }
 
@@ -955,7 +1056,15 @@
       const c = state.active, doneCount = state.trades.length, openCount = state.activePositions.length;
       $("tradeCount").textContent = String(doneCount + openCount);
       $("metricsBox").innerHTML = `<div>Сделок: <strong>${doneCount + openCount}</strong> (${openCount} откр · ${doneCount} закр)</div><div>Объём: <strong>${(c.vol / 1e9).toFixed(2)}B$</strong></div><div>24h: <strong class="${c.chg >= 0 ? "up" : "down"}">${c.chg >= 0 ? "+" : ""}${c.chg.toFixed(2)}%</strong></div>`;
-      if (state.crosshair && state.crosshair.x > vt.plotW - 120 && state.crosshair.y > 10 && state.crosshair.y < vt.plotH - 10) { $("plusAlertBtn").style.display = "grid"; $("plusAlertBtn").style.top = `${state.crosshair.y - 12}px`; $("plusAlertBtn").dataset.price = String(vt.pOf(state.crosshair.y)); }
+      if (state.crosshair && state.crosshair.x > vt.plotW - 120 && state.crosshair.y > 10 && state.crosshair.y < vt.plotH - 10) {
+        const p = vt.pOf(state.crosshair.y);
+        state.alertPreviewPrice = p;
+        $("plusAlertBtn").style.display = "grid";
+        $("plusAlertBtn").style.top = `${state.crosshair.y - 12}px`;
+        $("plusAlertBtn").dataset.price = String(p);
+      } else if (!$("alertConfig").classList.contains("open") && state.alertPreviewPrice == null) {
+        $("plusAlertBtn").style.display = "none";
+      }
       renderObjectsDrawer();
     }
 
@@ -967,12 +1076,55 @@
       const tf = state.slotTfs[slotIdx] || state.tf, view = (state.slotViews[slotIdx] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
       const vt = getTransformFor(coin, r.width, r.height, view);
       ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
-      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#2a2e39", 0.5); for (let g = 1; g < 4; g++) { const gy = (vt.plotH / 4) * g; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(vt.plotW, gy); ctx.stroke(); } }
+      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.14); for (let g = 1; g < 4; g++) { const gy = (vt.plotH / 4) * g; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(vt.plotW, gy); ctx.stroke(); } }
       drawSeriesBars(ctx, vt, true); drawEma(ctx, vt); drawObjects(ctx, coin, vt, true);
-      ctx.fillStyle = cssVar("--panel"); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH); ctx.fillRect(0, vt.plotH, r.width, vt.axisH);
+      ctx.fillStyle = "#050608"; ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH); ctx.fillRect(0, vt.plotH, r.width, vt.axisH);
+      ctx.strokeStyle = "#4b5563"; ctx.beginPath(); ctx.moveTo(vt.plotW, 0); ctx.lineTo(vt.plotW, vt.plotH); ctx.stroke();
       const last = vt.arr.at(-1);
       if (last) { const ly = vt.yOf(last.c), up = last.c >= last.o; ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 10, vt.axisW, 20); ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4); }
-      ctx.fillStyle = cssVar("--muted"); ctx.font = "10px monospace"; ctx.fillText(`${coin.ex}·${tf.toUpperCase()}`, 6, r.height - 8);
+      ctx.fillStyle = "#9ca3af"; ctx.font = "10px monospace"; ctx.fillText(`${coin.ex}·${tf.toUpperCase()}`, 6, r.height - 8);
+    }
+
+    function getGridCapacity() {
+      const cols = window.innerWidth < 680 ? 1 : state.grid.cols;
+      return Math.max(1, cols * state.grid.rows);
+    }
+    function getGridCoins() {
+      const cap = getGridCapacity();
+      const list = state.gridSlots
+        .map(k => coins.find(c => keyOf(c) === k))
+        .filter(Boolean)
+        .filter(c => !state.gridFavFilter || state.favs[keyOf(c)] === state.gridFavFilter);
+      return list.slice(0, cap);
+    }
+    function addCoinToScreener(coin) {
+      const cap = getGridCapacity();
+      const k = keyOf(coin);
+      state.gridInitialized = true;
+      if (state.gridSlots.includes(k)) { toast("Уже есть в скринере"); return; }
+      if (state.gridSlots.length >= cap) { toast("График заполнен, удалите один"); return; }
+      state.gridSlots.push(k);
+      saveAll();
+      if (state.mode === "grid") renderGrid();
+      toast(`Добавлено в скринер: ${coin.sym}`);
+    }
+    function removeCoinFromScreener(coin) {
+      const k = keyOf(coin);
+      state.gridInitialized = true;
+      state.gridSlots = state.gridSlots.filter(x => x !== k);
+      saveAll();
+      renderGrid();
+      toast(`Удалено из скринера: ${coin.sym}`);
+    }
+
+    function addRayAtPoint(coin, idx, price) {
+      const list = getDraws(coin);
+      const sp = snapPoint(coin, idx, price);
+      const ray = { id: `ray_${Date.now()}`, type: "ray", i1: sp.i, p1: sp.p, i2: sp.i + 25, p2: sp.p, color: "#ffffff", style: "solid" };
+      list.push(ray);
+      state.selectedId = ray.id;
+      syncObjToolbar();
+      saveAll();
     }
 
     function toggleFlag(coin, color) { const k = keyOf(coin); state.favs[k] = state.favs[k] === color ? "" : color; saveAll(); renderDrawer(); if (state.mode === "grid") renderGrid(); }
@@ -996,29 +1148,78 @@
           <select id="gmQuote" style="height:24px">${["USDT","USDC","BTC","ETH","ALL"].map(q => `<option value="${q}" ${state.quoteFilter===q?"selected":""}>${q}</option>`).join("")}</select>
           <button class="gf-btn ${state.gridFavFilter===""?"active":""}" data-gf="" style="height:24px">Все ★</button>
           ${FAV_COLORS.map(col => `<button class="gf-btn ${state.gridFavFilter===col?"active":""}" data-gf="${col}" style="height:24px;padding:0 6px"><span class="fav-dot active" style="background:${col}"></span></button>`).join("")}
+          <span class="mono pill" style="margin-left:auto">Слотов: ${state.gridSlots.length}/${getGridCapacity()} (${state.grid.cols}×${state.grid.rows})</span>
         </div>
       `;
       gm.querySelectorAll(".gm-btn").forEach(b => b.onclick = () => { state.marketFilter = b.dataset.gm; $("marketSel").value = state.marketFilter; syncCoinSelect(); saveAll(); renderGrid(); });
       $("gmQuote").onchange = (e) => { state.quoteFilter = e.target.value; $("quoteSel").value = state.quoteFilter; syncCoinSelect(); saveAll(); renderGrid(); };
       gm.querySelectorAll(".gf-btn").forEach(b => b.onclick = () => { state.gridFavFilter = b.dataset.gf; saveAll(); renderGrid(); });
 
-      const list = filteredCoins().filter(c => !state.gridFavFilter || state.favs[keyOf(c)] === state.gridFavFilter).slice(0, cols * state.grid.rows);
+      const list = getGridCoins();
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "grid-empty";
+        empty.innerHTML = `
+          <div style="font-size:14px;font-weight:600">В скринере нет графиков</div>
+          <div style="font-size:12px;color:var(--muted)">Выберите монеты из правого списка кнопкой «+»</div>
+          <button id="gridOpenCoinsBtn" class="primary" style="height:34px;padding:0 16px">Добавить монеты</button>
+        `;
+        gm.appendChild(empty);
+        $("gridOpenCoinsBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.add("open"); };
+        return;
+      }
+
+      const tfOptionsHtml = ALL_TFS.map(t => `<option value="${t.id}">${t.label}</option>`).join("");
       list.forEach((c, i) => {
         const k = keyOf(c), fav = state.favs[k] || "", tf = state.slotTfs[i] || state.tf;
         const card = document.createElement("div");
         card.className = "grid-card" + (i === state.selectedGridSlot ? " selected" : "");
-        card.innerHTML = `<div class="grid-head"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap"><strong>${c.sym}</strong> <span class="pill">${c.ex}·${tf}</span><span class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fav===col?"active":""}" data-col="${col}" style="background:${col}"></button>`).join("")}</span></div><div style="display:flex;gap:5px;align-items:center"><span class="mono ${c.chg>=0?"up":"down"}">${fmtPrice(c.price)}</span><button class="open-full-btn" style="height:22px">Полный</button></div></div><canvas></canvas>`;
+        card.innerHTML = `<div class="grid-head"><div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"><strong>${c.sym}</strong> <span class="pill">${c.ex}</span><select class="grid-tf-sel" title="Таймфрейм карточки">${tfOptionsHtml}</select><span class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fav===col?"active":""}" data-col="${col}" style="background:${col}"></button>`).join("")}</span></div><div style="display:flex;gap:4px;align-items:center"><span class="mono ${c.chg>=0?"up":"down"}">${fmtPrice(c.price)}</span><button class="open-full-btn" style="height:20px;padding:0 5px">Полный</button><button class="del-slot-btn danger" style="height:20px;padding:0 5px" title="Удалить из скринера">✕</button></div></div><canvas></canvas>`;
+        const tfSel = card.querySelector(".grid-tf-sel");
+        tfSel.value = tf;
+        tfSel.onclick = (e) => e.stopPropagation();
+        tfSel.onchange = (e) => {
+          state.slotTfs[i] = e.target.value;
+          saveAll();
+          drawGridCardCanvas(cv, c, i);
+        };
         card.onclick = () => { state.selectedGridSlot = i; state.active = c; syncCoinSelect(); renderGrid(); };
         card.querySelectorAll(".fav-dot").forEach(b => b.onclick = (e) => { e.stopPropagation(); toggleFlag(c, b.dataset.col); });
         card.querySelector(".open-full-btn").onclick = (e) => { e.stopPropagation(); state.active = c; syncCoinSelect(); state.mode = "chart"; syncMode(); connectExchangeWS(); };
+        card.querySelector(".del-slot-btn").onclick = (e) => { e.stopPropagation(); removeCoinFromScreener(c); };
         gm.appendChild(card);
+
         const cv = card.querySelector("canvas");
         const touches = new Map();
+        let cardDrag = null;
+        cv.oncontextmenu = (e) => {
+          e.preventDefault();
+          const r = cv.getBoundingClientRect();
+          const view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
+          const vt = getTransformFor(c, r.width, r.height, view);
+          addRayAtPoint(c, vt.idxOf(e.clientX - r.left), vt.pOf(e.clientY - r.top));
+          drawGridCardCanvas(cv, c, i);
+        };
+        cv.ondblclick = (e) => {
+          const r = cv.getBoundingClientRect();
+          const view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
+          const vt = getTransformFor(c, r.width, r.height, view);
+          if ((e.clientX - r.left) > vt.plotW) {
+            view.priceMul = 1; view.pricePan = 0;
+            drawGridCardCanvas(cv, c, i);
+          }
+        };
         cv.onpointerdown = (e) => {
-          e.stopPropagation(); touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (e.button === 2) return;
+          e.stopPropagation();
+          touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
           state.selectedGridSlot = i; state.active = c; syncCoinSelect();
           const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-          state.drag = { kind: "gridCamera", slot: i, coin: c, cv, x, y, ptrId: e.pointerId };
+          const view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
+          const vt = getTransformFor(c, r.width, r.height, view);
+          cardDrag = { kind: x > vt.plotW ? "price" : "cam", x, y, ptrId: e.pointerId };
+          cv.classList.add("grabbing");
+          try { cv.setPointerCapture(e.pointerId); } catch {}
         };
         cv.onpointermove = (e) => {
           if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1026,30 +1227,42 @@
           if (touches.size >= 2) {
             const pts = Array.from(touches.values());
             const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-            if (state.drag?.pinchDist) {
-              view.barSpacing *= dist / state.drag.pinchDist;
+            if (cardDrag?.pinchDist) {
+              view.barSpacing *= dist / cardDrag.pinchDist;
               clampView(view, ensureSeries(c).length);
               drawGridCardCanvas(cv, c, i);
             }
-            state.drag = { kind: "gridPinch", pinchDist: dist };
+            cardDrag = { kind: "pinch", pinchDist: dist };
             return;
           }
-          if (!state.drag || state.drag.kind !== "gridCamera" || state.drag.ptrId !== e.pointerId) return;
+          if (!cardDrag || cardDrag.ptrId !== e.pointerId) return;
           const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
           const vt = getTransformFor(c, r.width, r.height, view);
-          view.offsetBars += (x - state.drag.x) / vt.spacing;
-          view.pricePan -= vt.pOf(y) - vt.pOf(state.drag.y);
-          clampView(view, vt.arr.length);
-          state.drag.x = x; state.drag.y = y;
+          if (cardDrag.kind === "price") {
+            view.priceMul = Math.max(0.08, Math.min(16, view.priceMul * Math.exp((y - cardDrag.y) * 0.01)));
+          } else {
+            view.offsetBars += (x - cardDrag.x) / vt.spacing;
+            view.pricePan -= vt.pOf(y) - vt.pOf(cardDrag.y);
+            clampView(view, vt.arr.length);
+          }
+          cardDrag.x = x; cardDrag.y = y;
           drawGridCardCanvas(cv, c, i);
         };
-        const endTouch = (e) => { touches.delete(e.pointerId); if (touches.size < 2 && state.drag?.kind === "gridPinch") state.drag = null; };
+        const endTouch = (e) => {
+          touches.delete(e.pointerId);
+          if (cardDrag?.ptrId === e.pointerId) {
+            try { cv.releasePointerCapture(e.pointerId); } catch {}
+            cardDrag = null;
+          }
+          cv.classList.remove("grabbing");
+        };
         cv.onpointerup = endTouch; cv.onpointercancel = endTouch;
         cv.onwheel = (e) => {
           e.preventDefault();
           const view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
           const factor = Math.exp((Math.max(-120, Math.min(120, e.deltaY)) / 120) * 0.14);
-          if (e.shiftKey) view.priceMul *= factor; else view.barSpacing /= factor;
+          const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view);
+          if (e.shiftKey || (e.clientX - r.left) > vt.plotW) view.priceMul *= factor; else view.barSpacing /= factor;
           clampView(view, ensureSeries(c).length);
           drawGridCardCanvas(cv, c, i);
         };
@@ -1103,8 +1316,18 @@
       });
       if (sort === "gainers") list = [...list].sort((a, b) => b.chg - a.chg); if (sort === "losers") list = [...list].sort((a, b) => a.chg - b.chg); if (sort === "vol") list = [...list].sort((a, b) => b.vol - a.vol);
       const shown = list.slice(0, 250);
-      $("drList").innerHTML = shown.map((c, i) => { const fc = state.favs[keyOf(c)] || ""; return `<div class="coin-row" data-i="${i}"><div><strong>${c.sym}</strong> <span class="pill">${c.ex}·${c.mkt}</span></div><div class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fc===col?"active":""}" data-flag="${col}" style="background:${col}"></button>`).join("")}</div><div class="mono ${c.chg>=0?"up":"down"}">${c.chg>=0?"+":""}${c.chg.toFixed(1)}%</div><div class="mono" style="color:var(--muted)">${(c.vol/1e9).toFixed(1)}B</div></div>`; }).join("") || `<div style="padding:14px;color:var(--muted)">Пусто</div>`;
-      document.querySelectorAll(".coin-row").forEach(r => { const coin = shown[Number(r.dataset.i)]; r.onclick = () => { state.active = coin; state.entryManual = false; syncCoinSelect(); state.mode = "chart"; $("coinsDrawer").classList.remove("open"); syncMode(); connectExchangeWS(); }; r.querySelectorAll("[data-flag]").forEach(btn => btn.onclick = (e) => { e.stopPropagation(); toggleFlag(coin, btn.dataset.flag); }); });
+      $("drList").innerHTML = shown.map((c, i) => {
+        const fc = state.favs[keyOf(c)] || "";
+        const inGrid = state.gridSlots.includes(keyOf(c));
+        return `<div class="coin-row" data-i="${i}"><div><strong>${c.sym}</strong> <span class="pill">${c.ex}·${c.mkt}</span></div><div class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fc===col?"active":""}" data-flag="${col}" style="background:${col}"></button>`).join("")}</div><div class="mono ${c.chg>=0?"up":"down"}">${c.chg>=0?"+":""}${c.chg.toFixed(1)}%</div><div class="mono" style="color:var(--muted)">${(c.vol/1e9).toFixed(1)}B</div><button class="add-grid-btn ${inGrid?"active":""}" data-addgrid="1" style="height:22px;padding:0 6px;font-weight:700" title="Добавить в скринер">${inGrid?"✓":"+"}</button></div>`;
+      }).join("") || `<div style="padding:14px;color:var(--muted)">Пусто</div>`;
+      document.querySelectorAll(".coin-row").forEach(r => {
+        const coin = shown[Number(r.dataset.i)];
+        r.onclick = () => { state.active = coin; state.entryManual = false; syncCoinSelect(); state.mode = "chart"; $("coinsDrawer").classList.remove("open"); syncMode(); connectExchangeWS(); };
+        r.querySelectorAll("[data-flag]").forEach(btn => btn.onclick = (e) => { e.stopPropagation(); toggleFlag(coin, btn.dataset.flag); });
+        const addBtn = r.querySelector("[data-addgrid]");
+        if (addBtn) addBtn.onclick = (e) => { e.stopPropagation(); addCoinToScreener(coin); renderDrawer(); };
+      });
     }
 
     async function fetchAllExchangeCoins(force = false) {
@@ -1222,18 +1445,18 @@
         } else {
           const ch = `candle${tfToOkx[state.tf] || "5m"}`;
           const ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public"); activeWs = ws;
-          ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: ch, instId: coin.sym }, { channel: "tickers", instId: coin.sym }] })); $("feedLabel").textContent = `OKX ${coin.mkt}`; $("feedDot").style.background = "#2962ff"; };
+          ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: ch, instId: coin.sym }, { channel: "tickers", instId: coin.sym }] })); $("feedLabel").textContent = `OKX ${coin.mkt}`; $("feedDot").style.background = "#9ca3af"; };
           ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const r = msg?.data?.[0]; if (msg?.arg?.channel?.startsWith("candle") && r) { const last = ensureSeries(coin).at(-1); if (last) { last.o = +r[1]; last.h = Math.max(last.h, +r[2]); last.l = Math.min(last.l, +r[3]); last.c = +r[4]; last.v = +r[5]; coin.price = +r[4]; checkAlertsAndPositions(coin, +r[4]); syncMode(); } } };
         }
       } catch { $("feedLabel").textContent = "WS ERR"; }
     }
 
-    function applyTheme(t) { state.theme = t === "light" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", state.theme); $("cfgTheme").value = state.theme; $("landingThemeBtn").textContent = `Тема: ${state.theme === "light" ? "Light" : "Dark"}`; syncMode(); }
     const closeLanding = (mode) => { state.skipLanding = $("landingSkipChk").checked; if (mode) state.mode = mode; $("landingPage").classList.remove("open"); saveAll(); syncMode(); };
     ["landingEnterBtn","heroEnterBtn"].forEach(id => $(id).onclick = () => closeLanding("chart"));
     ["landingGridBtn","heroGridBtn"].forEach(id => $(id).onclick = () => closeLanding("grid"));
-    const toggleTheme = () => { applyTheme(state.theme === "dark" ? "light" : "dark"); saveAll(); };
-    $("themeToggleBtn").onclick = toggleTheme; $("landingThemeBtn").onclick = toggleTheme; $("cfgTheme").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
+    $("themeSel").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
+    $("cfgTheme").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
+    $("landingThemeSel").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
 
     function updateOrderCalc() { $("twLevVal").textContent = $("twLevInf").checked ? "∞" : `${Number(state.order.lev || 20)}×`; }
     function placeOrUpdateTpSlLines(entryPrice) {
@@ -1241,7 +1464,7 @@
       const tp = Number($("twTp").value) || entry * (isShort ? 0.985 : 1.015), sl = Number($("twSl").value) || entry * (isShort ? 1.01 : 0.99);
       const draws = getDraws(c).filter(d => !d.role);
       draws.push(
-        { id: `in_${Date.now()}`, role: "ENTRY", type: "hline", i1: idx, p1: entry, i2: idx + 1, p2: entry, color: "#2962ff", style: "dashed" },
+        { id: `in_${Date.now()}`, role: "ENTRY", type: "hline", i1: idx, p1: entry, i2: idx + 1, p2: entry, color: "#ffffff", style: "dashed" },
         { id: `tp_${Date.now() + 1}`, role: "TP", type: "hline", i1: idx, p1: tp, i2: idx + 1, p2: tp, color: "#26a69a", style: "dashed" },
         { id: `sl_${Date.now() + 2}`, role: "SL", type: "hline", i1: idx, p1: sl, i2: idx + 1, p2: sl, color: "#ef5350", style: "dashed" }
       );
@@ -1259,25 +1482,6 @@
     document.querySelectorAll(".lev-p").forEach(b => b.onclick = () => { $("twLevInf").checked = false; state.order.lev = Number(b.dataset.l); updateOrderCalc(); });
     $("openDemoPhotoBtn").onclick = () => openPhoto(state.trades[0] || null);
 
-    $("openCloudBtn").onclick = () => {
-      const cfg = getCloudCfg();
-      $("cloudUrlInput").value = cfg.url || "";
-      $("cloudKeyInput").value = cfg.key || "";
-      $("cloudProfileInput").value = cfg.profileId || "tifi-main";
-      $("cloudAutoSyncInput").checked = Boolean(cfg.autoSync);
-      $("cloudModal").classList.add("open");
-    };
-    $("cloudSaveCfgBtn").onclick = () => {
-      setCloudCfg({
-        url: $("cloudUrlInput").value.trim(),
-        key: $("cloudKeyInput").value.trim(),
-        profileId: ($("cloudProfileInput").value.trim() || "tifi-main"),
-        autoSync: $("cloudAutoSyncInput").checked
-      });
-      toast("Ключи Supabase сохранены в браузере");
-    };
-    $("cloudPushBtn").onclick = () => { $("cloudSaveCfgBtn").click(); cloudPush(true).catch(e => toast(`Ошибка Supabase: ${e.message}`)); };
-    $("cloudPullBtn").onclick = () => { $("cloudSaveCfgBtn").click(); cloudPull(false).catch(e => toast(`Ошибка Supabase: ${e.message}`)); };
     $("exportJsonBtn").onclick = () => {
       const blob = new Blob([JSON.stringify(getSnapshot(), null, 2)], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -1301,8 +1505,18 @@
     const mainTouches = new Map();
     let mainPinchDist = 0;
 
-    cv.onpointerleave = () => { state.crosshair = null; state.hoverAlertId = null; drawMainChart(); };
+    cv.oncontextmenu = (e) => {
+      e.preventDefault();
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const vt = getTransformFor(state.active, r.width, r.height, state);
+      if (x <= vt.plotW && y <= vt.plotH) {
+        addRayAtPoint(state.active, vt.idxOf(x), vt.pOf(y));
+        drawMainChart();
+      }
+    };
+    cv.onpointerleave = () => { state.crosshair = null; state.hoverAlertId = null; if (!$("alertConfig").classList.contains("open")) state.alertPreviewPrice = null; drawMainChart(); };
     cv.onpointerdown = (e) => {
+      if (e.button === 2) return;
       mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (mainTouches.size >= 2) {
         const pts = Array.from(mainTouches.values());
@@ -1321,7 +1535,14 @@
         if (h) { state.tool = "cursor"; syncToolButtons(); state.selectedId = list[i].id; syncObjToolbar(); state.drag = { kind: "draw", id: list[i].id, handle: h, x, y, idx, price, ptrId: e.pointerId }; cv.classList.add("grabbing"); drawMainChart(); return; }
       }
       if (state.tool === "cursor") { state.selectedId = null; syncObjToolbar(); state.drag = { kind: "camera", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); }
-      else { const sp = snapPoint(state.active, idx, price); state.draft = { key: keyOf(state.active), id: String(Date.now()), type: state.tool, i1: sp.i, p1: sp.p, i2: sp.i, p2: sp.p, fillColor: "#2962ff", color: state.tool === "longpos" ? "#26a69a" : state.tool === "shortpos" ? "#ef5350" : "#2962ff", style: "solid" }; }
+      else {
+        const sp = snapPoint(state.active, idx, price);
+        state.draft = {
+          key: keyOf(state.active), id: String(Date.now()), type: state.tool,
+          i1: sp.i, p1: sp.p, i2: sp.i + (state.tool === "ray" ? 20 : 0), p2: sp.p,
+          fillColor: "#9ca3af", color: "#ffffff", style: "solid"
+        };
+      }
     };
     cv.onpointermove = (e) => {
       if (mainTouches.has(e.pointerId)) mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1339,6 +1560,8 @@
       const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       state.crosshair = { x, y };
       const vt = getTransformFor(state.active, r.width, r.height, state), idx = vt.idxOf(x), price = vt.pOf(y);
+      if (x > vt.plotW - 120 && y > 10 && y < vt.plotH - 10) state.alertPreviewPrice = price;
+      else if (!$("alertConfig").classList.contains("open")) state.alertPreviewPrice = null;
       if (state.drag?.kind === "shift") { state.shiftMeasure.i2 = idx; state.shiftMeasure.p2 = price; drawMainChart(); return; }
       if (state.draft) { const sp = snapPoint(state.active, idx, price); state.draft.i2 = sp.i; state.draft.p2 = sp.p; drawMainChart(); return; }
       if (!state.drag || state.drag.ptrId !== e.pointerId) { drawMainChart(); return; }
@@ -1354,7 +1577,16 @@
       else if (d.kind === "draw") {
         const obj = getDraws().find(o => o.id === d.id);
         if (obj) {
-          if (d.handle === "p1") { const sp = snapPoint(state.active, idx, price); obj.i1 = sp.i; obj.p1 = sp.p; }
+          if (obj.type === "ray") {
+            obj.p1 = snapPoint(state.active, idx, price).p;
+          } else if (obj.type === "longpos" || obj.type === "shortpos") {
+            if (d.handle === "move") {
+              const dp = price - d.price;
+              obj.p1 += dp; obj.p2 += dp; d.price = price;
+            } else {
+              obj.p2 = price;
+            }
+          } else if (d.handle === "p1") { const sp = snapPoint(state.active, idx, price); obj.i1 = sp.i; obj.p1 = sp.p; }
           else if (d.handle === "p2") { const sp = snapPoint(state.active, idx, price); obj.i2 = sp.i; obj.p2 = sp.p; }
           else { const di = idx - d.idx, dp = price - d.price; obj.i1 += di; obj.i2 += di; obj.p1 += dp; obj.p2 += dp; d.idx = idx; d.price = price; }
           if (obj.role) syncTradeLinesToInputs();
@@ -1369,7 +1601,14 @@
       cv.classList.remove("grabbing");
       if (state.drag?.kind === "draw") { syncTradeLinesToInputs(); saveAll(); }
       if (state.drag?.kind === "shift") state.shiftMeasure = null;
-      if (state.draft) { getDraws().push(state.draft); state.selectedId = state.draft.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); }
+      if (state.draft) {
+        if (state.draft.type === "ray") state.draft.i2 = state.draft.i1 + 20;
+        if (state.draft.type === "longpos" || state.draft.type === "shortpos") {
+          const base = state.draft.p1 || 100;
+          state.draft.p2 = base * (state.draft.type === "longpos" ? 1.015 : 0.985);
+        }
+        getDraws().push(state.draft); state.selectedId = state.draft.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll();
+      }
       state.drag = null;
       drawMainChart();
     };
@@ -1416,7 +1655,7 @@
     [["tvUpBody","upBody"],["tvUpBorder","upBorder"],["tvUpWick","upWick"],["tvDownBody","downBody"],["tvDownBorder","downBorder"],["tvDownWick","downWick"],["tvLineColor","lineColor"],["tvEmaColor","emaColor"],["tvGridColor","gridColor"]].forEach(([id, key]) => { $(id).oninput = (e) => { state.tv[key] = e.target.value; saveAll(); syncMode(); }; });
     $("tvEmaLen").oninput = (e) => { state.tv.emaLen = Math.max(2, Math.min(200, Number(e.target.value || 21))); saveAll(); syncMode(); };
     $("cfgCountdown").onchange = (e) => { state.tv.countdown = e.target.checked; saveAll(); syncMode(); };
-    $("tvResetDefaults").onclick = () => { state.tv = { ...TV_DEFAULTS }; syncTvControls(); saveAll(); syncMode(); };
+    $("tvResetDefaults").onclick = () => { state.tv = { ...TV_DEFAULTS }; state.showEma = false; state.showVol = true; syncTvControls(); saveAll(); syncMode(); };
     $("cfgVol").onchange = (e) => { state.showVol = e.target.checked; saveAll(); drawMainChart(); };
     $("cfgEma").onchange = (e) => { state.showEma = e.target.checked; saveAll(); syncMode(); };
     $("cfgGrid").onchange = (e) => { state.showGrid = e.target.checked; saveAll(); syncMode(); };
@@ -1431,10 +1670,15 @@
     $("openCoinsBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.add("open"); };
     $("openAlertsBtn").onclick = () => { renderAlerts(); $("alertsModal").classList.add("open"); };
     $("openTradesBtn").onclick = () => { renderTrades(); $("tradesModal").classList.add("open"); };
-    $("openConstructorBtn").onclick = () => $("constructorModal").classList.add("open");
-    $("applyGridBtn").onclick = () => { state.grid = { cols: Number($("gridCols").value), rows: Number($("gridRows").value) }; $("constructorModal").classList.remove("open"); state.mode = "grid"; syncMode(); saveAll(); };
+    $("openConstructorBtn").onclick = () => { $("gridCols").value = String(state.grid.cols); $("gridRows").value = String(state.grid.rows); $("constructorModal").classList.add("open"); };
+    $("applyGridBtn").onclick = () => {
+      state.grid = { cols: Math.max(1, Math.min(6, Number($("gridCols").value))), rows: Math.max(1, Math.min(6, Number($("gridRows").value))) };
+      state.gridInitialized = true;
+      state.gridSlots = state.gridSlots.slice(0, getGridCapacity());
+      $("constructorModal").classList.remove("open"); state.mode = "grid"; syncMode(); saveAll();
+    };
     document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
-    $("manualSaveBtn").onclick = () => showSaveOverlay(350);
+    $("manualSaveBtn").onclick = () => showSaveOverlay(300);
     $("testSound").onclick = playSound1s;
     $("dlPhotoBtn").onclick = () => { const a = document.createElement("a"); a.href = $("photoCanvas").toDataURL("image/png"); a.download = `${state.active.sym}_${state.tf}.png`; a.click(); };
     $("shotBtn").onclick = () => openPhoto(state.trades[0] || null);
@@ -1444,15 +1688,25 @@
     $("repStep").onclick = () => { const full = ensureSeries(state.active); state.replay.index = Math.min(full.length, (state.replay.index || 60) + 1); drawMainChart(); };
     $("repBack").onclick = () => { state.replay.index = Math.max(40, (state.replay.index || 120) - 20); drawMainChart(); };
     $("repSpeed").onchange = (e) => state.replay.speed = Number(e.target.value);
-    $("plusAlertBtn").onclick = () => { $("acPrice").value = fmtPrice(Number($("plusAlertBtn").dataset.price || 0)); $("alertConfig").classList.add("open"); };
-    $("acCancel").onclick = () => $("alertConfig").classList.remove("open");
-    $("acCreate").onclick = () => { const price = Number($("acPrice").value); if (!price) return; const rep = $("acRepeat").value, c = state.active; state.alerts.unshift({ id: String(Date.now()), key: keyOf(c), price, lastPrice: c.price || price, dir: $("acDir").value, remaining: rep === "inf" ? Infinity : Number(rep), active: true }); $("alertConfig").classList.remove("open"); saveAll(); renderAlerts(); drawMainChart(); };
+    $("plusAlertBtn").onmouseenter = () => {
+      const p = Number($("plusAlertBtn").dataset.price || state.alertPreviewPrice || 0);
+      if (p) { state.alertPreviewPrice = p; drawMainChart(); }
+    };
+    $("plusAlertBtn").onclick = () => {
+      const p = Number($("plusAlertBtn").dataset.price || state.alertPreviewPrice || 0);
+      state.alertPreviewPrice = p || null;
+      $("acPrice").value = fmtPrice(p);
+      $("alertConfig").classList.add("open");
+      drawMainChart();
+    };
+    $("acCancel").onclick = () => { state.alertPreviewPrice = null; $("alertConfig").classList.remove("open"); drawMainChart(); };
+    $("acCreate").onclick = () => { const price = Number($("acPrice").value); if (!price) return; const rep = $("acRepeat").value, c = state.active; state.alerts.unshift({ id: String(Date.now()), key: keyOf(c), price, lastPrice: c.price || price, dir: $("acDir").value, remaining: rep === "inf" ? Infinity : Number(rep), active: true }); state.alertPreviewPrice = null; $("alertConfig").classList.remove("open"); saveAll(); renderAlerts(); drawMainChart(); };
     $("objDelete").onclick = () => { state.drawings[keyOf(state.active)] = getDraws().filter(o => o.id !== state.selectedId); state.selectedId = null; saveAll(); syncObjToolbar(); syncMode(); };
     $("objColor").oninput = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.color = e.target.value; saveAll(); syncMode(); } };
     $("objFill").oninput = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.fillColor = e.target.value; saveAll(); syncMode(); } };
     $("objStyle").onchange = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.style = e.target.value; saveAll(); syncMode(); } };
     window.onkeydown = (e) => {
-      if (e.key === "Escape") { state.tool = "cursor"; state.selectedId = null; $("tfPickerPopover").classList.remove("open"); syncToolButtons(); syncObjToolbar(); syncMode(); }
+      if (e.key === "Escape") { state.tool = "cursor"; state.selectedId = null; state.alertPreviewPrice = null; $("tfPickerPopover").classList.remove("open"); $("alertConfig").classList.remove("open"); syncToolButtons(); syncObjToolbar(); syncMode(); }
       if (e.key === "Delete" && state.selectedId) $("objDelete").click();
       if (e.key.toLowerCase() === "r") $("cfgResetAll").click();
     };
@@ -1504,11 +1758,16 @@
 
     setInterval(() => {
       if (state.replay.active && state.replay.playing) { const full = ensureSeries(state.active); state.replay.index = Math.min(full.length, (state.replay.index || 60) + state.replay.speed); $("repStatus").textContent = `BAR ${state.replay.index}/${full.length}`; }
-      if (state.mode === "grid") renderGrid(); else drawMainChart();
+      if (state.mode === "grid") {
+        document.querySelectorAll("#gridMode .grid-card canvas").forEach((cv, idx) => {
+          const list = getGridCoins();
+          if (list[idx]) drawGridCardCanvas(cv, list[idx], idx);
+        });
+      } else drawMainChart();
     }, 1000);
 
+    populateThemeSelects();
     loadAll();
-    updateCloudBadge();
     renderLandingBars();
     applyTheme(state.theme);
     $("landingSkipChk").checked = state.skipLanding;
@@ -1522,7 +1781,6 @@
     makeDraggable($("objToolbar"), $("objToolbar"), true);
     renderAlerts(); renderTrades(); syncMode();
     fetchAllExchangeCoins(false); connectExchangeWS();
-    cloudPull(true).catch(() => {});
     window.onresize = () => syncMode();
   </script>
 </body>
