@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="TifiScreener — TradingView-style crypto terminal for Bybit & OKX" />
+  <title>TifiScreener — TradingView Style Terminal</title>
+  <style>
+    :root, html[data-theme="dark"] {
+      --bg: #0b0e14; --panel: #131722; --panel-2: #1e222d; --border: #2a2e39;
+      --text: #d1d4dc; --muted: #787b86; --accent: #2962ff; --accent-ink: #ffffff;
+      --up: #26a69a; --down: #ef5350; --alert: #f59e0b; --grid: rgba(120, 123, 134, 0.14);
+      --overlay-bg: rgba(19, 23, 34, 0.92); --photo-bg: #0b0e14;
+    }
+    html[data-theme="light"] {
+      --bg: #f3f6fb; --panel: #ffffff; --panel-2: #f0f3fa; --border: #e0e3eb;
+      --text: #131722; --muted: #787b86; --accent: #2962ff; --accent-ink: #ffffff;
+      --up: #089981; --down: #f23645; --alert: #d97706; --grid: rgba(19, 23, 34, 0.08);
+      --overlay-bg: rgba(255, 255, 255, 0.95); --photo-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, sans-serif; overflow: hidden; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    button, input, select { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 4px; height: 28px; padding: 0 7px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    button:hover { background: #2a2e39; color: #fff; }
+    html[data-theme="light"] button:hover { background: #e6e9f0; color: #131722; }
+    input[type="text"], input[type="number"], input[type="password"] { cursor: text; }
+    input[type="color"] { width: 28px; height: 24px; padding: 1px; border-radius: 4px; }
+    button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    button.active { background: rgba(41, 98, 255, 0.18); border-color: var(--accent); color: #fff; }
+    html[data-theme="light"] button.active { color: var(--accent); }
+    button.danger { border-color: rgba(239, 83, 80, 0.55); color: #ff8a88; }
+    .up { color: var(--up); } .down { color: var(--down); }
+
+    .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; }
+    .topbar { height: 42px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; z-index: 30; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 4px; min-width: 0; }
+    .top-left { overflow-x: auto; scrollbar-width: none; }
+    .top-left::-webkit-scrollbar { display: none; }
+    .top-right { flex-shrink: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12px; margin-right: 4px; color: #fff; flex-shrink: 0; }
+    html[data-theme="light"] .brand { color: #131722; }
+    .brand-badge { background: var(--accent); color: #fff; padding: 2px 5px; border-radius: 4px; font-size: 10px; }
+    .nav-btn { background: transparent; border-color: transparent; color: var(--muted); padding: 0 7px; height: 26px; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+    .nav-btn.active { background: var(--panel-2); border-color: var(--border); color: #fff; }
+    html[data-theme="light"] .nav-btn.active { color: #131722; }
+    .pill { font-size: 10px; padding: 1px 5px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .dot-live { width: 6px; height: 6px; border-radius: 999px; background: var(--up); display: inline-block; }
+
+    .subbar { min-height: 36px; padding: 2px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; z-index: 25; position: relative; }
+    .sub-group { display: flex; align-items: center; gap: 3px; min-width: 0; }
+    .sub-group.scroll-left { overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; }
+    .sub-group.scroll-left::-webkit-scrollbar { display: none; }
+    .sub-group.actions-right { flex-shrink: 0; }
+    .sub-sep { width: 1px; height: 16px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
+    .tf-btn { height: 24px; padding: 0 6px; font-size: 11px; background: transparent; border-color: transparent; color: var(--muted); flex-shrink: 0; }
+    .tf-btn.active { background: rgba(41, 98, 255, 0.2); color: #5b8cff; border-color: rgba(41, 98, 255, 0.45); font-weight: 600; }
+    .tf-pencil { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; font-size: 11px; color: var(--muted); background: transparent; border-color: transparent; flex-shrink: 0; }
+
+    #tfPickerPopover { position: fixed; top: 80px; left: 190px; z-index: 45; width: 236px; display: none; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 11px; }
+    #tfPickerPopover.open { display: flex; }
+    .tf-grid-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .tf-pick-item { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; background: var(--panel-2); }
+    .tf-pick-item.fav { border-color: var(--accent); color: #fff; font-weight: 600; }
+
+    .workspace { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; }
+    .tool-rail { width: 44px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 6px 0 12px; gap: 1px; overflow-y: auto; scrollbar-width: none; z-index: 25; }
+    .tool-rail::-webkit-scrollbar { display: none; }
+    .tool-row { position: relative; width: 44px; height: 32px; display: flex; align-items: center; justify-content: center; }
+    .tool-btn { width: 34px; height: 30px; padding: 0; display: grid; place-items: center; background: transparent; border: none; border-radius: 4px; color: #b2b5be; }
+    .tool-btn.active { background: rgba(41, 98, 255, 0.2); color: #5b8cff; }
+    .tool-star { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); font-size: 8px; color: var(--muted); cursor: pointer; opacity: 0; }
+    .tool-row:hover .tool-star, .tool-star.fav { opacity: 0.9; }
+    .tool-star.fav { color: var(--alert); opacity: 1; }
+    .tool-sep { width: 26px; height: 1px; background: var(--border); margin: 4px 0; flex-shrink: 0; }
+
+    #favToolbar { position: fixed; left: 58px; top: 92px; z-index: 38; display: none; align-items: center; gap: 2px; padding: 3px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); user-select: none; }
+    #favToolbar.open { display: flex; }
+    .fav-grip { cursor: grab; color: var(--muted); padding: 0 4px; font-size: 11px; }
+    .fav-tool-btn { width: 28px; height: 26px; padding: 0; display: grid; place-items: center; background: transparent; border: none; border-radius: 4px; color: #b2b5be; }
+    .fav-tool-btn.active { background: rgba(41, 98, 255, 0.22); color: #5b8cff; }
+
+    .stage { flex: 1; position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .ohlc-strip { position: absolute; left: 10px; top: 8px; z-index: 12; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 4px; padding: 4px 9px; font-size: 11px; max-width: calc(100% - 110px); pointer-events: none; }
+    .metrics-box { position: absolute; left: 10px; top: 40px; z-index: 11; pointer-events: none; font-size: 11px; line-height: 1.5; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 4px; padding: 7px 9px; }
+    #chartCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+    #chartCanvas.grabbing { cursor: grabbing; }
+
+    @media (max-width: 768px) {
+      .top-right .pill, #allExchangesBtn, #refreshCoinsBtn, #reconnectWsBtn, #exportJsonBtn, #importJsonBtn { display: none; }
+      .tool-rail { width: 38px; }
+      .tool-row { width: 38px; height: 30px; }
+      .tool-btn { width: 30px; height: 28px; }
+      #favToolbar { display: none !important; }
+      .metrics-box { display: none; }
+      .ohlc-strip { font-size: 10px; max-width: calc(100% - 88px); }
+      .coins-drawer.open { position: fixed; right: 0; top: 42px; bottom: 0; z-index: 50; width: 92vw !important; max-width: 380px; }
+      #tradeWindow { width: calc(100vw - 54px); left: 46px !important; right: auto !important; }
+    }
+
+    #landingPage { position: fixed; inset: 0; z-index: 110; display: none; overflow-y: auto; background: radial-gradient(circle at 15% 10%, rgba(41,98,255,0.22), transparent 42%), var(--bg); }
+    #landingPage.open { display: block; }
+    .lp-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; display: flex; flex-direction: column; gap: 36px; }
+    .lp-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .lp-hero { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center; }
+    @media (max-width: 860px) { .lp-hero { grid-template-columns: 1fr; } }
+    .lp-h1 { margin: 14px 0 14px; font-size: clamp(28px, 5vw, 48px); line-height: 1.08; }
+    .lp-lead { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .lp-preview { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .lp-bars { display: grid; grid-template-columns: repeat(16, 1fr); align-items: end; gap: 5px; height: 130px; padding: 10px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+    .lp-bar { border-radius: 3px; }
+    .lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .lp-grid { grid-template-columns: 1fr; } }
+    .lp-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+
+    #gridMode { display: none; position: absolute; inset: 0; z-index: 16; background: var(--bg); padding: 10px; gap: 10px; overflow: auto; align-content: start; }
+    #gridMode.open { display: grid; }
+    .grid-filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
+    .grid-card { background: var(--panel); border: 1.5px solid var(--border); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-height: 230px; }
+    .grid-card.selected { border-color: var(--accent); }
+    .grid-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; flex-wrap: wrap; }
+    .grid-card canvas { width: 100%; flex: 1; min-height: 150px; border-radius: 4px; background: var(--bg); cursor: crosshair; touch-action: none; }
+    .fav-dot { width: 13px; height: 13px; border-radius: 999px; border: 1px solid var(--border); padding: 0; opacity: 0.45; }
+    .fav-dot.active { opacity: 1; outline: 2px solid var(--text); }
+
+    #objToolbar { position: fixed; left: 58px; bottom: 18px; z-index: 36; display: none; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; font-size: 11px; cursor: grab; }
+    #objToolbar.open { display: flex; }
+
+    #chartSettingsModal .modal-box, #cloudModal .modal-box { width: min(540px, 100%); }
+    .tv-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+    .tv-sec { display: none; flex-direction: column; gap: 10px; font-size: 12px; }
+    .tv-sec.active { display: flex; }
+    .tv-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 8px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; }
+    .tv-colors { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .cloud-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; margin-bottom: 10px; }
+    .cloud-field input { height: 32px; font-size: 12px; }
+
+    #objectsDrawer { position: absolute; right: 0; top: 0; bottom: 0; width: 268px; z-index: 24; display: none; flex-direction: column; background: var(--panel); border-left: 1px solid var(--border); }
+    #objectsDrawer.open { display: flex; }
+    .obj-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 12px; cursor: pointer; }
+    .obj-item.active { background: var(--panel-2); border-left: 3px solid var(--accent); }
+
+    #plusAlertBtn { position: absolute; right: 86px; z-index: 15; width: 24px; height: 24px; padding: 0; border-radius: 999px; font-weight: 700; display: none; place-items: center; }
+    #alertConfig { position: absolute; right: 118px; top: 52px; z-index: 28; width: 270px; display: none; flex-direction: column; gap: 9px; padding: 12px; background: var(--panel); border: 1px solid var(--alert); border-radius: 8px; font-size: 12px; }
+    #alertConfig.open { display: flex; }
+
+    #tradeWindow { position: absolute; right: 24px; top: 60px; z-index: 35; width: 350px; max-width: 92vw; max-height: 84vh; background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; display: none; flex-direction: column; overflow: hidden; }
+    #tradeWindow.open { display: flex; }
+    #tradeWindow.collapsed { height: 38px !important; }
+    .tw-head { height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; background: var(--panel-2); border-bottom: 1px solid var(--border); cursor: grab; user-select: none; font-size: 12px; font-weight: 600; }
+    .tw-body { padding: 12px; display: flex; flex-direction: column; gap: 9px; overflow: auto; font-size: 12px; }
+    .tw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tw-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .tw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    #replayBar { display: none; padding: 7px 12px; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--panel-2); border-top: 1px solid var(--border); font-size: 12px; flex-shrink: 0; }
+    #replayBar.open { display: flex; }
+
+    .coins-drawer { width: 0; overflow: hidden; transition: width 0.16s ease; background: var(--panel); border-left: 0 solid var(--border); display: flex; flex-direction: column; }
+    .coins-drawer.open { width: 382px; border-left-width: 1px; }
+    .dr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 10px 0; }
+    .dr-tab { height: 28px; font-size: 12px; }
+    .coin-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 12px; cursor: pointer; }
+    .coin-row:hover { background: var(--panel-2); }
+    .flag-group { display: inline-flex; align-items: center; gap: 3px; }
+
+    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: min(980px, 100%); max-height: 90vh; overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .modal-box.photo-wide { width: min(1180px, 100%); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); background: var(--panel-2); }
+    .shot-thumb { width: 112px; height: 62px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; display: block; }
+    .alert-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; background: var(--panel-2); font-size: 12px; flex-wrap: wrap; }
+    .alert-row.triggered { border-color: var(--alert); }
+
+    #savingOverlay { position: fixed; inset: 0; z-index: 120; background: var(--overlay-bg); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; backdrop-filter: blur(4px); }
+    #savingOverlay.open { display: flex; }
+    .spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 999px; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #toasts { position: fixed; right: 12px; bottom: 52px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { background: var(--panel); border: 1px solid var(--alert); border-left: 4px solid var(--alert); border-radius: 6px; padding: 10px 12px; font-size: 12px; cursor: pointer; }
+    .toast.trade-hit { border-color: var(--accent); border-left-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <section id="landingPage" class="open">
+    <div class="lp-wrap">
+      <header class="lp-nav">
+        <div class="brand" style="margin:0;font-size:16px"><span class="brand-badge">TV</span><span>TifiScreener</span></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="landingThemeBtn" style="height:30px">Тема: Dark</button>
+          <button id="landingGridBtn" style="height:30px">Скринер</button>
+          <button id="landingEnterBtn" class="primary" style="height:30px">Открыть терминал</button>
+        </div>
+      </header>
+      <div class="lp-hero">
+        <div>
+          <span class="pill">Bybit &amp; OKX · Supabase Sync · GitHub Pages</span>
+          <h1 class="lp-h1">Камера как в TradingView и облачный синк</h1>
+          <p class="lp-lead">Свободный сдвиг вправо без обрезки свечей, инвертированный вертикальный сдвиг, pinch-to-zoom и сохранение профиля в Supabase + JSON-бэкапы.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button id="heroEnterBtn" class="primary" style="height:36px;padding:0 16px">Запустить график</button>
+            <button id="heroGridBtn" style="height:36px;padding:0 16px">Открыть скринер</button>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted);cursor:pointer">
+            <input id="landingSkipChk" type="checkbox" /> Пропускать лендинг при следующем входе
+          </label>
+        </div>
+        <div class="lp-preview">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span class="mono">ALL EXCHANGES · BTCUSDT · 5m</span><span class="mono up">WS LIVE</span></div>
+          <div class="lp-bars" id="lpBars"></div>
+        </div>
+      </div>
+      <div class="lp-grid">
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Фильтр бирж</h3><p style="margin:0;color:var(--muted);font-size:13px">Bybit — только Bybit, OKX — только OKX.</p></div>
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Supabase БД</h3><p style="margin:0;color:var(--muted);font-size:13px">Синхронизация настроек, алертов, рисунков и сделок.</p></div>
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">GitHub Pages</h3><p style="margin:0;color:var(--muted);font-size:13px">Один index.html, ключи хранятся локально в браузере.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="top-left">
+        <div class="brand"><span class="brand-badge">TV</span><span>TifiScreener</span></div>
+        <button class="nav-btn active" data-mode="chart">График</button>
+        <button class="nav-btn" data-mode="grid">Скринер</button>
+        <button class="nav-btn" id="openCoinsBtn">Монеты <span id="coinsCount" class="pill">0</span></button>
+        <button class="nav-btn" id="openAlertsBtn">Алерты <span id="alertCount" class="pill">0</span></button>
+        <button class="nav-btn" id="openTradesBtn">История <span id="tradeCount" class="pill">0</span></button>
+        <button class="nav-btn" id="openObjectsBtn">Объекты <span id="objCount" class="pill">0</span></button>
+        <button class="nav-btn" id="openConstructorBtn">Сетка</button>
+      </div>
+      <div class="top-right">
+        <span class="pill" style="display:inline-flex;align-items:center;gap:4px"><span id="feedDot" class="dot-live"></span><span id="feedLabel">ALL WS</span></span>
+        <button id="allExchangesBtn" class="active">Все</button>
+        <select id="feedSourceSel"><option value="ALL" selected>Все</option><option value="BYBIT">Bybit</option><option value="OKX">OKX</option></select>
+        <button id="refreshCoinsBtn">↻ Пары</button>
+        <button id="reconnectWsBtn">↻ WS</button>
+        <button id="openCloudBtn">Облако <span id="cloudStatusDot" class="pill">OFF</span></button>
+        <button id="exportJsonBtn">Экспорт</button>
+        <button id="importJsonBtn">Импорт</button>
+        <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none" />
+        <button id="themeToggleBtn">☀/☾</button>
+        <button id="manualSaveBtn" class="primary">Сохр.</button>
+      </div>
+    </header>
+
+    <div class="subbar">
+      <div class="sub-group scroll-left">
+        <select id="marketSel" style="width:66px"><option value="ALL">Все</option><option value="FUT">Фьюч</option><option value="SPOT">Спот</option></select>
+        <select id="quoteSel" style="width:62px"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="ALL">Все</option></select>
+        <select id="coinSel" class="mono" style="font-weight:700;width:128px"></select>
+        <select id="chartStyleSel" style="width:78px">
+          <option value="candles">Свечи</option>
+          <option value="hollow">Пустые</option>
+          <option value="bars">Бары</option>
+          <option value="line">Линия</option>
+        </select>
+        <span class="sub-sep"></span>
+        <div id="tfFavBar" class="sub-group"></div>
+        <button id="tfPencilBtn" class="tf-pencil">✎</button>
+        <select id="tfMoreSel" style="padding:0 4px;width:40px">
+          <option value="">▾</option>
+          <option value="1s">1с</option><option value="5s">5с</option><option value="15s">15с</option>
+          <option value="1m">1м</option><option value="5m">5м</option><option value="15m">15м</option>
+          <option value="1h">1ч</option><option value="4h">4ч</option><option value="1d">1д</option>
+        </select>
+        <select id="precisionSel" style="padding:0 4px;width:52px">
+          <option value="auto" selected>Авто</option>
+          <option value="0">1</option><option value="1">0.1</option><option value="2">0.01</option>
+          <option value="3">0.001</option><option value="4">0.0001</option><option value="5">0.00001</option>
+        </select>
+        <span class="sub-sep"></span>
+        <button id="toggleFavBarBtn" class="tf-btn active">★</button>
+        <button id="toggleMagnetBtn" class="tf-btn">Магнит</button>
+        <button id="toggleReplayBtn" class="tf-btn">Replay</button>
+        <button id="resetViewBtn" class="tf-btn">Авто</button>
+        <button id="toggleSettingsBtn" class="tf-btn">⚙</button>
+      </div>
+      <div class="sub-group actions-right">
+        <button id="enterTradeBtn" class="primary">Сделка</button>
+        <button id="shotBtn">Скрин</button>
+        <button id="toggleDrawerBtn">Список</button>
+      </div>
+    </div>
+
+    <div id="tfPickerPopover">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Избранные ТФ</strong>
+        <button id="closeTfPickerBtn" style="height:20px;padding:0 6px;font-size:10px">✕</button>
+      </div>
+      <div id="tfPickGrid" class="tf-grid-pick"></div>
+    </div>
+
+    <div class="workspace">
+      <aside id="toolRail" class="tool-rail"></aside>
+
+      <div id="favToolbar">
+        <span id="favGrip" class="fav-grip">⋮⋮</span>
+        <div id="favToolbarItems" style="display:flex;align-items:center;gap:2px"></div>
+      </div>
+
+      <div class="stage">
+        <div id="ohlcStrip" class="ohlc-strip mono"></div>
+        <div id="metricsBox" class="metrics-box mono"></div>
+
+        <div id="objToolbar">
+          <span id="objKindLabel" class="mono pill">OBJ</span>
+          <label>Линия <input id="objColor" type="color" value="#2962ff" style="width:20px;height:20px;padding:0;border:none;background:none" /></label>
+          <label id="objFillWrap">Заливка <input id="objFill" type="color" value="#2962ff" style="width:20px;height:20px;padding:0;border:none;background:none" /></label>
+          <select id="objStyle" style="height:22px"><option value="solid">Линия</option><option value="dashed">Пунктир</option></select>
+          <button id="objDelete" class="danger" style="height:22px">Удалить</button>
+        </div>
+
+        <aside id="objectsDrawer">
+          <div style="padding:10px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong style="font-size:12px">Объекты графика</strong>
+            <div style="display:flex;gap:6px"><button id="clearAllObjBtn" style="height:22px;font-size:11px">Все</button><button id="closeObjectsBtn" style="height:22px;padding:0 8px">✕</button></div>
+          </div>
+          <div id="objectsList" style="overflow:auto;flex:1"></div>
+        </aside>
+
+        <button id="plusAlertBtn" class="primary">+</button>
+
+        <div id="alertConfig">
+          <strong>Оповещение по уровню</strong>
+          <label>Цена <input id="acPrice" type="number" step="any" style="width:100%" /></label>
+          <label>Пересечение <select id="acDir" style="width:100%"><option value="up">Снизу вверх</option><option value="down">Сверху вниз</option><option value="both">С двух сторон</option></select></label>
+          <label>Срабатываний <select id="acRepeat" style="width:100%"><option value="1">1 раз</option><option value="2">2 раза</option><option value="3">3 раза</option><option value="inf">Бесконечно (∞)</option></select></label>
+          <div style="display:flex;gap:8px;justify-content:flex-end"><button id="acCancel">Отмена</button><button id="acCreate" class="primary">Создать</button></div>
+        </div>
+
+        <div id="tradeWindow">
+          <div id="twDragHandle" class="tw-head">
+            <span id="twTitle" class="mono">Сделка · BTCUSDT</span>
+            <div style="display:flex;gap:6px"><button id="twCollapseBtn" style="width:24px;height:24px;padding:0">—</button><button id="twCloseBtn" style="width:24px;height:24px;padding:0">✕</button></div>
+          </div>
+          <div class="tw-body">
+            <div class="tw-tabs"><button id="sideLong" class="active" style="border-color:var(--up)">LONG</button><button id="sideShort" style="border-color:var(--down)">SHORT</button></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);background:var(--panel-2);padding:7px 9px;border-radius:6px;border:1px solid var(--border)">
+              <span class="mono">Цена: <strong id="twLivePrice" style="color:var(--text)">—</strong></span>
+              <span class="mono">Вход: <strong id="twEntryLabel" style="color:#5b8cff">—</strong></span>
+            </div>
+            <button id="twEnterMarketBtn" class="primary" style="height:32px">Зайти в сделку по текущей цене</button>
+            <div class="tw-row">
+              <button id="twPlaceTpSlBtn" style="height:30px">Выставить TP и SL</button>
+              <button id="twCheckNowBtn" style="height:30px">Проверить TP/SL</button>
+            </div>
+            <div class="tw-row-3">
+              <label>Вход <input id="twEntry" type="number" step="any" style="width:100%" /></label>
+              <label>TP <input id="twTp" type="number" step="any" style="width:100%" /></label>
+              <label>SL <input id="twSl" type="number" step="any" style="width:100%" /></label>
+            </div>
+            <div class="tw-row">
+              <label>Маржа $ <input id="twMargin" type="number" value="250" style="width:100%" /></label>
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span>Плечо</span><label style="display:inline-flex;align-items:center;gap:4px;font-size:10px"><input id="twLevInf" type="checkbox" /> ∞</label></div>
+                <span id="twLevVal" class="mono pill">20×</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              <button class="lev-p" data-l="1" style="height:22px;padding:0 7px;font-size:10px">1×</button>
+              <button class="lev-p" data-l="10" style="height:22px;padding:0 7px;font-size:10px">10×</button>
+              <button class="lev-p" data-l="25" style="height:22px;padding:0 7px;font-size:10px">25×</button>
+              <button class="lev-p" data-l="50" style="height:22px;padding:0 7px;font-size:10px">50×</button>
+              <button class="lev-p" data-l="100" style="height:22px;padding:0 7px;font-size:10px">100×</button>
+            </div>
+            <button id="twSaveLinesBtn">Сохранить линии TP/SL</button>
+          </div>
+        </div>
+
+        <canvas id="chartCanvas"></canvas>
+        <div id="gridMode"></div>
+
+        <div id="replayBar">
+          <strong>Replay:</strong>
+          <button id="repPlay">▶ Старт</button><button id="repStep">+1 свеча</button><button id="repBack">-20 баров</button>
+          <select id="repSpeed"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select>
+          <span id="repStatus" class="mono" style="color:var(--muted)">LIVE</span>
+        </div>
+      </div>
+
+      <aside id="coinsDrawer" class="coins-drawer">
+        <div class="dr-tabs">
+          <button id="drTabAll" class="dr-tab active">Все монеты</button>
+          <button id="drTabFav" class="dr-tab">Избранное <span id="drFavCount" class="pill">0</span></button>
+        </div>
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap">
+          <input id="drSearch" type="text" placeholder="Поиск..." style="flex:1;min-width:100px" />
+          <select id="drExchange"><option value="ALL">Все биржи</option><option value="BYBIT">BYBIT</option><option value="OKX">OKX</option></select>
+          <select id="drMarket"><option value="ALL">Все</option><option value="FUT">Фьюч</option><option value="SPOT">Спот</option></select>
+          <select id="drQuote"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="ALL">Все</option></select>
+          <select id="drFlagFilter"><option value="">Все флажки</option><option value="#ef4444">Красный</option><option value="#22c55e">Зелёный</option><option value="#38bdf8">Синий</option><option value="#f59e0b">Жёлтый</option><option value="#a855f7">Фиолет</option></select>
+          <select id="drSort"><option value="gainers">Рост</option><option value="losers">Падение</option><option value="vol">Объём</option><option value="fav">Избранное</option></select>
+        </div>
+        <div style="padding:8px 10px;border-bottom:1px solid var(--border);display:flex;gap:6px">
+          <select id="drAddEx" style="height:26px;padding:0 6px"><option value="BYBIT">BYBIT</option><option value="OKX">OKX</option></select>
+          <select id="drAddMkt" style="height:26px;padding:0 6px"><option value="FUT">FUT</option><option value="SPOT">SPOT</option></select>
+          <input id="drAddSym" type="text" placeholder="TIAUSDT" style="flex:1;min-width:70px;height:26px" />
+          <button id="drAddBtn" class="primary" style="height:26px;padding:0 9px">+</button>
+        </div>
+        <div id="drList" style="overflow:auto;flex:1"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="savingOverlay"><div class="spinner"></div><div style="font-weight:600">Сохранение...</div></div>
+
+  <div id="cloudModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>Облачная база (Supabase)</strong>
+        <button data-close="cloudModal">✕</button>
+      </div>
+      <div class="cloud-field"><span>Project URL</span><input id="cloudUrlInput" type="text" placeholder="https://xxxx.supabase.co" /></div>
+      <div class="cloud-field"><span>Anon / Publishable Key</span><input id="cloudKeyInput" type="password" placeholder="eyJ..." /></div>
+      <div class="cloud-field"><span>Profile ID (ключ профиля для ПК и телефона)</span><input id="cloudProfileInput" type="text" placeholder="tifi-main" /></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;cursor:pointer">
+        <input id="cloudAutoSyncInput" type="checkbox" /> Автосинхронизация при изменениях
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="cloudPullBtn">Загрузить из БД</button>
+          <button id="cloudPushBtn" class="primary">Выгрузить в БД</button>
+        </div>
+        <button id="cloudSaveCfgBtn">Сохранить ключи</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="chartSettingsModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>Настройки графика (TradingView)</strong>
+        <button data-close="chartSettingsModal">✕</button>
+      </div>
+      <div class="tv-tabs">
+        <button class="tv-tab active" data-tvtab="candles">Свечи</button>
+        <button class="tv-tab" data-tvtab="indicators">Индикаторы</button>
+        <button class="tv-tab" data-tvtab="canvas">Вид</button>
+      </div>
+      <div id="tvTabCandles" class="tv-sec active">
+        <div class="tv-row"><span>Тип графика</span><select id="tvChartType"><option value="candles">Японские свечи</option><option value="hollow">Пустые свечи</option><option value="bars">Бары</option><option value="line">Линия</option></select></div>
+        <div class="tv-row"><span>Бычья (тело/рамка/фитиль)</span><div class="tv-colors"><input id="tvUpBody" type="color" /><input id="tvUpBorder" type="color" /><input id="tvUpWick" type="color" /></div></div>
+        <div class="tv-row"><span>Медвежья (тело/рамка/фитиль)</span><div class="tv-colors"><input id="tvDownBody" type="color" /><input id="tvDownBorder" type="color" /><input id="tvDownWick" type="color" /></div></div>
+        <div class="tv-row"><span>Цвет линии</span><input id="tvLineColor" type="color" /></div>
+      </div>
+      <div id="tvTabIndicators" class="tv-sec">
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgEma" type="checkbox" checked /> EMA</label><div class="tv-colors"><input id="tvEmaLen" type="number" min="2" max="200" value="21" style="width:68px" /><input id="tvEmaColor" type="color" /></div></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgVol" type="checkbox" checked /> Объёмы</label><span class="pill">Авто</span></div>
+      </div>
+      <div id="tvTabCanvas" class="tv-sec">
+        <div class="tv-row"><span>Тема</span><select id="cfgTheme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgGrid" type="checkbox" checked /> Сетка</label><input id="tvGridColor" type="color" /></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgMagnet" type="checkbox" /> Магнит OHLC</label></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgAuto" type="checkbox" checked /> Авто-масштаб цены</label></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgCountdown" type="checkbox" checked /> Таймер свечи</label></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button id="tvResetDefaults">Сбросить как в TV</button>
+        <div style="display:flex;gap:8px">
+          <button id="cfgResetAll">Сбросить камеру</button>
+          <button class="primary" data-close="chartSettingsModal">Готово</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="alertsModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>Оповещения</strong>
+        <div style="display:flex;gap:8px"><button id="clearAllAlertsBtn" class="danger">Удалить все</button><button id="testSound">Звук</button><button data-close="alertsModal">✕</button></div>
+      </div>
+      <div id="alertsList"></div>
+    </div>
+  </div>
+
+  <div id="tradesModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>История сделок</strong>
+        <div style="display:flex;gap:8px"><button id="openDemoPhotoBtn" class="primary">Фото</button><button data-close="tradesModal">✕</button></div>
+      </div>
+      <table><thead><tr><th>Фото</th><th>Время</th><th>Пара</th><th>Сторона</th><th>Вход</th><th>Выход/TP</th><th>SL</th><th>Движение</th><th>Статус</th></tr></thead><tbody id="tradesTbody"></tbody></table>
+    </div>
+  </div>
+
+  <div id="constructorModal" class="modal-bg"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>Конструктор сетки</strong><button data-close="constructorModal">✕</button></div><div style="display:flex;gap:12px;flex-wrap:wrap"><select id="gridCols"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select id="gridRows"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><button id="applyGridBtn" class="primary">Применить</button></div></div></div>
+  <div id="photoModal" class="modal-bg"><div class="modal-box photo-wide"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong id="photoTitle">Карточка сделки</strong><button data-close="photoModal">✕</button></div><canvas id="photoCanvas" width="1120" height="620" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)"></canvas><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px"><button id="dlPhotoBtn" class="primary">Скачать PNG</button></div></div></div>
+  <div id="toasts"></div>
+
+  <script>
+    const LS_KEY = "tifiscreener_tv_v20";
+    const COINS_CACHE_KEY = "tifiscreener_coins_cache_v3";
+    const CLOUD_CFG_KEY = "tifiscreener_cloud_cfg_v1";
+    const FAV_COLORS = ["#ef4444", "#22c55e", "#2962ff", "#f59e0b", "#a855f7"];
+    const ALL_TFS = [
+      { id: "1s", label: "1с", sec: 1 }, { id: "5s", label: "5с", sec: 5 }, { id: "15s", label: "15с", sec: 15 },
+      { id: "1m", label: "1м", sec: 60 }, { id: "5m", label: "5м", sec: 300 }, { id: "15m", label: "15м", sec: 900 },
+      { id: "1h", label: "1ч", sec: 3600 }, { id: "4h", label: "4ч", sec: 14400 }, { id: "1d", label: "1д", sec: 86400 }
+    ];
+    const DEFAULT_COINS = [
+      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "BTCUSDT", price: 47424, chg: -2.91, vol: 8.8e9, trades: 4.2e6, corr: 100 },
+      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "ETHUSDT", price: 3384, chg: 2.14, vol: 4.1e9, trades: 2.1e6, corr: 92 },
+      { ex: "OKX", mkt: "FUT", quote: "USDT", sym: "BTC-USDT-SWAP", price: 47438, chg: -2.85, vol: 5.4e9, trades: 3.1e6, corr: 99 }
+    ];
+    const TOOLS = [
+      { id: "cursor", label: "Курсор", t: "Перекрестие / камера", p: "M12 4v16M4 12h16M12 8a4 4 0 100 8 4 4 0 000-8z", sep: true },
+      { id: "trend", label: "Тренд", t: "Тренд", p: "M5 19L19 5" },
+      { id: "hline", label: "Гориз", t: "Горизонтальная", p: "M3 12h18" },
+      { id: "vline", label: "Верт", t: "Вертикальная", p: "M12 3v18" },
+      { id: "channel", label: "Канал", t: "Канал", p: "M4 15L18 5M6 20L20 10", sep: true },
+      { id: "fib", label: "Фибо", t: "Фибо", p: "M4 6h16M4 10.5h16M4 14.5h16M4 19h16" },
+      { id: "rect", label: "Зона", t: "Зона", p: "M4 6h16v12H4z" },
+      { id: "longpos", label: "Long", t: "Long", p: "M4 12h16M4 6h16M4 18h16M12 6v12" },
+      { id: "shortpos", label: "Short", t: "Short", p: "M4 12h16M4 6h16M4 18h16M12 6v12" },
+      { id: "ruler", label: "Линейка", t: "Линейка", p: "M3 8h18v8H3z", sep: true },
+      { id: "trash", label: "Очист", t: "Очистить", p: "M5 7h14M9 7V5h6v2m-7 0l1 12h6l1-12" }
+    ];
+    const TV_DEFAULTS = {
+      chartType: "candles", upBody: "#26a69a", upBorder: "#26a69a", upWick: "#26a69a",
+      downBody: "#ef5350", downBorder: "#ef5350", downWick: "#ef5350",
+      lineColor: "#2962ff", emaLen: 21, emaColor: "#2962ff", gridColor: "#2a2e39", countdown: true
+    };
+
+    let coins = DEFAULT_COINS.map(c => ({ ...c }));
+    const state = {
+      theme: "dark", skipLanding: false, mode: "chart", marketFilter: "ALL", quoteFilter: "USDT",
+      drawerTab: "all", drawerFlagFilter: "", grid: { cols: 2, rows: 2 }, selectedGridSlot: 0, gridFavFilter: "",
+      active: coins[0], tf: "5m", favTfs: ["1m", "5m", "15m", "1h", "4h"], precision: "auto", entryManual: false,
+      slotTfs: {}, slotViews: {}, favs: {}, favTools: ["trend", "hline", "fib", "rect", "longpos", "shortpos", "ruler"],
+      showFavToolbar: true, feedSource: "ALL", tool: "cursor", selectedId: null, magnet: false,
+      showVol: true, showEma: true, showGrid: true, autoPrice: true, tv: { ...TV_DEFAULTS },
+      barSpacing: 9, offsetBars: 0, priceMul: 1, pricePan: 0,
+      crosshair: null, activeAxisTag: null, hoverAlertId: null, plusTimer: null, drag: null, draft: null, shiftMeasure: null,
+      series: {}, drawings: {}, alerts: [], trades: [], activePositions: [],
+      order: { kind: "MARKET", side: "LONG", lev: 20, inf: false },
+      replay: { active: false, playing: false, index: null, speed: 1 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const keyOf = (c) => `${c.ex}:${c.mkt}:${c.sym}`;
+    const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const hexToRgba = (hex, alpha) => {
+      const h = (hex || "#2962ff").replace("#", "");
+      const n = parseInt(h.length === 3 ? h.split("").map(x => x + x).join("") : h, 16);
+      return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, alpha))})`;
+    };
+    function detectQuote(sym) {
+      const s = (sym || "").toUpperCase();
+      if (s.includes("USDT")) return "USDT";
+      if (s.includes("USDC")) return "USDC";
+      if (s.endsWith("BTC") || s.endsWith("-BTC")) return "BTC";
+      if (s.endsWith("ETH") || s.endsWith("-ETH")) return "ETH";
+      return "OTHER";
+    }
+    function fmtPrice(p) {
+      const n = Number(p);
+      if (!Number.isFinite(n)) return "0";
+      if (state.precision !== "auto") return n.toFixed(Math.max(0, Math.min(8, Number(state.precision))));
+      if (n >= 1000) return n.toFixed(2);
+      if (n >= 10) return n.toFixed(3);
+      if (n >= 0.1) return n.toFixed(4);
+      return n.toFixed(6);
+    }
+    function filteredCoins() {
+      return coins.filter(c => {
+        const exOk = state.feedSource === "ALL" || c.ex === state.feedSource;
+        const mktOk = state.marketFilter === "ALL" || c.mkt === state.marketFilter;
+        const q = c.quote || detectQuote(c.sym);
+        return exOk && mktOk && (state.quoteFilter === "ALL" || q === state.quoteFilter);
+      });
+    }
+    function getTfSeconds(tf) { return (ALL_TFS.find(x => x.id === tf)?.sec) || 60; }
+    function getCandleCountdown(tf) {
+      const sec = getTfSeconds(tf), rem = sec - (Math.floor(Date.now() / 1000) % sec);
+      if (sec >= 3600) return `${Math.floor(rem / 3600)}:${String(Math.floor((rem % 3600) / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+      if (sec >= 60) return `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, "0")}`;
+      return `0:${String(rem).padStart(2, "0")}`;
+    }
+
+    function safeSetItem(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    function loadCachedCoins() { try { const r = JSON.parse(localStorage.getItem(COINS_CACHE_KEY) || "null"); if (!r?.items?.length || Date.now() - r.ts > 6 * 3600 * 1000) return null; return r.items; } catch { return null; } }
+    function saveCachedCoins(items) { safeSetItem(COINS_CACHE_KEY, JSON.stringify({ ts: Date.now(), items })); }
+
+    // Supabase cloud config & sync
+    let cloudTimer = null;
+    function getCloudCfg() {
+      try { return { url: "", key: "", profileId: "tifi-main", autoSync: true, ...(JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null") || {}) }; }
+      catch { return { url: "", key: "", profileId: "tifi-main", autoSync: true }; }
+    }
+    function setCloudCfg(cfg) { safeSetItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); updateCloudBadge(); }
+    function updateCloudBadge() {
+      const cfg = getCloudCfg();
+      const el = $("cloudStatusDot");
+      if (!el) return;
+      el.textContent = (cfg.url && cfg.key && cfg.profileId) ? "SB" : "OFF";
+      el.style.color = (cfg.url && cfg.key && cfg.profileId) ? "var(--up)" : "var(--muted)";
+    }
+
+    function getSnapshot() {
+      const leanTrades = state.trades.slice(0, 50).map(({ shot, ...rest }) => rest);
+      return {
+        theme: state.theme, skipLanding: state.skipLanding, mode: state.mode, marketFilter: state.marketFilter, quoteFilter: state.quoteFilter,
+        drawerTab: state.drawerTab, drawerFlagFilter: state.drawerFlagFilter, grid: state.grid, gridFavFilter: state.gridFavFilter,
+        customCoins: coins.filter(c => c.custom), activeKey: keyOf(state.active), tf: state.tf, favTfs: state.favTfs, precision: state.precision,
+        favTools: state.favTools, showFavToolbar: state.showFavToolbar, feedSource: state.feedSource, slotTfs: state.slotTfs, slotViews: state.slotViews, favs: state.favs,
+        cfg: { showVol: state.showVol, showEma: state.showEma, showGrid: state.showGrid, magnet: state.magnet, autoPrice: state.autoPrice },
+        tv: state.tv, drawings: state.drawings, alerts: state.alerts, trades: leanTrades, activePositions: state.activePositions
+      };
+    }
+    function applySnapshot(r) {
+      if (!r) return;
+      Object.assign(state, r);
+      state.tv = { ...TV_DEFAULTS, ...(r.tv || {}) };
+      if (r.cfg) { state.showVol = r.cfg.showVol; state.showEma = r.cfg.showEma; state.showGrid = r.cfg.showGrid; state.magnet = r.cfg.magnet; state.autoPrice = r.cfg.autoPrice; }
+      const custom = Array.isArray(r.customCoins) ? r.customCoins : [], base = loadCachedCoins() || DEFAULT_COINS, map = new Map();
+      [...custom, ...base].forEach(c => map.set(keyOf(c), { quote: detectQuote(c.sym), ...c }));
+      coins = Array.from(map.values());
+      state.active = coins.find(c => keyOf(c) === r.activeKey) || coins[0];
+    }
+    function saveAll(syncCloud = true) {
+      safeSetItem(LS_KEY, JSON.stringify(getSnapshot()));
+      if (syncCloud) scheduleCloudPush();
+    }
+    function loadAll() { try { const r = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (r) applySnapshot(r); else { const c = loadCachedCoins(); if (c) { coins = c; state.active = coins[0]; } } } catch {} }
+
+    async function cloudPull(quiet = false) {
+      const { url, key, profileId } = getCloudCfg();
+      if (!url || !key || !profileId) return false;
+      const endpoint = `${url.replace(/\/+$/, "")}/rest/v1/screener_profiles?profile_id=eq.${encodeURIComponent(profileId)}&select=payload,updated_at`;
+      const res = await fetch(endpoint, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(7000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      if (!rows?.[0]?.payload) { if (!quiet) toast("В Supabase пока нет записи для этого профиля"); return false; }
+      applySnapshot(rows[0].payload);
+      saveAll(false);
+      applyTheme(state.theme); syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar(); renderAlerts(); renderTrades(); syncMode();
+      if (!quiet) toast("Загружено из Supabase");
+      return true;
+    }
+    async function cloudPush(showToast = false) {
+      const { url, key, profileId } = getCloudCfg();
+      if (!url || !key || !profileId) return false;
+      const endpoint = `${url.replace(/\/+$/, "")}/rest/v1/screener_profiles?on_conflict=profile_id`;
+      const body = [{ profile_id: profileId, payload: getSnapshot(), updated_at: new Date().toISOString() }];
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(7000)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (showToast) toast("Сохранено в Supabase");
+      return true;
+    }
+    function scheduleCloudPush() {
+      const cfg = getCloudCfg();
+      if (!cfg.autoSync || !cfg.url || !cfg.key || !cfg.profileId) return;
+      clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(() => cloudPush(false).catch(() => {}), 1500);
+    }
+
+    function syncTvControls() {
+      $("chartStyleSel").value = state.tv.chartType; $("tvChartType").value = state.tv.chartType;
+      $("tvUpBody").value = state.tv.upBody; $("tvUpBorder").value = state.tv.upBorder; $("tvUpWick").value = state.tv.upWick;
+      $("tvDownBody").value = state.tv.downBody; $("tvDownBorder").value = state.tv.downBorder; $("tvDownWick").value = state.tv.downWick;
+      $("tvLineColor").value = state.tv.lineColor; $("tvEmaLen").value = state.tv.emaLen; $("tvEmaColor").value = state.tv.emaColor;
+      $("tvGridColor").value = state.tv.gridColor; $("cfgCountdown").checked = state.tv.countdown;
+      $("cfgVol").checked = state.showVol; $("cfgEma").checked = state.showEma; $("cfgGrid").checked = state.showGrid;
+      $("cfgMagnet").checked = state.magnet; $("cfgAuto").checked = state.autoPrice;
+      $("toggleMagnetBtn").classList.toggle("active", state.magnet);
+    }
+    function syncCoinSelect() {
+      const list = filteredCoins(), src = list.length ? list : coins;
+      if (!src.includes(state.active)) state.active = src[0];
+      $("coinsCount").textContent = String(list.length);
+      $("coinSel").innerHTML = src.slice(0, 600).map((c, i) => `<option value="${i}">${c.ex}·${c.mkt}·${c.sym}</option>`).join("");
+      $("coinSel").value = String(Math.max(0, Math.min(599, src.indexOf(state.active))));
+    }
+    function renderTfFavBar() {
+      const list = ALL_TFS.filter(t => state.favTfs.includes(t.id) || t.id === state.tf);
+      $("tfFavBar").innerHTML = list.map(t => `<button class="tf-btn ${t.id === state.tf ? "active" : ""}" data-tf="${t.id}">${t.label}</button>`).join("");
+      $("tfFavBar").querySelectorAll("[data-tf]").forEach(b => b.onclick = () => setGlobalTf(b.dataset.tf));
+      $("tfMoreSel").value = ALL_TFS.some(t => t.id === state.tf && state.favTfs.includes(t.id)) ? "" : state.tf;
+    }
+    function renderTfPicker() {
+      $("tfPickGrid").innerHTML = ALL_TFS.map(t => { const isFav = state.favTfs.includes(t.id); return `<div class="tf-pick-item ${isFav ? "fav" : ""}" data-pick-tf="${t.id}"><span>${t.label}</span><span>${isFav ? "★" : "☆"}</span></div>`; }).join("");
+      $("tfPickGrid").querySelectorAll("[data-pick-tf]").forEach(el => {
+        el.onclick = () => { const id = el.dataset.pickTf; if (state.favTfs.includes(id)) { if (state.favTfs.length <= 1) return; state.favTfs = state.favTfs.filter(x => x !== id); } else state.favTfs.push(id); saveAll(); renderTfFavBar(); renderTfPicker(); };
+      });
+    }
+    function renderLandingBars() { const h = [36, 48, 42, 60, 74, 65, 88, 70, 58, 82, 96, 84, 72, 92, 110, 102]; $("lpBars").innerHTML = h.map((v, i) => `<div class="lp-bar" style="height:${v}%;background:${i === 0 || v >= h[i - 1] ? "var(--up)" : "var(--down)"}"></div>`).join(""); }
+    function showSaveOverlay(ms = 350) { saveAll(false); cloudPush(true).catch(() => toast("Локально сохранено (облако недоступно)")); $("savingOverlay").classList.add("open"); setTimeout(() => $("savingOverlay").classList.remove("open"), ms); }
+    window.addEventListener("beforeunload", () => saveAll(false));
+
+    function playSound1s() {
+      try { const Ctx = window.AudioContext || window.webkitAudioContext, ctx = new Ctx(), osc = ctx.createOscillator(), g = ctx.createGain(); osc.type = "sawtooth"; osc.frequency.setValueAtTime(880, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.5); g.gain.setValueAtTime(0.25, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1); osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 1); } catch {}
+    }
+    function toast(msg, fn, cls = "") {
+      const el = document.createElement("div"); el.className = `toast ${cls}`; el.textContent = msg;
+      if (fn) el.onclick = () => { fn(); el.remove(); };
+      $("toasts").appendChild(el); setTimeout(() => el.remove(), 8000);
+    }
+
+    function ensureSeries(coin) {
+      const k = keyOf(coin);
+      if (state.series[k]) return state.series[k];
+      let p = coin.price || 100; const arr = [];
+      for (let i = 0; i < 260; i++) { const o = p, c = Math.max(0.000001, o + (Math.random() - 0.495) * p * 0.008); arr.push({ o, h: Math.max(o, c) * 1.003, l: Math.min(o, c) * 0.997, c, v: Math.round(400 + Math.random() * 2600) }); p = c; }
+      return (state.series[k] = arr);
+    }
+    const getDraws = (c = state.active) => (state.drawings[keyOf(c)] ||= []);
+    function snapPoint(coin, idx, price) {
+      if (!state.magnet) return { i: idx, p: price };
+      const b = ensureSeries(coin)[Math.max(0, Math.min(ensureSeries(coin).length - 1, Math.round(idx)))];
+      if (!b) return { i: idx, p: price };
+      return { i: Math.round(idx), p: [b.o, b.h, b.l, b.c].reduce((a, x) => Math.abs(x - price) < Math.abs(a - price) ? x : a, price) };
+    }
+
+    function distToSeg(px, py, ax, ay, bx, by) {
+      const vx = bx - ax, vy = by - ay, len2 = vx * vx + vy * vy;
+      if (len2 < 1e-6) return Math.hypot(px - ax, py - ay);
+      const t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / len2));
+      return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
+    }
+    function hitTestObject(o, x, y, vt) {
+      const x1 = vt.xOf(o.i1), y1 = vt.yOf(o.p1), x2 = vt.xOf(o.i2), y2 = vt.yOf(o.p2);
+      if (Math.hypot(x - x1, y - y1) <= 14) return "p1";
+      if (Math.hypot(x - x2, y - y2) <= 14) return "p2";
+      if (o.type === "hline") return Math.abs(y - y1) <= 11 ? "move" : null;
+      if (o.type === "vline") return Math.abs(x - x1) <= 11 ? "move" : null;
+      if (["rect","ruler","fib","longpos","shortpos"].includes(o.type)) { const left = Math.min(x1, x2), right = Math.max(x1, x2), top = Math.min(y1, y2), bot = Math.max(y1, y2); return (x >= left - 6 && x <= right + 6 && y >= top - 6 && y <= bot + 6) ? "move" : null; }
+      return distToSeg(x, y, x1, y1, x2, y2) <= 11 ? "move" : null;
+    }
+
+    function clampView(view, arrLen) {
+      view.barSpacing = Math.max(2.5, Math.min(48, view.barSpacing ?? 9));
+      const maxBack = Math.max(50, arrLen - 10);
+      const maxRightSpace = Math.max(120, Math.floor(arrLen * 1.5));
+      view.offsetBars = Math.max(-maxRightSpace, Math.min(maxBack, view.offsetBars ?? 0));
+      view.priceMul = Math.max(0.08, Math.min(16, view.priceMul ?? 1));
+      view.pricePan = Math.max(-1e12, Math.min(1e12, view.pricePan ?? 0));
+    }
+
+    function getTransformFor(coin, w, h, view) {
+      const axisW = w < 520 ? 58 : 76, axisH = 24, plotW = Math.max(40, w - axisW), plotH = Math.max(40, h - axisH);
+      const full = ensureSeries(coin);
+      const arr = (coin === state.active && state.replay.active && state.replay.index != null) ? full.slice(0, state.replay.index) : full;
+      clampView(view, arr.length);
+
+      const spacing = view.barSpacing;
+      const rightAnchorX = plotW - spacing * 2;
+      const anchorBarIdx = (arr.length - 1) - view.offsetBars;
+
+      const xOf = (i) => rightAnchorX - (anchorBarIdx - i) * spacing;
+      const idxOf = (x) => anchorBarIdx - (rightAnchorX - x) / spacing;
+
+      const start = Math.max(0, Math.floor(idxOf(0)) - 1);
+      const end = Math.min(arr.length, Math.ceil(idxOf(plotW)) + 2);
+      const slice = arr.slice(start, Math.max(start + 1, end));
+      const baseSlice = slice.length ? slice : arr.slice(-20);
+
+      const rawMin = Math.min(...baseSlice.map(x => x.l));
+      const rawMax = Math.max(...baseSlice.map(x => x.h)) || 1;
+      const span = Math.max(rawMax - rawMin, rawMax * 0.002, 1e-6);
+      const clampedPan = Math.max(-span * 50, Math.min(span * 50, view.pricePan || 0));
+      const mid = (rawMin + rawMax) / 2 + clampedPan;
+      const half = (span / 2) * (view.priceMul || 1);
+      const min = mid - half, max = mid + half;
+
+      const yOf = (p) => plotH - ((p - min) / (max - min || 1)) * (plotH - 18) - 9;
+      const pOf = (y) => min + ((plotH - 9 - y) / (plotH - 18)) * (max - min);
+      return { axisW, axisH, plotW, plotH, arr, start, slice, xOf, yOf, pOf, idxOf, spacing };
+    }
+
+    function drawSeriesBars(ctx, vt, isMini) {
+      const style = state.tv.chartType || "candles";
+      const bw = Math.max(1.5, vt.spacing * (isMini ? 0.65 : 0.72));
+      if (style === "line") {
+        ctx.strokeStyle = state.tv.lineColor || "#2962ff";
+        ctx.lineWidth = isMini ? 1.4 : 2;
+        ctx.beginPath();
+        vt.slice.forEach((b, i) => {
+          const x = vt.xOf(vt.start + i), y = vt.yOf(b.c);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        return;
+      }
+      vt.slice.forEach((b, i) => {
+        const x = vt.xOf(vt.start + i), up = b.c >= b.o;
+        const bodyCol = up ? state.tv.upBody : state.tv.downBody;
+        const borderCol = up ? state.tv.upBorder : state.tv.downBorder;
+        const wickCol = up ? state.tv.upWick : state.tv.downWick;
+        const yO = vt.yOf(b.o), yC = vt.yOf(b.c), yH = vt.yOf(b.h), yL = vt.yOf(b.l);
+        if (style === "bars") {
+          ctx.strokeStyle = borderCol; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.moveTo(x - bw * 0.45, yO); ctx.lineTo(x, yO); ctx.moveTo(x, yC); ctx.lineTo(x + bw * 0.45, yC); ctx.stroke();
+          return;
+        }
+        ctx.strokeStyle = wickCol; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.stroke();
+        const top = Math.min(yO, yC), h = Math.max(1.2, Math.abs(yC - yO));
+        if (style === "hollow" && up) {
+          ctx.fillStyle = cssVar("--bg"); ctx.fillRect(x - bw * 0.5, top, bw, h);
+          ctx.strokeStyle = borderCol; ctx.lineWidth = 1.2; ctx.strokeRect(x - bw * 0.5, top, bw, h);
+        } else {
+          ctx.fillStyle = bodyCol; ctx.fillRect(x - bw * 0.5, top, bw, h);
+        }
+      });
+    }
+
+    function drawAxisTag(ctx, plotW, axisW, y, text, bg, fg = "#fff") {
+      const clampedY = Math.max(10, Math.min(ctx.canvas.clientHeight - 34, y));
+      ctx.fillStyle = bg; ctx.fillRect(plotW, clampedY - 10, axisW, 20);
+      ctx.fillStyle = fg; ctx.font = "10px monospace"; ctx.fillText(text, plotW + 4, clampedY + 4);
+    }
+
+    function syncTradeLinesToInputs() {
+      const draws = getDraws();
+      const inL = draws.find(d => d.role === "ENTRY"), tpL = draws.find(d => d.role === "TP"), slL = draws.find(d => d.role === "SL");
+      if (inL) { state.entryManual = true; $("twEntry").value = fmtPrice(inL.p1); $("twEntryLabel").textContent = fmtPrice(inL.p1); }
+      if (tpL) $("twTp").value = fmtPrice(tpL.p1);
+      if (slL) $("twSl").value = fmtPrice(slL.p1);
+      const pos = state.activePositions.find(p => p.pair === keyOf(state.active));
+      if (pos) { if (tpL) pos.tp = Number(tpL.p1); if (slL) pos.sl = Number(slL.p1); if (inL) pos.entry = Number(inL.p1); }
+    }
+
+    function drawPositionBox(ctx, d, x1, y1, x2, y2, isLong, isMini) {
+      const left = Math.min(x1, x2), width = Math.max(isMini ? 48 : 110, Math.abs(x2 - x1));
+      const entryP = d.p1, spanP = Math.abs(d.p2 - d.p1) || Math.max(entryP * 0.01, 1);
+      const targetP = isLong ? entryP + spanP : Math.max(0.000001, entryP - spanP);
+      const stopP = isLong ? Math.max(0.000001, entryP - spanP * 0.5) : entryP + spanP * 0.5;
+      const yEntry = y1, yTarget = isLong ? Math.min(y1, y2) : Math.max(y1, y2);
+      const yStop = isLong ? Math.max(y1, y2 + Math.abs(y2 - y1) * 0.5) : Math.min(y1, y2 - Math.abs(y2 - y1) * 0.5);
+      ctx.fillStyle = "rgba(38, 166, 154, 0.22)"; ctx.fillRect(left, Math.min(yEntry, yTarget), width, Math.abs(yTarget - yEntry));
+      ctx.fillStyle = "rgba(239, 83, 80, 0.22)"; ctx.fillRect(left, Math.min(yEntry, yStop), width, Math.abs(yStop - yEntry));
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "#26a69a"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(left, yTarget); ctx.lineTo(left + width, yTarget); ctx.stroke();
+      ctx.strokeStyle = "#ef5350"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(left, yStop); ctx.lineTo(left + width, yStop); ctx.stroke();
+      ctx.strokeStyle = "#d1d4dc"; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(left, yEntry); ctx.lineTo(left + width, yEntry); ctx.stroke();
+      if (!isMini) {
+        const tpPct = Math.abs((targetP - entryP) / (entryP || 1)) * 100, slPct = Math.abs((entryP - stopP) / (entryP || 1)) * 100, rr = slPct > 0 ? (tpPct / slPct).toFixed(2) : "—";
+        ctx.fillStyle = "#131722"; ctx.fillRect(left, yEntry - 11, 164, 22);
+        ctx.strokeStyle = isLong ? "#26a69a" : "#ef5350"; ctx.lineWidth = 1; ctx.strokeRect(left, yEntry - 11, 164, 22);
+        ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(`${isLong ? "LONG" : "SHORT"} · R:R ${rr} · +${tpPct.toFixed(2)}%`, left + 6, yEntry + 4);
+      }
+    }
+
+    function drawObjects(ctx, coin, vt, isMini = false) {
+      const list = [...getDraws(coin), ...(state.draft && state.draft.key === keyOf(coin) ? [state.draft] : [])];
+      list.forEach(d => {
+        const x1 = vt.xOf(d.i1), y1 = vt.yOf(d.p1), x2 = vt.xOf(d.i2), y2 = vt.yOf(d.p2);
+        const isSel = d.id === state.selectedId && coin === state.active;
+        ctx.save(); ctx.strokeStyle = d.color || "#2962ff"; ctx.fillStyle = d.color || "#2962ff"; ctx.lineWidth = isSel ? 2.6 : 1.8;
+        if (d.style === "dashed") ctx.setLineDash([6, 4]);
+        if (d.type === "hline") { ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(vt.plotW, y1); ctx.stroke(); if (d.role) { ctx.setLineDash([]); ctx.font = "10px monospace"; ctx.fillText(`${d.role} ${fmtPrice(d.p1)}`, 8, y1 - 4); } }
+        else if (d.type === "vline") { ctx.beginPath(); ctx.moveTo(x1, 0); ctx.lineTo(x1, vt.plotH); ctx.stroke(); }
+        else if (d.type === "channel") { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.moveTo(x1, y1 + 48); ctx.lineTo(x2, y2 + 48); ctx.stroke(); }
+        else if (d.type === "fib") { [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1].forEach(lv => { const fy = y1 + (y2 - y1) * lv; ctx.beginPath(); ctx.moveTo(Math.min(x1, x2), fy); ctx.lineTo(Math.max(x1, x2, x1 + 120), fy); ctx.stroke(); }); }
+        else if (d.type === "rect") { ctx.fillStyle = hexToRgba(d.fillColor || d.color || "#2962ff", 0.18); ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); }
+        else if (d.type === "longpos" || d.type === "shortpos") drawPositionBox(ctx, d, x1, y1, x2, y2, d.type === "longpos", isMini);
+        else if (d.type === "ruler") { ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.font = "11px monospace"; ctx.fillText(`${(((d.p2 - d.p1) / (d.p1 || 1)) * 100).toFixed(2)}%`, x1 + 4, y1 - 4); }
+        else { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+        if (isSel) { ctx.setLineDash([]); ctx.fillStyle = cssVar("--panel"); [[x1, y1], [x2, y2]].forEach(([hx, hy]) => { ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }); }
+        ctx.restore();
+      });
+    }
+
+    function drawEma(ctx, vt) {
+      if (!state.showEma || !vt.arr.length) return;
+      const len = Math.max(2, Math.min(200, Number(state.tv.emaLen || 21))), k = 2 / (len + 1);
+      ctx.strokeStyle = state.tv.emaColor || "#2962ff"; ctx.lineWidth = 1.4; ctx.beginPath();
+      let ema = vt.arr[0].c, on = false;
+      for (let i = 0; i < vt.arr.length; i++) {
+        ema = i === 0 ? vt.arr[i].c : vt.arr[i].c * k + ema * (1 - k);
+        if (i >= vt.start && i <= vt.start + vt.slice.length) { const x = vt.xOf(i), y = vt.yOf(ema); if (!on) { ctx.moveTo(x, y); on = true; } else ctx.lineTo(x, y); }
+      }
+      ctx.stroke();
+    }
+
+    function syncObjToolbar() {
+      const o = getDraws().find(x => x.id === state.selectedId);
+      if (!o) { $("objToolbar").classList.remove("open"); return; }
+      $("objToolbar").classList.add("open"); $("objKindLabel").textContent = (o.role || o.type).toUpperCase();
+      $("objColor").value = o.color || "#2962ff"; $("objStyle").value = o.style || "solid";
+      $("objFillWrap").style.display = o.type === "rect" ? "inline-flex" : "none";
+      $("objFill").value = o.fillColor || o.color || "#2962ff";
+    }
+    function renderObjectsDrawer() {
+      const list = getDraws(); $("objCount").textContent = String(list.length);
+      $("objectsList").innerHTML = list.map(o => `<div class="obj-item ${o.id === state.selectedId ? "active" : ""}" data-oid="${o.id}"><span class="mono">${(o.role || o.type).toUpperCase()} · ${fmtPrice(o.p1 || 0)}</span><button data-odel="${o.id}" class="danger" style="height:22px;padding:0 7px;font-size:10px">✕</button></div>`).join("") || `<div style="padding:14px;color:var(--muted);font-size:12px">Нет объектов</div>`;
+      document.querySelectorAll("[data-oid]").forEach(el => el.onclick = () => { state.selectedId = el.dataset.oid; syncObjToolbar(); renderObjectsDrawer(); syncMode(); });
+      document.querySelectorAll("[data-odel]").forEach(btn => btn.onclick = (e) => { e.stopPropagation(); state.drawings[keyOf(state.active)] = list.filter(x => x.id !== btn.dataset.odel); if (state.selectedId === btn.dataset.odel) state.selectedId = null; saveAll(); syncObjToolbar(); renderObjectsDrawer(); syncMode(); });
+    }
+
+    function drawMainChart() {
+      const cv = $("chartCanvas"); if (!cv) return;
+      const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+      if (r.width < 20 || r.height < 20) return;
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+      const vt = getTransformFor(state.active, r.width, r.height, state);
+      ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
+      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#2a2e39", 0.55); for (let i = 0; i <= 6; i++) { const y = (vt.plotH / 6) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vt.plotW, y); ctx.stroke(); } }
+      if (state.showVol && vt.slice.length) { const maxV = Math.max(...vt.slice.map(x => x.v), 1); vt.slice.forEach((c, i) => { const vh = (c.v / maxV) * (vt.plotH * 0.16); ctx.fillStyle = c.c >= c.o ? hexToRgba(state.tv.upBody, 0.32) : hexToRgba(state.tv.downBody, 0.32); ctx.fillRect(vt.xOf(vt.start + i) - vt.spacing * 0.35, vt.plotH - vh, vt.spacing * 0.7, vh); }); }
+      drawSeriesBars(ctx, vt, false);
+      drawEma(ctx, vt);
+      drawObjects(ctx, state.active, vt, false);
+
+      if (state.shiftMeasure) { const m = state.shiftMeasure, x1 = vt.xOf(m.i1), y1 = vt.yOf(m.p1), x2 = vt.xOf(m.i2), y2 = vt.yOf(m.p2); const pct = ((m.p2 - m.p1) / (m.p1 || 1)) * 100, bars = Math.round(m.i2 - m.i1); ctx.save(); ctx.fillStyle = "rgba(41,98,255,0.16)"; ctx.strokeStyle = "#2962ff"; ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.fillStyle = cssVar("--text"); ctx.font = "11px monospace"; ctx.fillText(`${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% · ${bars} bars`, Math.min(x1, x2) + 6, Math.max(16, Math.min(y1, y2) - 8)); ctx.restore(); }
+
+      state.alerts.filter(a => a.active && a.key === keyOf(state.active)).forEach(a => {
+        const ay = vt.yOf(a.price);
+        ctx.save(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(0, ay); ctx.lineTo(vt.plotW, ay); ctx.stroke(); ctx.setLineDash([]);
+        drawAxisTag(ctx, vt.plotW, vt.axisW, ay, `⋮ ${fmtPrice(a.price)}`, "#f59e0b", "#080a0f");
+        ctx.restore();
+      });
+
+      ctx.fillStyle = cssVar("--panel"); ctx.fillRect(0, vt.plotH, r.width, vt.axisH); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH);
+
+      if (state.crosshair && state.crosshair.x <= vt.plotW && state.crosshair.y <= vt.plotH) {
+        const cx = state.crosshair.x, cy = state.crosshair.y;
+        ctx.save(); ctx.strokeStyle = "rgba(120, 123, 134, 0.45)"; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(vt.plotW, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, vt.plotH); ctx.stroke(); ctx.setLineDash([]);
+        drawAxisTag(ctx, vt.plotW, vt.axisW, cy, fmtPrice(vt.pOf(cy)), cssVar("--panel-2"), cssVar("--text"));
+        ctx.restore();
+      }
+
+      const last = vt.arr.at(-1);
+      if (last) {
+        const ly = vt.yOf(last.c), up = last.c >= last.o, timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
+        ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 14, vt.axisW, 28);
+        ctx.fillStyle = "#fff"; ctx.font = "10px monospace";
+        ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly - 1); if (timerStr) ctx.fillText(timerStr, vt.plotW + 4, ly + 11);
+        $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()}</strong> <span class="${up ? "up" : "down"}">O ${fmtPrice(last.o)} H ${fmtPrice(last.h)} L ${fmtPrice(last.l)} C ${fmtPrice(last.c)}</span>`;
+        if ($("tradeWindow").classList.contains("open")) {
+          $("twLivePrice").textContent = fmtPrice(last.c);
+          if (!state.entryManual) { $("twEntry").value = fmtPrice(last.c); $("twEntryLabel").textContent = fmtPrice(last.c); }
+        }
+      }
+      const c = state.active, doneCount = state.trades.length, openCount = state.activePositions.length;
+      $("tradeCount").textContent = String(doneCount + openCount);
+      $("metricsBox").innerHTML = `<div>Сделок: <strong>${doneCount + openCount}</strong> (${openCount} откр · ${doneCount} закр)</div><div>Объём: <strong>${(c.vol / 1e9).toFixed(2)}B$</strong></div><div>24h: <strong class="${c.chg >= 0 ? "up" : "down"}">${c.chg >= 0 ? "+" : ""}${c.chg.toFixed(2)}%</strong></div>`;
+      if (state.crosshair && state.crosshair.x > vt.plotW - 120 && state.crosshair.y > 10 && state.crosshair.y < vt.plotH - 10) { $("plusAlertBtn").style.display = "grid"; $("plusAlertBtn").style.top = `${state.crosshair.y - 12}px`; $("plusAlertBtn").dataset.price = String(vt.pOf(state.crosshair.y)); }
+      renderObjectsDrawer();
+    }
+
+    function drawGridCardCanvas(cv, coin, slotIdx) {
+      const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+      if (r.width < 20 || r.height < 20) return;
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+      const tf = state.slotTfs[slotIdx] || state.tf, view = (state.slotViews[slotIdx] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
+      const vt = getTransformFor(coin, r.width, r.height, view);
+      ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
+      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#2a2e39", 0.5); for (let g = 1; g < 4; g++) { const gy = (vt.plotH / 4) * g; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(vt.plotW, gy); ctx.stroke(); } }
+      drawSeriesBars(ctx, vt, true); drawEma(ctx, vt); drawObjects(ctx, coin, vt, true);
+      ctx.fillStyle = cssVar("--panel"); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH); ctx.fillRect(0, vt.plotH, r.width, vt.axisH);
+      const last = vt.arr.at(-1);
+      if (last) { const ly = vt.yOf(last.c), up = last.c >= last.o; ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 10, vt.axisW, 20); ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4); }
+      ctx.fillStyle = cssVar("--muted"); ctx.font = "10px monospace"; ctx.fillText(`${coin.ex}·${tf.toUpperCase()}`, 6, r.height - 8);
+    }
+
+    function toggleFlag(coin, color) { const k = keyOf(coin); state.favs[k] = state.favs[k] === color ? "" : color; saveAll(); renderDrawer(); if (state.mode === "grid") renderGrid(); }
+    function addCustomCoin(ex, mkt, rawSym) {
+      const sym = (rawSym || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!sym) return;
+      const existing = coins.find(c => c.ex === ex && c.mkt === mkt && c.sym === sym);
+      if (existing) { state.active = existing; syncCoinSelect(); syncMode(); connectExchangeWS(); return; }
+      const coin = { ex, mkt, quote: detectQuote(sym), sym, custom: true, price: 100, chg: 0, vol: 5e8, trades: 5e5, corr: 75 };
+      coins.unshift(coin); state.active = coin; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); connectExchangeWS();
+    }
+
+    function renderGrid() {
+      const gm = $("gridMode");
+      const cols = window.innerWidth < 680 ? 1 : state.grid.cols;
+      gm.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+      gm.innerHTML = `
+        <div class="grid-filter-bar">
+          <strong>Рынок:</strong>
+          ${["ALL","FUT","SPOT"].map(m => `<button class="gm-btn ${state.marketFilter===m?"active":""}" data-gm="${m}" style="height:24px">${m==="ALL"?"Все":m==="FUT"?"Фьюч":"Спот"}</button>`).join("")}
+          <select id="gmQuote" style="height:24px">${["USDT","USDC","BTC","ETH","ALL"].map(q => `<option value="${q}" ${state.quoteFilter===q?"selected":""}>${q}</option>`).join("")}</select>
+          <button class="gf-btn ${state.gridFavFilter===""?"active":""}" data-gf="" style="height:24px">Все ★</button>
+          ${FAV_COLORS.map(col => `<button class="gf-btn ${state.gridFavFilter===col?"active":""}" data-gf="${col}" style="height:24px;padding:0 6px"><span class="fav-dot active" style="background:${col}"></span></button>`).join("")}
+        </div>
+      `;
+      gm.querySelectorAll(".gm-btn").forEach(b => b.onclick = () => { state.marketFilter = b.dataset.gm; $("marketSel").value = state.marketFilter; syncCoinSelect(); saveAll(); renderGrid(); });
+      $("gmQuote").onchange = (e) => { state.quoteFilter = e.target.value; $("quoteSel").value = state.quoteFilter; syncCoinSelect(); saveAll(); renderGrid(); };
+      gm.querySelectorAll(".gf-btn").forEach(b => b.onclick = () => { state.gridFavFilter = b.dataset.gf; saveAll(); renderGrid(); });
+
+      const list = filteredCoins().filter(c => !state.gridFavFilter || state.favs[keyOf(c)] === state.gridFavFilter).slice(0, cols * state.grid.rows);
+      list.forEach((c, i) => {
+        const k = keyOf(c), fav = state.favs[k] || "", tf = state.slotTfs[i] || state.tf;
+        const card = document.createElement("div");
+        card.className = "grid-card" + (i === state.selectedGridSlot ? " selected" : "");
+        card.innerHTML = `<div class="grid-head"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap"><strong>${c.sym}</strong> <span class="pill">${c.ex}·${tf}</span><span class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fav===col?"active":""}" data-col="${col}" style="background:${col}"></button>`).join("")}</span></div><div style="display:flex;gap:5px;align-items:center"><span class="mono ${c.chg>=0?"up":"down"}">${fmtPrice(c.price)}</span><button class="open-full-btn" style="height:22px">Полный</button></div></div><canvas></canvas>`;
+        card.onclick = () => { state.selectedGridSlot = i; state.active = c; syncCoinSelect(); renderGrid(); };
+        card.querySelectorAll(".fav-dot").forEach(b => b.onclick = (e) => { e.stopPropagation(); toggleFlag(c, b.dataset.col); });
+        card.querySelector(".open-full-btn").onclick = (e) => { e.stopPropagation(); state.active = c; syncCoinSelect(); state.mode = "chart"; syncMode(); connectExchangeWS(); };
+        gm.appendChild(card);
+        const cv = card.querySelector("canvas");
+        const touches = new Map();
+        cv.onpointerdown = (e) => {
+          e.stopPropagation(); touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          state.selectedGridSlot = i; state.active = c; syncCoinSelect();
+          const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          state.drag = { kind: "gridCamera", slot: i, coin: c, cv, x, y, ptrId: e.pointerId };
+        };
+        cv.onpointermove = (e) => {
+          if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          const view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
+          if (touches.size >= 2) {
+            const pts = Array.from(touches.values());
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            if (state.drag?.pinchDist) {
+              view.barSpacing *= dist / state.drag.pinchDist;
+              clampView(view, ensureSeries(c).length);
+              drawGridCardCanvas(cv, c, i);
+            }
+            state.drag = { kind: "gridPinch", pinchDist: dist };
+            return;
+          }
+          if (!state.drag || state.drag.kind !== "gridCamera" || state.drag.ptrId !== e.pointerId) return;
+          const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          const vt = getTransformFor(c, r.width, r.height, view);
+          view.offsetBars += (x - state.drag.x) / vt.spacing;
+          view.pricePan -= vt.pOf(y) - vt.pOf(state.drag.y);
+          clampView(view, vt.arr.length);
+          state.drag.x = x; state.drag.y = y;
+          drawGridCardCanvas(cv, c, i);
+        };
+        const endTouch = (e) => { touches.delete(e.pointerId); if (touches.size < 2 && state.drag?.kind === "gridPinch") state.drag = null; };
+        cv.onpointerup = endTouch; cv.onpointercancel = endTouch;
+        cv.onwheel = (e) => {
+          e.preventDefault();
+          const view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
+          const factor = Math.exp((Math.max(-120, Math.min(120, e.deltaY)) / 120) * 0.14);
+          if (e.shiftKey) view.priceMul *= factor; else view.barSpacing /= factor;
+          clampView(view, ensureSeries(c).length);
+          drawGridCardCanvas(cv, c, i);
+        };
+        requestAnimationFrame(() => drawGridCardCanvas(cv, c, i));
+      });
+    }
+
+    function setGlobalTf(tf) { if (!tf) return; state.tf = tf; Object.keys(state.slotTfs).forEach(k => { state.slotTfs[k] = tf; }); renderTfFavBar(); saveAll(); syncMode(); connectExchangeWS(); }
+    function syncToolButtons() { document.querySelectorAll("[data-t],[data-ft]").forEach(x => x.classList.toggle("active", (x.dataset.t || x.dataset.ft) === state.tool)); }
+    function renderToolsAndFavBar() {
+      $("toolRail").innerHTML = TOOLS.map(t => {
+        const isFav = state.favTools.includes(t.id);
+        return `<div class="tool-row"><button class="tool-btn ${state.tool === t.id ? "active" : ""}" data-t="${t.id}" title="${t.t}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${t.p}"/></svg></button>${t.id !== "trash" ? `<span class="tool-star ${isFav ? "fav" : ""}" data-star="${t.id}">★</span>` : ""}</div>${t.sep ? '<div class="tool-sep"></div>' : ""}`;
+      }).join("");
+      document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+        if (b.dataset.t === "trash") { state.drawings[keyOf(state.active)] = []; state.selectedId = null; saveAll(); }
+        else state.tool = b.dataset.t;
+        syncToolButtons(); syncMode();
+      });
+      document.querySelectorAll("[data-star]").forEach(st => st.onclick = (e) => { e.stopPropagation(); const id = st.dataset.star; state.favTools = state.favTools.includes(id) ? state.favTools.filter(x => x !== id) : [...state.favTools, id]; saveAll(); renderToolsAndFavBar(); });
+      const favObjs = TOOLS.filter(t => state.favTools.includes(t.id) && t.id !== "trash");
+      $("favToolbarItems").innerHTML = favObjs.map(t => `<button class="fav-tool-btn ${state.tool === t.id ? "active" : ""}" data-ft="${t.id}" title="${t.t}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${t.p}"/></svg></button>`).join("");
+      document.querySelectorAll("[data-ft]").forEach(b => b.onclick = () => { state.tool = b.dataset.ft; syncToolButtons(); syncMode(); });
+      $("favToolbar").classList.toggle("open", state.showFavToolbar && state.mode === "chart" && favObjs.length > 0 && window.innerWidth >= 768);
+      $("toggleFavBarBtn").classList.toggle("active", state.showFavToolbar);
+    }
+    function syncMode() {
+      $("gridMode").classList.toggle("open", state.mode === "grid");
+      document.querySelectorAll(".nav-btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+      renderToolsAndFavBar(); syncObjToolbar(); if (state.mode === "grid") renderGrid(); else drawMainChart();
+    }
+    function setExchangeFilter(ex) {
+      state.feedSource = ex; $("feedSourceSel").value = ex; $("drExchange").value = ex;
+      $("allExchangesBtn").classList.toggle("active", ex === "ALL");
+      syncCoinSelect(); saveAll(); renderDrawer(); if (state.mode === "grid") renderGrid(); connectExchangeWS();
+    }
+    function renderDrawer() {
+      const favTotal = Object.values(state.favs).filter(Boolean).length;
+      $("drFavCount").textContent = String(favTotal);
+      $("drTabAll").classList.toggle("active", state.drawerTab === "all"); $("drTabFav").classList.toggle("active", state.drawerTab === "fav");
+      const q = ($("drSearch").value || "").trim().toUpperCase(), sort = $("drSort").value, ex = $("drExchange").value, mkt = $("drMarket").value, quote = $("drQuote").value, flag = $("drFlagFilter").value;
+      let list = coins.filter(c => {
+        const fc = state.favs[keyOf(c)] || "";
+        if (ex !== "ALL" && c.ex !== ex) return false;
+        if (state.drawerTab === "fav" && !fc) return false;
+        if (flag && fc !== flag) return false;
+        if (mkt !== "ALL" && c.mkt !== mkt) return false;
+        if (quote !== "ALL" && (c.quote || detectQuote(c.sym)) !== quote) return false;
+        if (q && !c.sym.includes(q)) return false;
+        return true;
+      });
+      if (sort === "gainers") list = [...list].sort((a, b) => b.chg - a.chg); if (sort === "losers") list = [...list].sort((a, b) => a.chg - b.chg); if (sort === "vol") list = [...list].sort((a, b) => b.vol - a.vol);
+      const shown = list.slice(0, 250);
+      $("drList").innerHTML = shown.map((c, i) => { const fc = state.favs[keyOf(c)] || ""; return `<div class="coin-row" data-i="${i}"><div><strong>${c.sym}</strong> <span class="pill">${c.ex}·${c.mkt}</span></div><div class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fc===col?"active":""}" data-flag="${col}" style="background:${col}"></button>`).join("")}</div><div class="mono ${c.chg>=0?"up":"down"}">${c.chg>=0?"+":""}${c.chg.toFixed(1)}%</div><div class="mono" style="color:var(--muted)">${(c.vol/1e9).toFixed(1)}B</div></div>`; }).join("") || `<div style="padding:14px;color:var(--muted)">Пусто</div>`;
+      document.querySelectorAll(".coin-row").forEach(r => { const coin = shown[Number(r.dataset.i)]; r.onclick = () => { state.active = coin; state.entryManual = false; syncCoinSelect(); state.mode = "chart"; $("coinsDrawer").classList.remove("open"); syncMode(); connectExchangeWS(); }; r.querySelectorAll("[data-flag]").forEach(btn => btn.onclick = (e) => { e.stopPropagation(); toggleFlag(coin, btn.dataset.flag); }); });
+    }
+
+    async function fetchAllExchangeCoins(force = false) {
+      const results = [], tickers = new Map();
+      await Promise.all([
+        (async () => {
+          const [linRes, spotRes, linTick, spotTick] = await Promise.all([
+            fetch("https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000", { signal: AbortSignal.timeout(6000) }),
+            fetch("https://api.bybit.com/v5/market/instruments-info?category=spot&limit=1000", { signal: AbortSignal.timeout(6000) }),
+            fetch("https://api.bybit.com/v5/market/tickers?category=linear", { signal: AbortSignal.timeout(6000) }).catch(() => null),
+            fetch("https://api.bybit.com/v5/market/tickers?category=spot", { signal: AbortSignal.timeout(6000) }).catch(() => null)
+          ]);
+          const [lin, spot] = await Promise.all([linRes.json(), spotRes.json()]);
+          const lt = linTick ? await linTick.json().catch(() => null) : null, st = spotTick ? await spotTick.json().catch(() => null) : null;
+          for (const t of (lt?.result?.list || [])) tickers.set(`BYBIT:FUT:${t.symbol}`, { price: +t.lastPrice || 1, chg: (+t.price24hPcnt || 0) * 100, vol: +t.turnover24h || 0 });
+          for (const t of (st?.result?.list || [])) tickers.set(`BYBIT:SPOT:${t.symbol}`, { price: +t.lastPrice || 1, chg: (+t.price24hPcnt || 0) * 100, vol: +t.turnover24h || 0 });
+          for (const it of (lin?.result?.list || [])) { if (it.status !== "Trading") continue; const tk = tickers.get(`BYBIT:FUT:${it.symbol}`); results.push({ ex: "BYBIT", mkt: "FUT", quote: it.quoteCoin || detectQuote(it.symbol), sym: it.symbol, price: tk?.price ?? 1, chg: tk?.chg ?? 0, vol: tk?.vol ?? 0, trades: 0, corr: 50 }); }
+          for (const it of (spot?.result?.list || [])) { if (it.status !== "Trading") continue; const tk = tickers.get(`BYBIT:SPOT:${it.symbol}`); results.push({ ex: "BYBIT", mkt: "SPOT", quote: it.quoteCoin || detectQuote(it.symbol), sym: it.symbol, price: tk?.price ?? 1, chg: tk?.chg ?? 0, vol: tk?.vol ?? 0, trades: 0, corr: 50 }); }
+        })().catch(() => {}),
+        (async () => {
+          const [swapRes, spotRes, swapTick, spotTick] = await Promise.all([
+            fetch("https://www.okx.com/api/v5/public/instruments?instType=SWAP", { signal: AbortSignal.timeout(6000) }),
+            fetch("https://www.okx.com/api/v5/public/instruments?instType=SPOT", { signal: AbortSignal.timeout(6000) }),
+            fetch("https://www.okx.com/api/v5/market/tickers?instType=SWAP", { signal: AbortSignal.timeout(6000) }).catch(() => null),
+            fetch("https://www.okx.com/api/v5/market/tickers?instType=SPOT", { signal: AbortSignal.timeout(6000) }).catch(() => null)
+          ]);
+          const [swap, spot] = await Promise.all([swapRes.json(), spotRes.json()]);
+          const stw = swapTick ? await swapTick.json().catch(() => null) : null, sts = spotTick ? await spotTick.json().catch(() => null) : null;
+          for (const t of [...(stw?.data || []), ...(sts?.data || [])]) { const last = +t.last || 1, open24 = +t.open24h || last; tickers.set(t.instId, { price: last, chg: open24 ? ((last - open24) / open24) * 100 : 0, vol: +t.volCcy24h || 0 }); }
+          for (const it of (swap?.data || [])) { if (it.state !== "live") continue; const tk = tickers.get(it.instId); results.push({ ex: "OKX", mkt: "FUT", quote: it.settleCcy || detectQuote(it.instId), sym: it.instId, price: tk?.price ?? 1, chg: tk?.chg ?? 0, vol: tk?.vol ?? 0, trades: 0, corr: 50 }); }
+          for (const it of (spot?.data || [])) { if (it.state !== "live") continue; const tk = tickers.get(it.instId); results.push({ ex: "OKX", mkt: "SPOT", quote: it.quoteCcy || detectQuote(it.instId), sym: it.instId, price: tk?.price ?? 1, chg: tk?.chg ?? 0, vol: tk?.vol ?? 0, trades: 0, corr: 50 }); }
+        })().catch(() => {})
+      ]);
+      if (!results.length) return;
+      const merged = new Map();
+      coins.filter(c => c.custom).forEach(c => merged.set(keyOf(c), c));
+      results.forEach(c => { if (!merged.has(keyOf(c))) merged.set(keyOf(c), c); });
+      coins = Array.from(merged.values());
+      const freshActive = coins.find(c => keyOf(c) === keyOf(state.active));
+      if (freshActive) state.active = freshActive;
+      saveCachedCoins(coins.filter(c => !c.custom).slice(0, 4000));
+      syncCoinSelect(); renderDrawer(); if (state.mode === "grid") renderGrid(); else drawMainChart();
+      if (force) toast(`Обновлено: ${coins.length} пар`);
+    }
+
+    function calcMovePct(entry, exit, side) { if (!entry) return 0; const raw = ((exit - entry) / entry) * 100; return side === "SHORT" ? -raw : raw; }
+    function buildPhotoImage(tr, reason = "") {
+      const coin = coins.find(c => keyOf(c) === tr?.pair) || state.active, arr = ensureSeries(coin), lastBar = arr.at(-1) || { c: coin.price || 100 };
+      const entry = Number(tr?.entry ?? lastBar.c), exit = Number(tr?.exit ?? tr?.tp ?? lastBar.c), sl = tr?.sl != null ? Number(tr.sl) : null;
+      const side = tr?.side || state.order.side || "LONG", movePct = calcMovePct(entry, exit, side);
+      const cv = $("photoCanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+      ctx.fillStyle = cssVar("--photo-bg"); ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = cssVar("--text"); ctx.font = "bold 22px monospace"; ctx.fillText(`${coin.sym} · ${side} · ${movePct >= 0 ? "+" : ""}${movePct.toFixed(2)}%${reason ? " · " + reason : ""}`, 24, 42);
+      ctx.font = "16px monospace"; ctx.fillText(`Entry: ${fmtPrice(entry)}   Exit: ${fmtPrice(exit)}${sl ? "   SL: " + fmtPrice(sl) : ""}`, 24, 82);
+      return cv.toDataURL("image/png");
+    }
+    function openPhoto(tr) { buildPhotoImage(tr, tr?.reason || ""); $("photoModal").classList.add("open"); }
+    function openPairOnChart(pairKey, focusPrice = null) {
+      const coin = coins.find(c => keyOf(c) === pairKey); if (!coin) return;
+      state.active = coin; state.mode = "chart"; syncCoinSelect(); syncMode();
+      if (focusPrice != null) { const last = ensureSeries(coin).at(-1); if (last) { state.autoPrice = false; state.pricePan = Number(focusPrice) - last.c; drawMainChart(); } }
+      connectExchangeWS();
+    }
+    function checkAlertsAndPositions(coin, price) {
+      const k = keyOf(coin);
+      state.alerts.forEach(a => {
+        if (!a.active || a.key !== k) return;
+        const prev = a.lastPrice ?? price;
+        const crossed = (a.dir === "up" && prev < a.price && price >= a.price) || (a.dir === "down" && prev > a.price && price <= a.price) || (a.dir === "both" && (prev - a.price) * (price - a.price) <= 0) || Math.abs(price - a.price) <= price * 0.00015;
+        a.lastPrice = price;
+        if (crossed) { a.triggeredAt = new Date().toLocaleTimeString("ru-RU"); playSound1s(); toast(`Алерт ${coin.sym} @ ${fmtPrice(a.price)}`, () => openPairOnChart(a.key, a.price)); if (a.remaining !== Infinity) { a.remaining -= 1; if (a.remaining <= 0) a.active = false; } saveAll(); renderAlerts(); }
+      });
+      for (let i = state.activePositions.length - 1; i >= 0; i--) {
+        const pos = state.activePositions[i]; if (pos.pair !== k) continue;
+        const draws = state.drawings[k] || [];
+        const tp = draws.find(d => d.role === "TP")?.p1 ?? Number(pos.tp || 0);
+        const sl = draws.find(d => d.role === "SL")?.p1 ?? Number(pos.sl || 0);
+        const hitTp = tp > 0 && ((pos.side === "LONG" && price >= tp) || (pos.side === "SHORT" && price <= tp));
+        const hitSl = sl > 0 && ((pos.side === "LONG" && price <= sl) || (pos.side === "SHORT" && price >= sl));
+        if (hitTp || hitSl) {
+          const reason = hitTp ? "TP" : "SL", closed = { ...pos, tp, sl, exit: price, reason, time: new Date().toLocaleTimeString("ru-RU") };
+          state.trades.unshift(closed); state.activePositions.splice(i, 1); state.drawings[k] = draws.filter(d => !d.role);
+          saveAll(); renderTrades(); playSound1s(); toast(`Закрыто по ${reason}: ${coin.sym}`, () => { $("tradesModal").classList.add("open"); openPhoto(closed); }, "trade-hit");
+        }
+      }
+    }
+
+    let activeWs = null;
+    const tfToBybit = { "1m": "1", "5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
+    const tfToOkx = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" };
+    async function loadRestHistory(coin) {
+      try {
+        if (coin.ex === "BYBIT") {
+          const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[state.tf] || "5";
+          const j = await (await fetch(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${coin.sym}&interval=${iv}&limit=200`, { signal: AbortSignal.timeout(4000) })).json();
+          if (Array.isArray(j?.result?.list) && j.result.list.length) { state.series[keyOf(coin)] = j.result.list.slice().reverse().map(r => ({ o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })); coin.price = state.series[keyOf(coin)].at(-1).c; }
+        } else if (coin.ex === "OKX") {
+          const bar = tfToOkx[state.tf] || "5m";
+          const j = await (await fetch(`https://www.okx.com/api/v5/market/candles?instId=${coin.sym}&bar=${bar}&limit=200`, { signal: AbortSignal.timeout(4000) })).json();
+          if (Array.isArray(j?.data) && j.data.length) { state.series[keyOf(coin)] = j.data.slice().reverse().map(r => ({ o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })); coin.price = state.series[keyOf(coin)].at(-1).c; }
+        }
+      } catch {}
+    }
+    async function connectExchangeWS() {
+      if (activeWs) { try { activeWs.close(); } catch {} activeWs = null; }
+      const coin = state.active, exMode = state.feedSource === "ALL" ? coin.ex : state.feedSource;
+      $("feedLabel").textContent = `${exMode} CONN`; $("feedDot").style.background = "var(--alert)";
+      await loadRestHistory(coin); syncMode();
+      try {
+        if (exMode === "BYBIT") {
+          const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[state.tf] || "5";
+          const ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`); activeWs = ws;
+          ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [`kline.${iv}.${coin.sym}`, `tickers.${coin.sym}`] })); $("feedLabel").textContent = `BYBIT ${coin.mkt}`; $("feedDot").style.background = "#26a69a"; };
+          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null; if (k) { const last = ensureSeries(coin).at(-1); if (last) { last.o = +k.open; last.h = Math.max(last.h, +k.high); last.l = Math.min(last.l, +k.low); last.c = +k.close; last.v = +k.volume; coin.price = +k.close; checkAlertsAndPositions(coin, +k.close); syncMode(); } } };
+        } else {
+          const ch = `candle${tfToOkx[state.tf] || "5m"}`;
+          const ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public"); activeWs = ws;
+          ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: ch, instId: coin.sym }, { channel: "tickers", instId: coin.sym }] })); $("feedLabel").textContent = `OKX ${coin.mkt}`; $("feedDot").style.background = "#2962ff"; };
+          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const r = msg?.data?.[0]; if (msg?.arg?.channel?.startsWith("candle") && r) { const last = ensureSeries(coin).at(-1); if (last) { last.o = +r[1]; last.h = Math.max(last.h, +r[2]); last.l = Math.min(last.l, +r[3]); last.c = +r[4]; last.v = +r[5]; coin.price = +r[4]; checkAlertsAndPositions(coin, +r[4]); syncMode(); } } };
+        }
+      } catch { $("feedLabel").textContent = "WS ERR"; }
+    }
+
+    function applyTheme(t) { state.theme = t === "light" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", state.theme); $("cfgTheme").value = state.theme; $("landingThemeBtn").textContent = `Тема: ${state.theme === "light" ? "Light" : "Dark"}`; syncMode(); }
+    const closeLanding = (mode) => { state.skipLanding = $("landingSkipChk").checked; if (mode) state.mode = mode; $("landingPage").classList.remove("open"); saveAll(); syncMode(); };
+    ["landingEnterBtn","heroEnterBtn"].forEach(id => $(id).onclick = () => closeLanding("chart"));
+    ["landingGridBtn","heroGridBtn"].forEach(id => $(id).onclick = () => closeLanding("grid"));
+    const toggleTheme = () => { applyTheme(state.theme === "dark" ? "light" : "dark"); saveAll(); };
+    $("themeToggleBtn").onclick = toggleTheme; $("landingThemeBtn").onclick = toggleTheme; $("cfgTheme").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
+
+    function updateOrderCalc() { $("twLevVal").textContent = $("twLevInf").checked ? "∞" : `${Number(state.order.lev || 20)}×`; }
+    function placeOrUpdateTpSlLines(entryPrice) {
+      const c = state.active, idx = ensureSeries(c).length - 1, isShort = state.order.side === "SHORT", entry = Number(entryPrice || c.price || 100);
+      const tp = Number($("twTp").value) || entry * (isShort ? 0.985 : 1.015), sl = Number($("twSl").value) || entry * (isShort ? 1.01 : 0.99);
+      const draws = getDraws(c).filter(d => !d.role);
+      draws.push(
+        { id: `in_${Date.now()}`, role: "ENTRY", type: "hline", i1: idx, p1: entry, i2: idx + 1, p2: entry, color: "#2962ff", style: "dashed" },
+        { id: `tp_${Date.now() + 1}`, role: "TP", type: "hline", i1: idx, p1: tp, i2: idx + 1, p2: tp, color: "#26a69a", style: "dashed" },
+        { id: `sl_${Date.now() + 2}`, role: "SL", type: "hline", i1: idx, p1: sl, i2: idx + 1, p2: sl, color: "#ef5350", style: "dashed" }
+      );
+      state.drawings[keyOf(c)] = draws; saveAll(); drawMainChart();
+    }
+    $("enterTradeBtn").onclick = () => { const p = ensureSeries(state.active).at(-1)?.c || state.active.price || 100; $("twTitle").textContent = `Сделка · ${state.active.sym}`; $("twLivePrice").textContent = fmtPrice(p); $("twEntry").value = fmtPrice(p); $("twEntryLabel").textContent = fmtPrice(p); updateOrderCalc(); $("tradeWindow").classList.add("open"); };
+    $("twEnterMarketBtn").onclick = () => { const c = state.active, p = ensureSeries(c).at(-1)?.c || c.price || 100; state.entryManual = true; const pos = { id: String(Date.now()), time: new Date().toLocaleTimeString("ru-RU"), pair: keyOf(c), ex: c.ex, mkt: c.mkt, sym: c.sym, tf: state.tf, side: state.order.side, entry: p, exit: p, tp: 0, sl: 0, reason: "OPEN" }; state.activePositions = state.activePositions.filter(x => x.pair !== keyOf(c)); state.activePositions.unshift(pos); placeOrUpdateTpSlLines(p); renderTrades(); };
+    $("twPlaceTpSlBtn").onclick = () => placeOrUpdateTpSlLines(Number($("twEntry").value) || state.active.price);
+    $("twSaveLinesBtn").onclick = () => { syncTradeLinesToInputs(); saveAll(); checkAlertsAndPositions(state.active, ensureSeries(state.active).at(-1)?.c || state.active.price); };
+    $("twCheckNowBtn").onclick = () => checkAlertsAndPositions(state.active, ensureSeries(state.active).at(-1)?.c || state.active.price);
+    $("twCloseBtn").onclick = () => $("tradeWindow").classList.remove("open"); $("twCollapseBtn").onclick = () => $("tradeWindow").classList.toggle("collapsed");
+    $("sideLong").onclick = () => { state.order.side = "LONG"; $("sideLong").classList.add("active"); $("sideShort").classList.remove("active"); };
+    $("sideShort").onclick = () => { state.order.side = "SHORT"; $("sideShort").classList.add("active"); $("sideLong").classList.remove("active"); };
+    $("twLevInf").oninput = updateOrderCalc;
+    document.querySelectorAll(".lev-p").forEach(b => b.onclick = () => { $("twLevInf").checked = false; state.order.lev = Number(b.dataset.l); updateOrderCalc(); });
+    $("openDemoPhotoBtn").onclick = () => openPhoto(state.trades[0] || null);
+
+    // Cloud modal & JSON backup wiring
+    $("openCloudBtn").onclick = () => {
+      const cfg = getCloudCfg();
+      $("cloudUrlInput").value = cfg.url || "";
+      $("cloudKeyInput").value = cfg.key || "";
+      $("cloudProfileInput").value = cfg.profileId || "tifi-main";
+      $("cloudAutoSyncInput").checked = Boolean(cfg.autoSync);
+      $("cloudModal").classList.add("open");
+    };
+    $("cloudSaveCfgBtn").onclick = () => {
+      setCloudCfg({
+        url: $("cloudUrlInput").value.trim(),
+        key: $("cloudKeyInput").value.trim(),
+        profileId: ($("cloudProfileInput").value.trim() || "tifi-main"),
+        autoSync: $("cloudAutoSyncInput").checked
+      });
+      toast("Ключи Supabase сохранены в браузере");
+    };
+    $("cloudPushBtn").onclick = () => { $("cloudSaveCfgBtn").click(); cloudPush(true).catch(e => toast(`Ошибка Supabase: ${e.message}`)); };
+    $("cloudPullBtn").onclick = () => { $("cloudSaveCfgBtn").click(); cloudPull(false).catch(e => toast(`Ошибка Supabase: ${e.message}`)); };
+    $("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(getSnapshot(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `tifiscreener-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+    };
+    $("importJsonBtn").onclick = () => $("importJsonInput").click();
+    $("importJsonInput").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applySnapshot(JSON.parse(String(reader.result || "{}")));
+          saveAll(); applyTheme(state.theme); syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar(); renderAlerts(); renderTrades(); syncMode();
+          toast("Бэкап импортирован");
+        } catch { toast("Ошибка чтения JSON"); }
+      };
+      reader.readAsText(f); e.target.value = "";
+    };
+
+    const cv = $("chartCanvas");
+    const mainTouches = new Map();
+    let mainPinchDist = 0;
+
+    cv.onpointerleave = () => { state.crosshair = null; state.hoverAlertId = null; drawMainChart(); };
+    cv.onpointerdown = (e) => {
+      mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (mainTouches.size >= 2) {
+        const pts = Array.from(mainTouches.values());
+        mainPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        state.drag = { kind: "pinch" };
+        return;
+      }
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const vt = getTransformFor(state.active, r.width, r.height, state), idx = vt.idxOf(x), price = vt.pOf(y);
+      if (x > vt.plotW) { state.drag = { kind: "price", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); return; }
+      if (y > vt.plotH) { state.drag = { kind: "ribbon", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); return; }
+      if (e.shiftKey) { state.shiftMeasure = { i1: idx, p1: price, i2: idx, p2: price }; state.drag = { kind: "shift", x, y, ptrId: e.pointerId }; return; }
+      const list = getDraws();
+      for (let i = list.length - 1; i >= 0; i--) {
+        const h = hitTestObject(list[i], x, y, vt);
+        if (h) { state.tool = "cursor"; syncToolButtons(); state.selectedId = list[i].id; syncObjToolbar(); state.drag = { kind: "draw", id: list[i].id, handle: h, x, y, idx, price, ptrId: e.pointerId }; cv.classList.add("grabbing"); drawMainChart(); return; }
+      }
+      if (state.tool === "cursor") { state.selectedId = null; syncObjToolbar(); state.drag = { kind: "camera", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); }
+      else { const sp = snapPoint(state.active, idx, price); state.draft = { key: keyOf(state.active), id: String(Date.now()), type: state.tool, i1: sp.i, p1: sp.p, i2: sp.i, p2: sp.p, fillColor: "#2962ff", color: state.tool === "longpos" ? "#26a69a" : state.tool === "shortpos" ? "#ef5350" : "#2962ff", style: "solid" }; }
+    };
+    cv.onpointermove = (e) => {
+      if (mainTouches.has(e.pointerId)) mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (mainTouches.size >= 2 && state.drag?.kind === "pinch") {
+        const pts = Array.from(mainTouches.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (mainPinchDist > 0) {
+          state.barSpacing *= dist / mainPinchDist;
+          clampView(state, ensureSeries(state.active).length);
+          drawMainChart();
+        }
+        mainPinchDist = dist;
+        return;
+      }
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      state.crosshair = { x, y };
+      const vt = getTransformFor(state.active, r.width, r.height, state), idx = vt.idxOf(x), price = vt.pOf(y);
+      if (state.drag?.kind === "shift") { state.shiftMeasure.i2 = idx; state.shiftMeasure.p2 = price; drawMainChart(); return; }
+      if (state.draft) { const sp = snapPoint(state.active, idx, price); state.draft.i2 = sp.i; state.draft.p2 = sp.p; drawMainChart(); return; }
+      if (!state.drag || state.drag.ptrId !== e.pointerId) { drawMainChart(); return; }
+      const d = state.drag;
+      if (d.kind === "price") { state.autoPrice = false; state.priceMul = Math.max(0.08, Math.min(16, state.priceMul * Math.exp((y - d.y) * 0.008))); }
+      else if (d.kind === "ribbon") { state.barSpacing = Math.max(2.5, Math.min(48, state.barSpacing * Math.exp((x - d.x) * 0.01))); }
+      else if (d.kind === "camera") {
+        state.offsetBars += (x - d.x) / vt.spacing;
+        state.autoPrice = false;
+        state.pricePan -= vt.pOf(y) - vt.pOf(d.y);
+        clampView(state, vt.arr.length);
+      }
+      else if (d.kind === "draw") {
+        const obj = getDraws().find(o => o.id === d.id);
+        if (obj) {
+          if (d.handle === "p1") { const sp = snapPoint(state.active, idx, price); obj.i1 = sp.i; obj.p1 = sp.p; }
+          else if (d.handle === "p2") { const sp = snapPoint(state.active, idx, price); obj.i2 = sp.i; obj.p2 = sp.p; }
+          else { const di = idx - d.idx, dp = price - d.price; obj.i1 += di; obj.i2 += di; obj.p1 += dp; obj.p2 += dp; d.idx = idx; d.price = price; }
+          if (obj.role) syncTradeLinesToInputs();
+        }
+      }
+      d.x = x; d.y = y;
+      drawMainChart();
+    };
+    const finishMainPointer = (e) => {
+      mainTouches.delete(e.pointerId);
+      if (mainTouches.size < 2) mainPinchDist = 0;
+      cv.classList.remove("grabbing");
+      if (state.drag?.kind === "draw") { syncTradeLinesToInputs(); saveAll(); }
+      if (state.drag?.kind === "shift") state.shiftMeasure = null;
+      if (state.draft) { getDraws().push(state.draft); state.selectedId = state.draft.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); }
+      state.drag = null;
+      drawMainChart();
+    };
+    cv.onpointerup = finishMainPointer; cv.onpointercancel = finishMainPointer;
+
+    cv.ondblclick = (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state); if ((e.clientX - r.left) > vt.plotW) { state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; drawMainChart(); return; } $("cfgResetAll").click(); };
+    cv.onwheel = (e) => {
+      e.preventDefault();
+      const clamped = Math.max(-120, Math.min(120, e.deltaY));
+      const factor = Math.exp((clamped / 120) * 0.14);
+      const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state);
+      if (e.shiftKey || (e.clientX - r.left) > vt.plotW) { state.autoPrice = false; state.priceMul = Math.max(0.08, Math.min(16, state.priceMul * factor)); }
+      else if (e.altKey) { state.offsetBars += (clamped / 120) * 24; }
+      else { state.barSpacing = Math.max(2.5, Math.min(48, state.barSpacing / factor)); }
+      clampView(state, vt.arr.length);
+      drawMainChart();
+    };
+
+    $("toggleFavBarBtn").onclick = () => { state.showFavToolbar = !state.showFavToolbar; saveAll(); renderToolsAndFavBar(); };
+    $("precisionSel").onchange = (e) => { state.precision = e.target.value; saveAll(); syncMode(); };
+    $("tfPencilBtn").onclick = () => { renderTfPicker(); const r = $("tfPencilBtn").getBoundingClientRect(); $("tfPickerPopover").style.left = `${Math.min(window.innerWidth - 252, r.left)}px`; $("tfPickerPopover").style.top = `${r.bottom + 6}px`; $("tfPickerPopover").classList.toggle("open"); };
+    $("closeTfPickerBtn").onclick = () => $("tfPickerPopover").classList.remove("open");
+    $("tfMoreSel").onchange = (e) => { if (e.target.value) setGlobalTf(e.target.value); };
+    $("allExchangesBtn").onclick = () => setExchangeFilter("ALL");
+    $("feedSourceSel").onchange = (e) => setExchangeFilter(e.target.value);
+    $("drExchange").onchange = (e) => setExchangeFilter(e.target.value);
+    $("refreshCoinsBtn").onclick = () => fetchAllExchangeCoins(true);
+    $("reconnectWsBtn").onclick = () => connectExchangeWS();
+    $("drTabAll").onclick = () => { state.drawerTab = "all"; saveAll(); renderDrawer(); };
+    $("drTabFav").onclick = () => { state.drawerTab = "fav"; saveAll(); renderDrawer(); };
+    $("drFlagFilter").onchange = (e) => { state.drawerFlagFilter = e.target.value; saveAll(); renderDrawer(); };
+    $("marketSel").onchange = (e) => { state.marketFilter = e.target.value; $("drMarket").value = state.marketFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
+    $("quoteSel").onchange = (e) => { state.quoteFilter = e.target.value; $("drQuote").value = state.quoteFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
+    $("drMarket").onchange = (e) => { state.marketFilter = e.target.value; $("marketSel").value = state.marketFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
+    $("drQuote").onchange = (e) => { state.quoteFilter = e.target.value; $("quoteSel").value = state.quoteFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
+    $("drAddBtn").onclick = () => addCustomCoin($("drAddEx").value, $("drAddMkt").value, $("drAddSym").value);
+    $("coinSel").onchange = (e) => { const list = filteredCoins(); state.active = (list.length ? list : coins)[Number(e.target.value)] || coins[0]; state.entryManual = false; syncObjToolbar(); drawMainChart(); connectExchangeWS(); };
+    document.querySelectorAll(".nav-btn[data-mode]").forEach(b => b.onclick = () => { state.mode = b.dataset.mode; syncMode(); });
+    $("toggleMagnetBtn").onclick = () => { state.magnet = !state.magnet; $("cfgMagnet").checked = state.magnet; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); };
+    $("toggleSettingsBtn").onclick = () => { syncTvControls(); $("chartSettingsModal").classList.add("open"); };
+    document.querySelectorAll(".tv-tab").forEach(tab => tab.onclick = () => { document.querySelectorAll(".tv-tab").forEach(x => x.classList.toggle("active", x === tab)); $("tvTabCandles").classList.toggle("active", tab.dataset.tvtab === "candles"); $("tvTabIndicators").classList.toggle("active", tab.dataset.tvtab === "indicators"); $("tvTabCanvas").classList.toggle("active", tab.dataset.tvtab === "canvas"); });
+    $("chartStyleSel").onchange = (e) => { state.tv.chartType = e.target.value; $("tvChartType").value = e.target.value; saveAll(); syncMode(); };
+    $("tvChartType").onchange = (e) => { state.tv.chartType = e.target.value; $("chartStyleSel").value = e.target.value; saveAll(); syncMode(); };
+    [["tvUpBody","upBody"],["tvUpBorder","upBorder"],["tvUpWick","upWick"],["tvDownBody","downBody"],["tvDownBorder","downBorder"],["tvDownWick","downWick"],["tvLineColor","lineColor"],["tvEmaColor","emaColor"],["tvGridColor","gridColor"]].forEach(([id, key]) => { $(id).oninput = (e) => { state.tv[key] = e.target.value; saveAll(); syncMode(); }; });
+    $("tvEmaLen").oninput = (e) => { state.tv.emaLen = Math.max(2, Math.min(200, Number(e.target.value || 21))); saveAll(); syncMode(); };
+    $("cfgCountdown").onchange = (e) => { state.tv.countdown = e.target.checked; saveAll(); syncMode(); };
+    $("tvResetDefaults").onclick = () => { state.tv = { ...TV_DEFAULTS }; syncTvControls(); saveAll(); syncMode(); };
+    $("cfgVol").onchange = (e) => { state.showVol = e.target.checked; saveAll(); drawMainChart(); };
+    $("cfgEma").onchange = (e) => { state.showEma = e.target.checked; saveAll(); syncMode(); };
+    $("cfgGrid").onchange = (e) => { state.showGrid = e.target.checked; saveAll(); syncMode(); };
+    $("cfgMagnet").onchange = (e) => { state.magnet = e.target.checked; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); };
+    $("cfgAuto").onchange = (e) => { state.autoPrice = e.target.checked; if (state.autoPrice) state.pricePan = 0; drawMainChart(); };
+    $("cfgResetAll").onclick = () => { state.offsetBars = 0; state.barSpacing = 9; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true; state.slotViews = {}; saveAll(); syncMode(); };
+    $("resetViewBtn").onclick = () => $("cfgResetAll").click();
+    $("openObjectsBtn").onclick = () => { renderObjectsDrawer(); $("objectsDrawer").classList.toggle("open"); };
+    $("closeObjectsBtn").onclick = () => $("objectsDrawer").classList.remove("open");
+    $("clearAllObjBtn").onclick = () => { state.drawings[keyOf(state.active)] = []; state.selectedId = null; saveAll(); syncObjToolbar(); renderObjectsDrawer(); syncMode(); };
+    $("toggleDrawerBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.toggle("open"); };
+    $("openCoinsBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.add("open"); };
+    $("openAlertsBtn").onclick = () => { renderAlerts(); $("alertsModal").classList.add("open"); };
+    $("openTradesBtn").onclick = () => { renderTrades(); $("tradesModal").classList.add("open"); };
+    $("openConstructorBtn").onclick = () => $("constructorModal").classList.add("open");
+    $("applyGridBtn").onclick = () => { state.grid = { cols: Number($("gridCols").value), rows: Number($("gridRows").value) }; $("constructorModal").classList.remove("open"); state.mode = "grid"; syncMode(); saveAll(); };
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
+    $("manualSaveBtn").onclick = () => showSaveOverlay(350);
+    $("testSound").onclick = playSound1s;
+    $("dlPhotoBtn").onclick = () => { const a = document.createElement("a"); a.href = $("photoCanvas").toDataURL("image/png"); a.download = `${state.active.sym}_${state.tf}.png`; a.click(); };
+    $("shotBtn").onclick = () => openPhoto(state.trades[0] || null);
+    ["drSearch","drSort"].forEach(id => $(id).oninput = renderDrawer);
+    $("toggleReplayBtn").onclick = () => { state.replay.active = !state.replay.active; if (state.replay.active && state.replay.index == null) state.replay.index = Math.max(60, ensureSeries(state.active).length - 40); $("replayBar").classList.toggle("open", state.replay.active); $("toggleReplayBtn").classList.toggle("active", state.replay.active); drawMainChart(); };
+    $("repPlay").onclick = () => { state.replay.playing = !state.replay.playing; $("repPlay").textContent = state.replay.playing ? "⏸ Пауза" : "▶ Старт"; };
+    $("repStep").onclick = () => { const full = ensureSeries(state.active); state.replay.index = Math.min(full.length, (state.replay.index || 60) + 1); drawMainChart(); };
+    $("repBack").onclick = () => { state.replay.index = Math.max(40, (state.replay.index || 120) - 20); drawMainChart(); };
+    $("repSpeed").onchange = (e) => state.replay.speed = Number(e.target.value);
+    $("plusAlertBtn").onclick = () => { $("acPrice").value = fmtPrice(Number($("plusAlertBtn").dataset.price || 0)); $("alertConfig").classList.add("open"); };
+    $("acCancel").onclick = () => $("alertConfig").classList.remove("open");
+    $("acCreate").onclick = () => { const price = Number($("acPrice").value); if (!price) return; const rep = $("acRepeat").value, c = state.active; state.alerts.unshift({ id: String(Date.now()), key: keyOf(c), price, lastPrice: c.price || price, dir: $("acDir").value, remaining: rep === "inf" ? Infinity : Number(rep), active: true }); $("alertConfig").classList.remove("open"); saveAll(); renderAlerts(); drawMainChart(); };
+    $("objDelete").onclick = () => { state.drawings[keyOf(state.active)] = getDraws().filter(o => o.id !== state.selectedId); state.selectedId = null; saveAll(); syncObjToolbar(); syncMode(); };
+    $("objColor").oninput = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.color = e.target.value; saveAll(); syncMode(); } };
+    $("objFill").oninput = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.fillColor = e.target.value; saveAll(); syncMode(); } };
+    $("objStyle").onchange = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.style = e.target.value; saveAll(); syncMode(); } };
+    window.onkeydown = (e) => {
+      if (e.key === "Escape") { state.tool = "cursor"; state.selectedId = null; $("tfPickerPopover").classList.remove("open"); syncToolButtons(); syncObjToolbar(); syncMode(); }
+      if (e.key === "Delete" && state.selectedId) $("objDelete").click();
+      if (e.key.toLowerCase() === "r") $("cfgResetAll").click();
+    };
+    function renderAlerts() {
+      $("alertCount").textContent = String(state.alerts.filter(a => a.active).length);
+      $("alertsList").innerHTML = state.alerts.map(a => `<div class="alert-row ${a.active ? "" : "triggered"}"><div style="cursor:pointer" data-go-alert="${a.id}"><div class="mono"><strong>${a.key}</strong> · <strong>${fmtPrice(a.price)}</strong></div></div><div style="display:flex;gap:6px"><button data-go-alert="${a.id}">График</button><button data-da="${a.id}" class="danger">✕</button></div></div>`).join("") || `<div style="color:var(--muted)">Нет оповещений</div>`;
+      document.querySelectorAll("[data-go-alert]").forEach(el => el.onclick = () => { const al = state.alerts.find(x => x.id === el.dataset.goAlert); if (!al) return; $("alertsModal").classList.remove("open"); openPairOnChart(al.key, al.price); });
+      document.querySelectorAll("[data-da]").forEach(b => b.onclick = (e) => { e.stopPropagation(); state.alerts = state.alerts.filter(x => x.id !== b.dataset.da); saveAll(); renderAlerts(); drawMainChart(); });
+    }
+    $("clearAllAlertsBtn").onclick = () => { state.alerts = []; saveAll(); renderAlerts(); drawMainChart(); };
+    function renderTrades() {
+      $("tradeCount").textContent = String(state.trades.length + state.activePositions.length);
+      const openRows = state.activePositions.map(t => `<tr><td>—</td><td class="mono">${t.time}</td><td class="mono">${t.pair}</td><td>${t.side}</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${t.tp ? fmtPrice(t.tp) : "—"}</td><td class="mono">${t.sl ? fmtPrice(t.sl) : "—"}</td><td class="mono">OPEN</td><td>OPEN</td></tr>`);
+      const doneRows = state.trades.map((t, i) => { const pct = calcMovePct(t.entry, t.exit ?? t.entry, t.side); const src = buildPhotoImage(t, t.reason || ""); return `<tr><td><img class="shot-thumb" data-ph="${i}" src="${src}" alt="shot" /></td><td class="mono">${t.time}</td><td class="mono">${t.pair}</td><td>${t.side}</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${fmtPrice(t.exit ?? t.entry)}</td><td class="mono">${t.sl ? fmtPrice(t.sl) : "—"}</td><td class="mono ${pct>=0?"up":"down"}">${pct>=0?"+":""}${pct.toFixed(2)}%</td><td>${t.reason || "DONE"}</td></tr>`; });
+      $("tradesTbody").innerHTML = [...openRows, ...doneRows].join("") || `<tr><td colspan="9" style="color:var(--muted)">Сделок пока нет</td></tr>`;
+      document.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => openPhoto(state.trades[Number(b.dataset.ph)]));
+    }
+
+    setInterval(() => {
+      if (state.replay.active && state.replay.playing) { const full = ensureSeries(state.active); state.replay.index = Math.min(full.length, (state.replay.index || 60) + state.replay.speed); $("repStatus").textContent = `BAR ${state.replay.index}/${full.length}`; }
+      if (state.mode === "grid") renderGrid(); else drawMainChart();
+    }, 1000);
+
+    loadAll();
+    updateCloudBadge();
+    renderLandingBars();
+    applyTheme(state.theme);
+    $("landingSkipChk").checked = state.skipLanding;
+    $("landingPage").classList.toggle("open", !state.skipLanding);
+    $("marketSel").value = state.marketFilter; $("quoteSel").value = state.quoteFilter;
+    $("feedSourceSel").value = state.feedSource; $("drExchange").value = state.feedSource;
+    $("allExchangesBtn").classList.toggle("active", state.feedSource === "ALL");
+    $("precisionSel").value = state.precision;
+    syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar();
+    renderAlerts(); renderTrades(); syncMode();
+    fetchAllExchangeCoins(false); connectExchangeWS();
+    cloudPull(true).catch(() => {});
+    window.onresize = () => syncMode();
+  </script>
+</body>
+</html>
