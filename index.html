@@ -74,9 +74,10 @@
     .tool-star.fav { color: var(--alert); opacity: 1; }
     .tool-sep { width: 26px; height: 1px; background: var(--border); margin: 4px 0; flex-shrink: 0; }
 
-    #favToolbar { position: fixed; left: 58px; top: 92px; z-index: 38; display: none; align-items: center; gap: 2px; padding: 3px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); user-select: none; }
+    #favToolbar { position: fixed; left: 58px; top: 92px; z-index: 38; display: none; align-items: center; gap: 2px; padding: 3px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); user-select: none; touch-action: none; }
     #favToolbar.open { display: flex; }
-    .fav-grip { cursor: grab; color: var(--muted); padding: 0 4px; font-size: 11px; }
+    .fav-grip { cursor: grab; color: var(--muted); padding: 0 4px; font-size: 11px; touch-action: none; }
+    .fav-grip:active { cursor: grabbing; color: #fff; }
     .fav-tool-btn { width: 28px; height: 26px; padding: 0; display: grid; place-items: center; background: transparent; border: none; border-radius: 4px; color: #b2b5be; }
     .fav-tool-btn.active { background: rgba(41, 98, 255, 0.22); color: #5b8cff; }
 
@@ -123,8 +124,9 @@
     .fav-dot { width: 13px; height: 13px; border-radius: 999px; border: 1px solid var(--border); padding: 0; opacity: 0.45; }
     .fav-dot.active { opacity: 1; outline: 2px solid var(--text); }
 
-    #objToolbar { position: fixed; left: 58px; bottom: 18px; z-index: 36; display: none; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; font-size: 11px; cursor: grab; }
+    #objToolbar { position: fixed; left: 58px; bottom: 18px; z-index: 36; display: none; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; font-size: 11px; cursor: grab; user-select: none; touch-action: none; }
     #objToolbar.open { display: flex; }
+    #objToolbar:active { cursor: grabbing; }
 
     #chartSettingsModal .modal-box, #cloudModal .modal-box { width: min(540px, 100%); }
     .tv-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
@@ -588,7 +590,6 @@
     function loadCachedCoins() { try { const r = JSON.parse(localStorage.getItem(COINS_CACHE_KEY) || "null"); if (!r?.items?.length || Date.now() - r.ts > 6 * 3600 * 1000) return null; return r.items; } catch { return null; } }
     function saveCachedCoins(items) { safeSetItem(COINS_CACHE_KEY, JSON.stringify({ ts: Date.now(), items })); }
 
-    // Supabase cloud config & sync (supports both sb_publishable_... and legacy eyJ... JWT keys)
     let cloudTimer = null;
     function getCloudCfg() {
       try { return { url: "", key: "", profileId: "tifi-main", autoSync: true, ...(JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null") || {}) }; }
@@ -1258,7 +1259,6 @@
     document.querySelectorAll(".lev-p").forEach(b => b.onclick = () => { $("twLevInf").checked = false; state.order.lev = Number(b.dataset.l); updateOrderCalc(); });
     $("openDemoPhotoBtn").onclick = () => openPhoto(state.trades[0] || null);
 
-    // Cloud modal & JSON backup wiring
     $("openCloudBtn").onclick = () => {
       const cfg = getCloudCfg();
       $("cloudUrlInput").value = cfg.url || "";
@@ -1471,6 +1471,37 @@
       document.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => openPhoto(state.trades[Number(b.dataset.ph)]));
     }
 
+    function makeDraggable(el, handle = el, stopInputs = false) {
+      let drag = null;
+      handle.addEventListener("pointerdown", (e) => {
+        if (stopInputs && e.target.closest("button, input, select, label")) return;
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        e.preventDefault();
+        const r = el.getBoundingClientRect();
+        el.style.left = `${r.left}px`;
+        el.style.top = `${r.top}px`;
+        el.style.right = "auto";
+        el.style.bottom = "auto";
+        drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, ptrId: e.pointerId };
+        try { handle.setPointerCapture(e.pointerId); } catch {}
+      });
+      handle.addEventListener("pointermove", (e) => {
+        if (!drag || drag.ptrId !== e.pointerId) return;
+        const maxX = Math.max(8, window.innerWidth - el.offsetWidth - 8);
+        const maxY = Math.max(8, window.innerHeight - el.offsetHeight - 8);
+        el.style.left = `${Math.max(8, Math.min(maxX, e.clientX - drag.dx))}px`;
+        el.style.top = `${Math.max(8, Math.min(maxY, e.clientY - drag.dy))}px`;
+      });
+      const finish = (e) => {
+        if (drag && drag.ptrId === e.pointerId) {
+          try { handle.releasePointerCapture(e.pointerId); } catch {}
+          drag = null;
+        }
+      };
+      handle.addEventListener("pointerup", finish);
+      handle.addEventListener("pointercancel", finish);
+    }
+
     setInterval(() => {
       if (state.replay.active && state.replay.playing) { const full = ensureSeries(state.active); state.replay.index = Math.min(full.length, (state.replay.index || 60) + state.replay.speed); $("repStatus").textContent = `BAR ${state.replay.index}/${full.length}`; }
       if (state.mode === "grid") renderGrid(); else drawMainChart();
@@ -1487,6 +1518,8 @@
     $("allExchangesBtn").classList.toggle("active", state.feedSource === "ALL");
     $("precisionSel").value = state.precision;
     syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar();
+    makeDraggable($("favToolbar"), $("favGrip"));
+    makeDraggable($("objToolbar"), $("objToolbar"), true);
     renderAlerts(); renderTrades(); syncMode();
     fetchAllExchangeCoins(false); connectExchangeWS();
     cloudPull(true).catch(() => {});
