@@ -74,58 +74,23 @@
     .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
 
     button, input, select, a.nav-link-btn {
-      background:
-        radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 52%, var(--btn-edge) 100%);
-      color: var(--text);
-      border: none;
-      border-radius: 5px;
-      height: 28px;
-      padding: 0 8px;
-      font-size: 11px;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 52%, var(--btn-edge) 100%);
+      color: var(--text); border: none; border-radius: 5px; height: 28px; padding: 0 8px; font-size: 11px;
+      cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
       box-shadow: inset 0 0 0 1px var(--btn-edge), inset 0 0 8px var(--btn-edge);
       transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
     button:hover, select:hover, a.nav-link-btn:hover {
-      background:
-        linear-gradient(115deg, var(--btn-edge) 0%, var(--btn-bg) 28%, var(--btn-hover-mid) 50%, var(--btn-bg) 74%, var(--btn-edge) 100%);
-      background-size: 240% 240%;
-      animation: waveSheen 2.4s ease-in-out infinite;
-      color: #ffffff;
+      background: linear-gradient(115deg, var(--btn-edge) 0%, var(--btn-bg) 28%, var(--btn-hover-mid) 50%, var(--btn-bg) 74%, var(--btn-edge) 100%);
+      background-size: 240% 240%; animation: waveSheen 2.4s ease-in-out infinite; color: #ffffff;
       box-shadow: inset 0 0 10px var(--btn-edge), 0 0 12px var(--btn-glow);
     }
-    input[type="text"], input[type="number"], input[type="password"] {
-      cursor: text;
-      background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 55%, var(--btn-edge) 100%);
-    }
-    input[type="color"] {
-      width: 28px; height: 24px; padding: 1px; border-radius: 4px;
-      background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 50%, var(--btn-edge) 100%);
-    }
-    button.primary {
-      background: radial-gradient(125% 135% at 50% 45%, var(--btn-hover-mid) 0%, var(--btn-bg) 58%, var(--btn-edge) 100%);
-      color: #ffffff;
-      font-weight: 600;
-      box-shadow: inset 0 0 8px var(--btn-edge), 0 0 10px var(--btn-glow);
-    }
-    button.active {
-      background: radial-gradient(125% 135% at 50% 50%, var(--btn-hover-mid) 0%, var(--btn-bg) 62%, var(--btn-edge) 100%);
-      color: #ffffff;
-      box-shadow: inset 0 0 9px var(--btn-edge);
-    }
-    button.danger {
-      background: radial-gradient(120% 130% at 50% 50%, rgba(239, 83, 80, 0.22) 0%, var(--btn-bg) 58%, var(--btn-edge) 100%);
-      color: #fecaca;
-    }
-    .nav-btn, a.nav-link-btn, .tf-btn, .tf-pencil, .tool-btn, .fav-tool-btn,
-    .tw-lev-box, .tw-buy-btn, .tw-sell-btn, .grid-tf-sel, .fav-dot {
-      border: none !important;
-    }
+    input[type="text"], input[type="number"], input[type="password"] { cursor: text; background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 55%, var(--btn-edge) 100%); }
+    input[type="color"] { width: 28px; height: 24px; padding: 1px; border-radius: 4px; background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 50%, var(--btn-edge) 100%); }
+    button.primary { background: radial-gradient(125% 135% at 50% 45%, var(--btn-hover-mid) 0%, var(--btn-bg) 58%, var(--btn-edge) 100%); color: #ffffff; font-weight: 600; box-shadow: inset 0 0 8px var(--btn-edge), 0 0 10px var(--btn-glow); }
+    button.active { background: radial-gradient(125% 135% at 50% 50%, var(--btn-hover-mid) 0%, var(--btn-bg) 62%, var(--btn-edge) 100%); color: #ffffff; box-shadow: inset 0 0 9px var(--btn-edge); }
+    button.danger { background: radial-gradient(120% 130% at 50% 50%, rgba(239, 83, 80, 0.22) 0%, var(--btn-bg) 58%, var(--btn-edge) 100%); color: #fecaca; }
+    .nav-btn, a.nav-link-btn, .tf-btn, .tf-pencil, .tool-btn, .fav-tool-btn, .tw-lev-box, .tw-buy-btn, .tw-sell-btn, .grid-tf-sel, .fav-dot { border: none !important; }
     .up { color: var(--up); } .down { color: var(--down); }
 
     .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; }
@@ -192,11 +157,8 @@
 
     @media (max-width: 768px) {
       .top-right .pill, #allExchangesBtn, #refreshCoinsBtn, #reconnectWsBtn, #exportJsonBtn, #importJsonBtn { display: none; }
-      .tool-rail { width: 38px; }
-      .tool-row { width: 38px; height: 30px; }
-      .tool-btn { width: 30px; height: 28px; }
-      #favToolbar { display: none !important; }
-      .metrics-box { display: none; }
+      .tool-rail { width: 38px; } .tool-row { width: 38px; height: 30px; } .tool-btn { width: 30px; height: 28px; }
+      #favToolbar { display: none !important; } .metrics-box { display: none; }
       .ohlc-strip { font-size: 10px; max-width: calc(100% - 88px); }
       .coins-drawer.open { position: fixed; right: 0; top: 42px; bottom: 0; z-index: 50; width: 92vw !important; max-width: 380px; }
       #tradeWindow { width: calc(100vw - 54px); left: 46px !important; right: auto !important; }
@@ -221,23 +183,8 @@
     #gridMode.open { display: grid; }
     .grid-filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
     .grid-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 280px; background: var(--panel); border: 1px dashed var(--border); border-radius: 10px; padding: 24px; text-align: center; }
-    .grid-card {
-      background: var(--panel);
-      border: none;
-      border-radius: 6px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-height: 170px;
-      transition: box-shadow 0.25s ease;
-    }
-    .grid-card:hover {
-      background: linear-gradient(125deg, var(--panel) 0%, var(--btn-bg) 34%, var(--btn-hover-mid) 52%, var(--btn-bg) 74%, var(--panel) 100%);
-      background-size: 280% 280%;
-      animation: waveSheen 2.6s ease-in-out infinite;
-      box-shadow: 0 0 18px var(--btn-glow);
-    }
+    .grid-card { background: var(--panel); border: none; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; min-height: 170px; transition: box-shadow 0.25s ease; }
+    .grid-card:hover { background: linear-gradient(125deg, var(--panel) 0%, var(--btn-bg) 34%, var(--btn-hover-mid) 52%, var(--btn-bg) 74%, var(--panel) 100%); background-size: 280% 280%; animation: waveSheen 2.6s ease-in-out infinite; box-shadow: 0 0 18px var(--btn-glow); }
     .grid-card.selected { box-shadow: inset 0 0 0 1px var(--btn-hover-mid); }
     .grid-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10px; flex-wrap: wrap; background: var(--panel-2); padding: 4px 6px; border-radius: 4px; }
     .grid-tf-sel { height: 20px; padding: 0 4px; font-size: 10px; color: #ffffff; }
@@ -266,40 +213,10 @@
     #alertConfig { position: absolute; right: 118px; top: 52px; z-index: 28; width: 270px; display: none; flex-direction: column; gap: 9px; padding: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; }
     #alertConfig.open { display: flex; }
 
-    #tradeWindow {
-      position: fixed;
-      right: 84px;
-      top: 96px;
-      z-index: 35;
-      width: 326px;
-      max-width: 92vw;
-      max-height: 86vh;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.65);
-      will-change: transform;
-      contain: layout style;
-    }
+    #tradeWindow { position: fixed; right: 84px; top: 96px; z-index: 35; width: 326px; max-width: 92vw; max-height: 86vh; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.65); will-change: transform; contain: layout style; }
     #tradeWindow.open { display: flex; }
     #tradeWindow.collapsed { height: 38px !important; }
-    .tw-head {
-      height: 38px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .tw-head { height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; background: var(--panel-2); border-bottom: 1px solid var(--border); cursor: grab; user-select: none; touch-action: none; font-size: 12px; font-weight: 700; }
     .tw-head:active { cursor: grabbing; }
     .tw-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; overflow: auto; font-size: 11px; }
     .tw-top-pills { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; }
@@ -449,6 +366,7 @@
         <button id="toggleFavBarBtn" class="tf-btn active">★</button>
         <button id="toggleMagnetBtn" class="tf-btn">Магнит</button>
         <button id="toggleReplayBtn" class="tf-btn">Replay</button>
+        <button id="fitHistoryBtn" class="tf-btn" title="Показать всю историю плотно">Вся история</button>
         <button id="resetViewBtn" class="tf-btn">Авто</button>
         <button id="toggleSettingsBtn" class="tf-btn">⚙</button>
       </div>
@@ -676,16 +594,8 @@
       <table>
         <thead>
           <tr>
-            <th>Фото</th>
-            <th>Время</th>
-            <th>Пара</th>
-            <th>Плечо / Маржа</th>
-            <th>Тех. данные монеты</th>
-            <th>Вход</th>
-            <th>Выход/TP</th>
-            <th>Движение %</th>
-            <th>PnL $</th>
-            <th>Статус</th>
+            <th>Фото</th><th>Время</th><th>Пара</th><th>Плечо / Маржа</th><th>Тех. данные монеты</th>
+            <th>Вход</th><th>Выход/TP</th><th>Движение %</th><th>PnL $</th><th>Статус</th>
           </tr>
         </thead>
         <tbody id="tradesTbody"></tbody>
@@ -714,7 +624,7 @@
   <div id="toasts"></div>
 
   <script>
-    const LS_KEY = "tifiscreener_tv_v27";
+    const LS_KEY = "tifiscreener_tv_v29";
     const COINS_CACHE_KEY = "tifiscreener_coins_cache_v3";
     const FAV_COLORS = ["#ef4444", "#22c55e", "#9ca3af", "#f59e0b", "#a855f7"];
     const THEMES = [
@@ -758,9 +668,9 @@
       gridSlots: [], gridInitialized: true,
       active: coins[0], tf: "5m", favTfs: ["1m", "5m", "15m", "1h", "4h"], precision: "auto", entryManual: false,
       slotTfs: {}, slotViews: {}, favs: {}, favTools: ["trend", "ray", "hline", "fib", "rect", "longpos", "shortpos", "ruler"],
-      showFavToolbar: true, feedSource: "ALL", tool: "cursor", selectedId: null, magnet: false,
+      showFavToolbar: true, feedSource: "ALL", tool: "cursor", selectedId: null, magnet: true,
       showVol: true, showEma: false, showGrid: true, autoPrice: true, tv: { ...TV_DEFAULTS },
-      barSpacing: 9, offsetBars: 0, priceMul: 1, pricePan: 0,
+      barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0,
       crosshair: null, alertPreviewPrice: null, hoverAlertId: null, drag: null, draft: null, shiftMeasure: null,
       series: {}, drawings: {}, alerts: [], trades: [], activePositions: [],
       order: { kind: "MARKET", side: "LONG", lev: 10, margin: 300, inf: false },
@@ -769,6 +679,7 @@
 
     const $ = (id) => document.getElementById(id);
     const keyOf = (c) => `${c.ex}:${c.mkt}:${c.sym}`;
+    const seriesKey = (c, tf = state.tf) => `${c.ex}:${c.mkt}:${c.sym}:${tf}`;
     const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const hexToRgba = (hex, alpha) => {
       const h = (hex || "#9ca3af").replace("#", "");
@@ -857,7 +768,7 @@
       state.grid = { cols: Math.max(1, Math.min(6, Number(r.grid?.cols || 2))), rows: Math.max(1, Math.min(6, Number(r.grid?.rows || 2))) };
       state.tv = { ...TV_DEFAULTS, ...(r.tv || {}) };
       state.order = { kind: "MARKET", side: "LONG", lev: 10, margin: 300, inf: false, ...(r.order || {}) };
-      if (r.cfg) { state.showVol = r.cfg.showVol ?? true; state.showEma = r.cfg.showEma ?? false; state.showGrid = r.cfg.showGrid ?? true; state.magnet = Boolean(r.cfg.magnet); state.autoPrice = r.cfg.autoPrice ?? true; }
+      if (r.cfg) { state.showVol = r.cfg.showVol ?? true; state.showEma = r.cfg.showEma ?? false; state.showGrid = r.cfg.showGrid ?? true; state.magnet = r.cfg.magnet ?? true; state.autoPrice = r.cfg.autoPrice ?? true; }
       const custom = Array.isArray(r.customCoins) ? r.customCoins : [], base = loadCachedCoins() || DEFAULT_COINS, map = new Map();
       [...custom, ...base].forEach(c => map.set(keyOf(c), { quote: detectQuote(c.sym), ...c }));
       coins = Array.from(map.values());
@@ -919,37 +830,74 @@
       $("toasts").appendChild(el); setTimeout(() => el.remove(), 4500);
     }
 
-    function ensureSeries(coin) {
-      const k = keyOf(coin);
+    function ensureSeries(coin, tf = state.tf) {
+      const k = seriesKey(coin, tf);
       if (state.series[k]) return state.series[k];
-      let p = coin.price || 100; const arr = [];
-      for (let i = 0; i < 260; i++) { const o = p, c = Math.max(0.000001, o + (Math.random() - 0.495) * p * 0.008); arr.push({ o, h: Math.max(o, c) * 1.003, l: Math.min(o, c) * 0.997, c, v: Math.round(400 + Math.random() * 2600) }); p = c; }
+      const step = Math.max(60, getTfSeconds(tf));
+      const nowSec = Math.floor(Date.now() / 1000);
+      let p = coin.price || 100;
+      const arr = [];
+      for (let i = 0; i < 1500; i++) {
+        const o = p;
+        const c = Math.max(0.000001, o + (Math.random() - 0.495) * p * 0.009);
+        const h = Math.max(o, c) * (1 + Math.random() * 0.006);
+        const l = Math.min(o, c) * (1 - Math.random() * 0.006);
+        arr.push({ t: nowSec - (1499 - i) * step, o, h, l, c, v: Math.round(400 + Math.random() * 2600) });
+        p = c;
+      }
       return (state.series[k] = arr);
     }
-    const getDraws = (c = state.active) => (state.drawings[keyOf(c)] ||= []);
-    function snapPoint(coin, idx, price) {
-      if (!state.magnet) return { i: idx, p: price };
-      const b = ensureSeries(coin)[Math.max(0, Math.min(ensureSeries(coin).length - 1, Math.round(idx)))];
-      if (!b) return { i: idx, p: price };
-      return { i: Math.round(idx), p: [b.o, b.h, b.l, b.c].reduce((a, x) => Math.abs(x - price) < Math.abs(a - price) ? x : a, price) };
+
+    function timeToBarIndex(arr, ts, fallbackIdx = 0) {
+      if (!arr.length) return fallbackIdx;
+      if (!Number.isFinite(ts)) return Math.max(0, Math.min(arr.length - 1, fallbackIdx));
+      if (ts <= arr[0].t) return 0;
+      if (ts >= arr[arr.length - 1].t) return arr.length - 1;
+      let lo = 0, hi = arr.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (arr[mid].t < ts) lo = mid + 1;
+        else hi = mid;
+      }
+      if (lo > 0 && Math.abs(arr[lo - 1].t - ts) < Math.abs(arr[lo].t - ts)) return lo - 1;
+      return lo;
     }
+
+    function syncObjectBarIndices(arr, o) {
+      const i1 = timeToBarIndex(arr, o.t1, o.i1 ?? 0);
+      const i2 = (o.t2 != null) ? timeToBarIndex(arr, o.t2, o.i2 ?? i1) : i1 + ((o.i2 ?? i1) - (o.i1 ?? i1));
+      return { i1, i2 };
+    }
+
+    function snapBarToWick(coin, idx, price, tf = state.tf) {
+      const arr = ensureSeries(coin, tf);
+      const b = arr[Math.max(0, Math.min(arr.length - 1, Math.round(idx)))];
+      if (!b) return { i: idx, p: price, t: Math.floor(Date.now() / 1000) };
+      if (!state.magnet) return { i: Math.round(idx), p: price, t: b.t };
+      const bestP = [b.o, b.h, b.l, b.c].reduce((a, x) => Math.abs(x - price) < Math.abs(a - price) ? x : a, price);
+      return { i: Math.round(idx), p: bestP, t: b.t };
+    }
+
+    const getDraws = (c = state.active) => (state.drawings[keyOf(c)] ||= []);
+    function snapPoint(coin, idx, price, tf = state.tf) { return snapBarToWick(coin, idx, price, tf); }
     function distToSeg(px, py, ax, ay, bx, by) {
       const vx = bx - ax, vy = by - ay, len2 = vx * vx + vy * vy;
       if (len2 < 1e-6) return Math.hypot(px - ax, py - ay);
       const t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / len2));
       return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
     }
-    function getPositionCircles(o, vt, isLong) {
-      const x1 = vt.xOf(o.i1), y1 = vt.yOf(o.p1);
+    function getPositionCircles(o, vt, isLong, idxs) {
+      const x1 = vt.xOf(idxs.i1), y1 = vt.yOf(o.p1);
       const dist = Math.max(26, Math.abs(vt.yOf(o.p2) - y1));
       const xCircle = Math.max(28, Math.min(vt.plotW - 28, x1));
       return { xCircle, yEntry: y1, yTp: isLong ? y1 - dist : y1 - dist * 0.55, ySl: isLong ? y1 - dist * 1.85 : y1 - dist * 1.35 };
     }
     function hitTestObject(o, x, y, vt) {
-      const x1 = vt.xOf(o.i1), y1 = vt.yOf(o.p1), x2 = vt.xOf(o.i2), y2 = vt.yOf(o.p2);
+      const idxs = syncObjectBarIndices(vt.arr, o);
+      const x1 = vt.xOf(idxs.i1), y1 = vt.yOf(o.p1), x2 = vt.xOf(idxs.i2), y2 = vt.yOf(o.p2);
       if (o.type === "ray") return (x >= x1 - 12 && x <= vt.plotW && Math.abs(y - y1) <= 10) ? "move" : null;
       if (o.type === "longpos" || o.type === "shortpos") {
-        const c = getPositionCircles(o, vt, o.type === "longpos");
+        const c = getPositionCircles(o, vt, o.type === "longpos", idxs);
         if (Math.hypot(x - c.xCircle, y - c.yTp) <= 14) return "tp";
         if (Math.hypot(x - c.xCircle, y - c.ySl) <= 14) return "sl";
         if (Math.hypot(x - c.xCircle, y - c.yEntry) <= 14) return "move";
@@ -966,17 +914,17 @@
       return distToSeg(x, y, x1, y1, x2, y2) <= 11 ? "move" : null;
     }
     function clampView(view, arrLen) {
-      view.barSpacing = Math.max(2.5, Math.min(48, view.barSpacing ?? 9));
-      const maxBack = Math.max(50, arrLen - 10);
-      const maxRightSpace = Math.max(120, Math.floor(arrLen * 1.5));
+      view.barSpacing = Math.max(1.0, Math.min(48, view.barSpacing ?? 3.5));
+      const maxBack = Math.max(200, arrLen - 5);
+      const maxRightSpace = Math.max(240, Math.floor(arrLen * 1.5));
       view.offsetBars = Math.max(-maxRightSpace, Math.min(maxBack, view.offsetBars ?? 0));
       view.priceMul = Math.max(0.08, Math.min(16, view.priceMul ?? 1));
       view.pricePan = Math.max(-1e12, Math.min(1e12, view.pricePan ?? 0));
     }
-    function getTransformFor(coin, w, h, view) {
+    function getTransformFor(coin, w, h, view, tf = state.tf) {
       const axisW = w < 520 ? 54 : 74, axisH = 24, plotW = Math.max(30, w - axisW), plotH = Math.max(30, h - axisH);
-      const full = ensureSeries(coin);
-      const arr = (coin === state.active && state.replay.active && state.replay.index != null) ? full.slice(0, state.replay.index) : full;
+      const full = ensureSeries(coin, tf);
+      const arr = (coin === state.active && tf === state.tf && state.replay.active && state.replay.index != null) ? full.slice(0, state.replay.index) : full;
       clampView(view, arr.length);
       const spacing = view.barSpacing, rightAnchorX = plotW - spacing * 2, anchorBarIdx = (arr.length - 1) - view.offsetBars;
       const xOf = (i) => rightAnchorX - (anchorBarIdx - i) * spacing;
@@ -990,8 +938,16 @@
       const min = mid - half, max = mid + half;
       return { axisW, axisH, plotW, plotH, arr, start, slice, xOf, yOf: (p) => plotH - ((p - min) / (max - min || 1)) * (plotH - 18) - 9, pOf: (y) => min + ((plotH - 9 - y) / (plotH - 18)) * (max - min), idxOf, spacing };
     }
+    function fitHistoryView() {
+      const cv = $("chartCanvas"), r = cv.getBoundingClientRect(), axisW = r.width < 520 ? 54 : 74, plotW = Math.max(60, r.width - axisW);
+      const arr = ensureSeries(state.active, state.tf);
+      state.barSpacing = Math.max(1.0, Math.min(48, plotW / Math.max(30, arr.length)));
+      state.offsetBars = Math.max(0, arr.length - Math.floor(plotW / state.barSpacing));
+      state.autoPrice = true; state.pricePan = 0; state.priceMul = 1;
+      drawMainChart();
+    }
     function drawSeriesBars(ctx, vt, isMini) {
-      const style = state.tv.chartType || "candles", bw = Math.max(1.5, vt.spacing * (isMini ? 0.65 : 0.72));
+      const style = state.tv.chartType || "candles", bw = Math.max(1.0, vt.spacing * (isMini ? 0.65 : 0.72));
       if (style === "line") {
         ctx.strokeStyle = state.tv.lineColor || "#ffffff"; ctx.lineWidth = isMini ? 1.4 : 2; ctx.beginPath();
         vt.slice.forEach((b, i) => { const x = vt.xOf(vt.start + i), y = vt.yOf(b.c); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
@@ -1022,8 +978,8 @@
       const pos = state.activePositions.find(p => p.pair === keyOf(state.active));
       if (pos) { if (tpL) pos.tp = Number(tpL.p1); if (slL) pos.sl = Number(slL.p1); if (inL) pos.entry = Number(inL.p1); }
     }
-    function drawPositionCircles(ctx, d, vt, isLong, isSel, isMini) {
-      const c = getPositionCircles(d, vt, isLong), rCircle = isMini ? 6 : 9;
+    function drawPositionCircles(ctx, d, vt, isLong, isSel, isMini, idxs) {
+      const c = getPositionCircles(d, vt, isLong, idxs), rCircle = isMini ? 6 : 9;
       ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.moveTo(c.xCircle, c.yEntry); ctx.lineTo(c.xCircle, c.ySl); ctx.stroke(); ctx.setLineDash([]);
       const drawNode = (y, fill, label) => {
@@ -1039,7 +995,8 @@
     function drawObjects(ctx, coin, vt, isMini = false) {
       const list = [...getDraws(coin), ...(state.draft && state.draft.key === keyOf(coin) ? [state.draft] : [])];
       list.forEach(d => {
-        const x1 = vt.xOf(d.i1), y1 = vt.yOf(d.p1), x2 = vt.xOf(d.i2), y2 = vt.yOf(d.p2);
+        const idxs = syncObjectBarIndices(vt.arr, d);
+        const x1 = vt.xOf(idxs.i1), y1 = vt.yOf(d.p1), x2 = vt.xOf(idxs.i2), y2 = vt.yOf(d.p2);
         const isSel = d.id === state.selectedId && coin === state.active, strokeCol = d.color || "#ffffff";
         ctx.save(); ctx.strokeStyle = strokeCol; ctx.fillStyle = strokeCol; ctx.lineWidth = isSel ? 2.6 : 1.8;
         if (d.style === "dashed") ctx.setLineDash([6, 4]);
@@ -1049,7 +1006,7 @@
         else if (d.type === "channel") { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.moveTo(x1, y1 + 48); ctx.lineTo(x2, y2 + 48); ctx.stroke(); }
         else if (d.type === "fib") { [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1].forEach(lv => { const fy = y1 + (y2 - y1) * lv; ctx.beginPath(); ctx.moveTo(Math.min(x1, x2), fy); ctx.lineTo(Math.max(x1, x2, x1 + 120), fy); ctx.stroke(); }); }
         else if (d.type === "rect") { ctx.fillStyle = hexToRgba(d.fillColor || "#9ca3af", 0.22); ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); }
-        else if (d.type === "longpos" || d.type === "shortpos") drawPositionCircles(ctx, d, vt, d.type === "longpos", isSel, isMini);
+        else if (d.type === "longpos" || d.type === "shortpos") drawPositionCircles(ctx, d, vt, d.type === "longpos", isSel, isMini, idxs);
         else if (d.type === "ruler") { ctx.fillStyle = hexToRgba("#9ca3af", 0.16); ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.font = "11px monospace"; ctx.fillText(`${(((d.p2 - d.p1) / (d.p1 || 1)) * 100).toFixed(2)}%`, x1 + 4, y1 - 4); }
         else { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
         if (isSel && d.type !== "ray" && d.type !== "longpos" && d.type !== "shortpos") {
@@ -1107,7 +1064,7 @@
     }
     function updateOrderCalc() {
       const c = state.active, base = baseCoinName(c.sym);
-      const price = Number($("twEntry").value) || ensureSeries(c).at(-1)?.c || c.price || 1;
+      const price = Number($("twEntry").value) || ensureSeries(c, state.tf).at(-1)?.c || c.price || 1;
       const margin = Math.max(0, Number($("twMargin").value || state.order.margin || 300));
       state.order.margin = margin;
       const lev = state.order.inf ? 100 : Number(state.order.lev || 10);
@@ -1123,7 +1080,7 @@
       if (r.width < 20 || r.height < 20) return;
       cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
       const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
-      const vt = getTransformFor(state.active, r.width, r.height, state);
+      const vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
       ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
       if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.16); for (let i = 0; i <= 6; i++) { const y = (vt.plotH / 6) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vt.plotW, y); ctx.stroke(); } }
       if (state.showVol && vt.slice.length) {
@@ -1153,7 +1110,7 @@
         const ly = vt.yOf(last.c), up = last.c >= last.o, timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
         ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 14, vt.axisW, 28);
         ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly - 1); if (timerStr) ctx.fillText(timerStr, vt.plotW + 4, ly + 11);
-        $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()}</strong> <span class="${up ? "up" : "down"}">O ${fmtPrice(last.o)} H ${fmtPrice(last.h)} L ${fmtPrice(last.l)} C ${fmtPrice(last.c)}</span>`;
+        $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()} (${vt.slice.length}/${vt.arr.length} баров)</strong> <span class="${up ? "up" : "down"}">O ${fmtPrice(last.o)} H ${fmtPrice(last.h)} L ${fmtPrice(last.l)} C ${fmtPrice(last.c)}</span>`;
         if ($("tradeWindow").classList.contains("open")) { if (!state.entryManual) $("twEntry").value = fmtPrice(last.c); updateOrderCalc(); }
       }
       const c = state.active;
@@ -1184,8 +1141,8 @@
       if (r.width < 20 || r.height < 20) return;
       cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
       const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
-      const tf = state.slotTfs[slotIdx] || state.tf, view = (state.slotViews[slotIdx] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 });
-      const vt = getTransformFor(coin, r.width, r.height, view);
+      const tf = state.slotTfs[slotIdx] || state.tf, view = (state.slotViews[slotIdx] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 });
+      const vt = getTransformFor(coin, r.width, r.height, view, tf);
       ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
       if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.14); for (let g = 1; g < 4; g++) { const gy = (vt.plotH / 4) * g; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(vt.plotW, gy); ctx.stroke(); } }
       drawSeriesBars(ctx, vt, true); drawEma(ctx, vt); drawObjects(ctx, coin, vt, true);
@@ -1204,7 +1161,12 @@
       state.gridSlots.push(k); saveAll(); if (state.mode === "grid") renderGrid(); toast(`Добавлено в скринер: ${coin.sym}`);
     }
     function removeCoinFromScreener(coin) { state.gridSlots = state.gridSlots.filter(x => x !== keyOf(coin)); saveAll(); renderGrid(); toast(`Удалено из скринера: ${coin.sym}`); }
-    function addRayAtPoint(coin, idx, price) { const list = getDraws(coin), sp = snapPoint(coin, idx, price); const ray = { id: `ray_${Date.now()}`, type: "ray", i1: sp.i, p1: sp.p, i2: sp.i + 25, p2: sp.p, color: "#ffffff", style: "solid" }; list.push(ray); state.selectedId = ray.id; syncObjToolbar(); saveAll(); }
+    function addRayAtPoint(coin, idx, price) {
+      const arr = ensureSeries(coin, state.tf), list = getDraws(coin), sp = snapPoint(coin, idx, price, state.tf);
+      const t2 = arr[Math.min(arr.length - 1, sp.i + 25)]?.t ?? (sp.t + 25 * getTfSeconds(state.tf));
+      const ray = { id: `ray_${Date.now()}`, type: "ray", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 25, p2: sp.p, t2, color: "#ffffff", style: "solid" };
+      list.push(ray); state.selectedId = ray.id; syncObjToolbar(); saveAll();
+    }
     function toggleFlag(coin, color) { const k = keyOf(coin); state.favs[k] = state.favs[k] === color ? "" : color; saveAll(); renderDrawer(); if (state.mode === "grid") renderGrid(); }
     function addCustomCoin(ex, mkt, rawSym) {
       const sym = (rawSym || "").trim().toUpperCase().replace(/\s+/g, ""); if (!sym) return;
@@ -1238,9 +1200,9 @@
         card.querySelector(".del-slot-btn").onclick = (e) => { e.stopPropagation(); removeCoinFromScreener(c); };
         gm.appendChild(card);
         const cv = card.querySelector("canvas"); let cardDrag = null;
-        cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view); addRayAtPoint(c, vt.idxOf(e.clientX - r.left), vt.pOf(e.clientY - r.top)); drawGridCardCanvas(cv, c, i); };
-        cv.onpointerdown = (e) => { if (e.button === 2) return; e.stopPropagation(); const r = cv.getBoundingClientRect(), view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view); cardDrag = { kind: (e.clientX - r.left) > vt.plotW ? "price" : "cam", x: e.clientX - r.left, y: e.clientY - r.top, ptrId: e.pointerId }; cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {} };
-        cv.onpointermove = (e) => { if (!cardDrag || cardDrag.ptrId !== e.pointerId) return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, view = (state.slotViews[i] ||= { barSpacing: 8, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view); if (cardDrag.kind === "price") view.priceMul = Math.max(0.08, Math.min(16, view.priceMul * Math.exp((y - cardDrag.y) * 0.01))); else { view.offsetBars += (x - cardDrag.x) / vt.spacing; view.pricePan -= vt.pOf(y) - vt.pOf(cardDrag.y); clampView(view, vt.arr.length); } cardDrag.x = x; cardDrag.y = y; drawGridCardCanvas(cv, c, i); };
+        cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), view = (state.slotViews[i] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view, tf); addRayAtPoint(c, vt.idxOf(e.clientX - r.left), vt.pOf(e.clientY - r.top)); drawGridCardCanvas(cv, c, i); };
+        cv.onpointerdown = (e) => { if (e.button === 2) return; e.stopPropagation(); const r = cv.getBoundingClientRect(), view = (state.slotViews[i] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view, tf); cardDrag = { kind: (e.clientX - r.left) > vt.plotW ? "price" : "cam", x: e.clientX - r.left, y: e.clientY - r.top, ptrId: e.pointerId }; cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {} };
+        cv.onpointermove = (e) => { if (!cardDrag || cardDrag.ptrId !== e.pointerId) return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, view = (state.slotViews[i] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view, tf); if (cardDrag.kind === "price") view.priceMul = Math.max(0.08, Math.min(16, view.priceMul * Math.exp((y - cardDrag.y) * 0.01))); else { view.offsetBars += (x - cardDrag.x) / vt.spacing; view.pricePan -= vt.pOf(y) - vt.pOf(cardDrag.y); clampView(view, vt.arr.length); } cardDrag.x = x; cardDrag.y = y; drawGridCardCanvas(cv, c, i); };
         const endT = (e) => { if (cardDrag?.ptrId === e.pointerId) { try { cv.releasePointerCapture(e.pointerId); } catch {} cardDrag = null; } cv.classList.remove("grabbing"); };
         cv.onpointerup = endT; cv.onpointercancel = endT;
         requestAnimationFrame(() => drawGridCardCanvas(cv, c, i));
@@ -1322,7 +1284,7 @@
 
     function buildPhotoImage(tr, reason = "") {
       const coin = coins.find(c => keyOf(c) === tr?.pair) || state.active;
-      const arr = ensureSeries(coin), lastBar = arr.at(-1) || { c: coin.price || 100 };
+      const arr = ensureSeries(coin, state.tf), lastBar = arr.at(-1) || { c: coin.price || 100 };
       const entry = Number(tr?.entry ?? lastBar.c), exit = Number(tr?.exit ?? tr?.tp ?? lastBar.c);
       const side = tr?.side || state.order.side || "LONG", lev = Number(tr?.lev || state.order.lev || 10), margin = Number(tr?.margin || state.order.margin || 300);
       const calc = calcTradePnl(entry, exit, side, margin, lev);
@@ -1347,7 +1309,7 @@
       return cv.toDataURL("image/png");
     }
     function openPhoto(tr) { buildPhotoImage(tr, tr?.reason || ""); $("photoModal").classList.add("open"); }
-    function openPairOnChart(pairKey, focusPrice = null) { const coin = coins.find(c => keyOf(c) === pairKey); if (!coin) return; state.active = coin; state.mode = "chart"; syncCoinSelect(); syncMode(); if (focusPrice != null) { const last = ensureSeries(coin).at(-1); if (last) { state.autoPrice = false; state.pricePan = Number(focusPrice) - last.c; drawMainChart(); } } connectExchangeWS(); }
+    function openPairOnChart(pairKey, focusPrice = null) { const coin = coins.find(c => keyOf(c) === pairKey); if (!coin) return; state.active = coin; state.mode = "chart"; syncCoinSelect(); syncMode(); if (focusPrice != null) { const last = ensureSeries(coin, state.tf).at(-1); if (last) { state.autoPrice = false; state.pricePan = Number(focusPrice) - last.c; drawMainChart(); } } connectExchangeWS(); }
     function checkAlertsAndPositions(coin, price) {
       const k = keyOf(coin);
       state.alerts.forEach(a => { if (!a.active || a.key !== k) return; const prev = a.lastPrice ?? price; const crossed = (a.dir === "up" && prev < a.price && price >= a.price) || (a.dir === "down" && prev > a.price && price <= a.price) || (a.dir === "both" && (prev - a.price) * (price - a.price) <= 0) || Math.abs(price - a.price) <= price * 0.00015; a.lastPrice = price; if (crossed) { a.triggeredAt = getMskTimeStr(); playSound1s(); toast(`Алерт ${coin.sym} @ ${fmtPrice(a.price)}`, () => openPairOnChart(a.key, a.price)); if (a.remaining !== Infinity) { a.remaining -= 1; if (a.remaining <= 0) a.active = false; } saveAll(); renderAlerts(); } });
@@ -1364,8 +1326,21 @@
     const tfToOkx = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" };
     async function loadRestHistory(coin) {
       try {
-        if (coin.ex === "BYBIT") { const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[state.tf] || "5"; const j = await (await fetch(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${coin.sym}&interval=${iv}&limit=200`, { signal: AbortSignal.timeout(4000) })).json(); if (Array.isArray(j?.result?.list) && j.result.list.length) { state.series[keyOf(coin)] = j.result.list.slice().reverse().map(r => ({ o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })); coin.price = state.series[keyOf(coin)].at(-1).c; } }
-        else if (coin.ex === "OKX") { const bar = tfToOkx[state.tf] || "5m"; const j = await (await fetch(`https://www.okx.com/api/v5/market/candles?instId=${coin.sym}&bar=${bar}&limit=200`, { signal: AbortSignal.timeout(4000) })).json(); if (Array.isArray(j?.data) && j.data.length) { state.series[keyOf(coin)] = j.data.slice().reverse().map(r => ({ o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })); coin.price = state.series[keyOf(coin)].at(-1).c; } }
+        if (coin.ex === "BYBIT") {
+          const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[state.tf] || "5";
+          const j = await (await fetch(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${coin.sym}&interval=${iv}&limit=1000`, { signal: AbortSignal.timeout(5000) })).json();
+          if (Array.isArray(j?.result?.list) && j.result.list.length) {
+            state.series[seriesKey(coin, state.tf)] = j.result.list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+            coin.price = state.series[seriesKey(coin, state.tf)].at(-1).c;
+          }
+        } else if (coin.ex === "OKX") {
+          const bar = tfToOkx[state.tf] || "5m";
+          const j = await (await fetch(`https://www.okx.com/api/v5/market/candles?instId=${coin.sym}&bar=${bar}&limit=300`, { signal: AbortSignal.timeout(5000) })).json();
+          if (Array.isArray(j?.data) && j.data.length) {
+            state.series[seriesKey(coin, state.tf)] = j.data.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+            coin.price = state.series[seriesKey(coin, state.tf)].at(-1).c;
+          }
+        }
       } catch {}
     }
     async function connectExchangeWS() {
@@ -1378,11 +1353,11 @@
           const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[state.tf] || "5";
           const ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`); activeWs = ws;
           ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [`kline.${iv}.${coin.sym}`, `tickers.${coin.sym}`] })); $("feedLabel").textContent = `BYBIT ${coin.mkt}`; $("feedDot").style.background = "#26a69a"; };
-          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null; if (k) { const last = ensureSeries(coin).at(-1); if (last) { last.o = +k.open; last.h = Math.max(last.h, +k.high); last.l = Math.min(last.l, +k.low); last.c = +k.close; last.v = +k.volume; coin.price = +k.close; checkAlertsAndPositions(coin, +k.close); syncMode(); } } };
+          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null; if (k) { const arr = ensureSeries(coin, state.tf), ts = Math.floor(+k.start / 1000), last = arr.at(-1); if (last && last.t === ts) { last.o = +k.open; last.h = Math.max(last.h, +k.high); last.l = Math.min(last.l, +k.low); last.c = +k.close; last.v = +k.volume; } else arr.push({ t: ts, o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }); coin.price = +k.close; checkAlertsAndPositions(coin, +k.close); syncMode(); } };
         } else {
           const ch = `candle${tfToOkx[state.tf] || "5m"}`; const ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public"); activeWs = ws;
           ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: ch, instId: coin.sym }, { channel: "tickers", instId: coin.sym }] })); $("feedLabel").textContent = `OKX ${coin.mkt}`; $("feedDot").style.background = "#9ca3af"; };
-          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const r = msg?.data?.[0]; if (msg?.arg?.channel?.startsWith("candle") && r) { const last = ensureSeries(coin).at(-1); if (last) { last.o = +r[1]; last.h = Math.max(last.h, +r[2]); last.l = Math.min(last.l, +r[3]); last.c = +r[4]; last.v = +r[5]; coin.price = +r[4]; checkAlertsAndPositions(coin, +r[4]); syncMode(); } } };
+          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const r = msg?.data?.[0]; if (msg?.arg?.channel?.startsWith("candle") && r) { const arr = ensureSeries(coin, state.tf), ts = Math.floor(+r[0] / 1000), last = arr.at(-1); if (last && last.t === ts) { last.o = +r[1]; last.h = Math.max(last.h, +r[2]); last.l = Math.min(last.l, +r[3]); last.c = +r[4]; last.v = +r[5]; } else arr.push({ t: ts, o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }); coin.price = +r[4]; checkAlertsAndPositions(coin, +r[4]); syncMode(); } };
         }
       } catch { $("feedLabel").textContent = "WS ERR"; }
     }
@@ -1395,20 +1370,21 @@
     $("landingThemeSel").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
 
     function placeOrUpdateTpSlLines(entryPrice, mode = "BOTH") {
-      const c = state.active, idx = ensureSeries(c).length - 1, isShort = state.order.side === "SHORT", entry = Number(entryPrice || c.price || 100);
+      const c = state.active, arr = ensureSeries(c, state.tf), idx = arr.length - 1, ts = arr[idx]?.t ?? Math.floor(Date.now() / 1000);
+      const isShort = state.order.side === "SHORT", entry = Number(entryPrice || c.price || 100);
       const movePct = Math.max(0.1, Number($("twMovePct").value || 2)) / 100;
       const tp = Number($("twTp").value) || entry * (isShort ? (1 - movePct) : (1 + movePct));
       const sl = Number($("twSl").value) || entry * (isShort ? (1 + movePct * 0.5) : (1 - movePct * 0.5));
       $("twTp").value = fmtPrice(tp); $("twSl").value = fmtPrice(sl);
       const draws = getDraws(c).filter(d => !d.role && d.type !== "longpos" && d.type !== "shortpos");
-      draws.push({ id: `in_${Date.now()}`, role: "ENTRY", type: "hline", i1: idx, p1: entry, i2: idx + 1, p2: entry, color: "#ffffff", style: "dashed" });
-      if (mode === "BOTH" || mode === "TP") draws.push({ id: `tp_${Date.now() + 1}`, role: "TP", type: "hline", i1: idx, p1: tp, i2: idx + 1, p2: tp, color: "#26a69a", style: "dashed" });
-      if (mode === "BOTH" || mode === "SL") draws.push({ id: `sl_${Date.now() + 2}`, role: "SL", type: "hline", i1: idx, p1: sl, i2: idx + 1, p2: sl, color: "#ef5350", style: "dashed" });
-      draws.push({ id: `pos_${Date.now() + 3}`, type: isShort ? "shortpos" : "longpos", i1: idx, p1: entry, i2: idx + 1, p2: tp, color: "#ffffff", style: "solid" });
+      draws.push({ id: `in_${Date.now()}`, role: "ENTRY", type: "hline", i1: idx, p1: entry, t1: ts, i2: idx + 1, p2: entry, t2: ts, color: "#ffffff", style: "dashed" });
+      if (mode === "BOTH" || mode === "TP") draws.push({ id: `tp_${Date.now() + 1}`, role: "TP", type: "hline", i1: idx, p1: tp, t1: ts, i2: idx + 1, p2: tp, t2: ts, color: "#26a69a", style: "dashed" });
+      if (mode === "BOTH" || mode === "SL") draws.push({ id: `sl_${Date.now() + 2}`, role: "SL", type: "hline", i1: idx, p1: sl, t1: ts, i2: idx + 1, p2: sl, t2: ts, color: "#ef5350", style: "dashed" });
+      draws.push({ id: `pos_${Date.now() + 3}`, type: isShort ? "shortpos" : "longpos", i1: idx, p1: entry, t1: ts, i2: idx + 1, p2: tp, t2: ts, color: "#ffffff", style: "solid" });
       state.drawings[keyOf(c)] = draws; saveAll(); drawMainChart();
     }
     function openTradeWithSide(side) {
-      state.order.side = side; const c = state.active, p = Number($("twEntry").value) || ensureSeries(c).at(-1)?.c || c.price || 100;
+      state.order.side = side; const c = state.active, p = Number($("twEntry").value) || ensureSeries(c, state.tf).at(-1)?.c || c.price || 100;
       const lev = state.order.inf ? 100 : Number(state.order.lev || 10), margin = Math.max(1, Number($("twMargin").value || 300));
       state.entryManual = true;
       state.activePositions = state.activePositions.filter(x => x.pair !== keyOf(c));
@@ -1428,7 +1404,7 @@
     }
 
     $("enterTradeBtn").onclick = () => {
-      const p = ensureSeries(state.active).at(-1)?.c || state.active.price || 100;
+      const p = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 100;
       $("twEntry").value = fmtPrice(p); $("twMargin").value = String(state.order.margin || 300); $("twLevInf").checked = Boolean(state.order.inf);
       updateOrderCalc(); $("tradeWindow").classList.add("open");
     };
@@ -1455,41 +1431,49 @@
 
     const cv = $("chartCanvas"), mainTouches = new Map();
     let mainPinchDist = 0;
-    cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state); if (x <= vt.plotW && y <= vt.plotH) { addRayAtPoint(state.active, vt.idxOf(x), vt.pOf(y)); drawMainChart(); } };
+    cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf); if (x <= vt.plotW && y <= vt.plotH) { addRayAtPoint(state.active, vt.idxOf(x), vt.pOf(y)); drawMainChart(); } };
     cv.onpointerleave = () => { state.crosshair = null; state.hoverAlertId = null; if (!$("alertConfig").classList.contains("open")) state.alertPreviewPrice = null; drawMainChart(); };
     cv.onpointerdown = (e) => {
       if (e.button === 2) return; mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (mainTouches.size >= 2) { const pts = Array.from(mainTouches.values()); mainPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); state.drag = { kind: "pinch" }; return; }
-      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state), idx = vt.idxOf(x), price = vt.pOf(y);
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf), idx = vt.idxOf(x), price = vt.pOf(y);
       if (x > vt.plotW) { state.drag = { kind: "price", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); return; }
       if (y > vt.plotH) { state.drag = { kind: "ribbon", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); return; }
       if (e.shiftKey) { state.shiftMeasure = { i1: idx, p1: price, i2: idx, p2: price }; state.drag = { kind: "shift", x, y, ptrId: e.pointerId }; return; }
       const list = getDraws();
       for (let i = list.length - 1; i >= 0; i--) { const h = hitTestObject(list[i], x, y, vt); if (h) { state.tool = "cursor"; syncToolButtons(); state.selectedId = list[i].id; syncObjToolbar(); state.drag = { kind: "draw", id: list[i].id, handle: h, x, y, idx, price, ptrId: e.pointerId }; cv.classList.add("grabbing"); drawMainChart(); return; } }
       if (state.tool === "cursor") { state.selectedId = null; syncObjToolbar(); state.drag = { kind: "camera", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); }
-      else { const sp = snapPoint(state.active, idx, price); state.draft = { key: keyOf(state.active), id: String(Date.now()), type: state.tool, i1: sp.i, p1: sp.p, i2: sp.i + (state.tool === "ray" ? 20 : 0), p2: sp.p, fillColor: "#9ca3af", color: "#ffffff", style: "solid" }; }
+      else { const sp = snapPoint(state.active, idx, price, state.tf); state.draft = { key: keyOf(state.active), id: String(Date.now()), type: state.tool, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + (state.tool === "ray" ? 20 : 0), p2: sp.p, t2: sp.t, fillColor: "#9ca3af", color: "#ffffff", style: "solid" }; }
     };
     cv.onpointermove = (e) => {
       if (mainTouches.has(e.pointerId)) mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (mainTouches.size >= 2 && state.drag?.kind === "pinch") { const pts = Array.from(mainTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (mainPinchDist > 0) { state.barSpacing *= dist / mainPinchDist; clampView(state, ensureSeries(state.active).length); drawMainChart(); } mainPinchDist = dist; return; }
+      if (mainTouches.size >= 2 && state.drag?.kind === "pinch") { const pts = Array.from(mainTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (mainPinchDist > 0) { state.barSpacing *= dist / mainPinchDist; clampView(state, ensureSeries(state.active, state.tf).length); drawMainChart(); } mainPinchDist = dist; return; }
       const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; state.crosshair = { x, y };
-      const vt = getTransformFor(state.active, r.width, r.height, state), idx = vt.idxOf(x), price = vt.pOf(y);
+      const vt = getTransformFor(state.active, r.width, r.height, state, state.tf), idx = vt.idxOf(x), price = vt.pOf(y);
       if (x > vt.plotW - 120 && y > 10 && y < vt.plotH - 10) state.alertPreviewPrice = price; else if (!$("alertConfig").classList.contains("open")) state.alertPreviewPrice = null;
       if (state.drag?.kind === "shift") { state.shiftMeasure.i2 = idx; state.shiftMeasure.p2 = price; drawMainChart(); return; }
-      if (state.draft) { const sp = snapPoint(state.active, idx, price); state.draft.i2 = sp.i; state.draft.p2 = sp.p; drawMainChart(); return; }
+      if (state.draft) { const sp = snapPoint(state.active, idx, price, state.tf); state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t; drawMainChart(); return; }
       if (!state.drag || state.drag.ptrId !== e.pointerId) { drawMainChart(); return; }
       const d = state.drag;
       if (d.kind === "price") { state.autoPrice = false; state.priceMul = Math.max(0.08, Math.min(16, state.priceMul * Math.exp((y - d.y) * 0.008))); }
-      else if (d.kind === "ribbon") { state.barSpacing = Math.max(2.5, Math.min(48, state.barSpacing * Math.exp((x - d.x) * 0.01))); }
+      else if (d.kind === "ribbon") { state.barSpacing = Math.max(1.0, Math.min(48, state.barSpacing * Math.exp((x - d.x) * 0.01))); }
       else if (d.kind === "camera") { state.offsetBars += (x - d.x) / vt.spacing; state.autoPrice = false; state.pricePan -= vt.pOf(y) - vt.pOf(d.y); clampView(state, vt.arr.length); }
       else if (d.kind === "draw") {
         const obj = getDraws().find(o => o.id === d.id);
         if (obj) {
-          if (obj.type === "ray") obj.p1 = snapPoint(state.active, idx, price).p;
+          const arr = vt.arr;
+          if (obj.type === "ray") { const sp = snapPoint(state.active, idx, price, state.tf); obj.p1 = sp.p; obj.t1 = sp.t; }
           else if (obj.type === "longpos" || obj.type === "shortpos") { if (d.handle === "move") { const dp = price - d.price; obj.p1 += dp; obj.p2 += dp; d.price = price; } else obj.p2 = price; }
-          else if (d.handle === "p1") { const sp = snapPoint(state.active, idx, price); obj.i1 = sp.i; obj.p1 = sp.p; }
-          else if (d.handle === "p2") { const sp = snapPoint(state.active, idx, price); obj.i2 = sp.i; obj.p2 = sp.p; }
-          else { const di = idx - d.idx, dp = price - d.price; obj.i1 += di; obj.i2 += di; obj.p1 += dp; obj.p2 += dp; d.idx = idx; d.price = price; }
+          else if (d.handle === "p1") { const sp = snapPoint(state.active, idx, price, state.tf); obj.i1 = sp.i; obj.p1 = sp.p; obj.t1 = sp.t; }
+          else if (d.handle === "p2") { const sp = snapPoint(state.active, idx, price, state.tf); obj.i2 = sp.i; obj.p2 = sp.p; obj.t2 = sp.t; }
+          else {
+            const di = Math.round(idx - d.idx), dp = price - d.price;
+            const idxs = syncObjectBarIndices(arr, obj);
+            const ni1 = Math.max(0, Math.min(arr.length - 1, idxs.i1 + di));
+            const ni2 = Math.max(0, Math.min(arr.length - 1, idxs.i2 + di));
+            obj.i1 = ni1; obj.i2 = ni2; obj.t1 = arr[ni1]?.t ?? obj.t1; obj.t2 = arr[ni2]?.t ?? obj.t2;
+            obj.p1 += dp; obj.p2 += dp; d.idx = idx; d.price = price;
+          }
           if (obj.role) syncTradeLinesToInputs();
         }
       }
@@ -1499,12 +1483,17 @@
       mainTouches.delete(e.pointerId); if (mainTouches.size < 2) mainPinchDist = 0; cv.classList.remove("grabbing");
       if (state.drag?.kind === "draw") { syncTradeLinesToInputs(); saveAll(); }
       if (state.drag?.kind === "shift") state.shiftMeasure = null;
-      if (state.draft) { if (state.draft.type === "ray") state.draft.i2 = state.draft.i1 + 20; if (state.draft.type === "longpos" || state.draft.type === "shortpos") { const base = state.draft.p1 || 100; state.draft.p2 = base * (state.draft.type === "longpos" ? 1.02 : 0.98); } getDraws().push(state.draft); state.selectedId = state.draft.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); }
+      if (state.draft) {
+        const arr = ensureSeries(state.active, state.tf);
+        if (state.draft.type === "ray") { state.draft.i2 = state.draft.i1 + 20; state.draft.t2 = arr[Math.min(arr.length - 1, state.draft.i2)]?.t ?? state.draft.t1; }
+        if (state.draft.type === "longpos" || state.draft.type === "shortpos") { const base = state.draft.p1 || 100; state.draft.p2 = base * (state.draft.type === "longpos" ? 1.02 : 0.98); }
+        getDraws().push(state.draft); state.selectedId = state.draft.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll();
+      }
       state.drag = null; drawMainChart();
     };
     cv.onpointerup = finishMainPointer; cv.onpointercancel = finishMainPointer;
-    cv.ondblclick = (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state); if ((e.clientX - r.left) > vt.plotW) { state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; drawMainChart(); return; } $("cfgResetAll").click(); };
-    cv.onwheel = (e) => { e.preventDefault(); const clamped = Math.max(-120, Math.min(120, e.deltaY)), factor = Math.exp((clamped / 120) * 0.14), r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state); if (e.shiftKey || (e.clientX - r.left) > vt.plotW) { state.autoPrice = false; state.priceMul = Math.max(0.08, Math.min(16, state.priceMul * factor)); } else if (e.altKey) state.offsetBars += (clamped / 120) * 24; else state.barSpacing = Math.max(2.5, Math.min(48, state.barSpacing / factor)); clampView(state, vt.arr.length); drawMainChart(); };
+    cv.ondblclick = (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); if ((e.clientX - r.left) > vt.plotW) { state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; drawMainChart(); return; } $("cfgResetAll").click(); };
+    cv.onwheel = (e) => { e.preventDefault(); const clamped = Math.max(-120, Math.min(120, e.deltaY)), factor = Math.exp((clamped / 120) * 0.14), r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); if (e.shiftKey || (e.clientX - r.left) > vt.plotW) { state.autoPrice = false; state.priceMul = Math.max(0.08, Math.min(16, state.priceMul * factor)); } else if (e.altKey) state.offsetBars += (clamped / 120) * 40; else state.barSpacing = Math.max(1.0, Math.min(48, state.barSpacing / factor)); clampView(state, vt.arr.length); drawMainChart(); };
 
     $("toggleFavBarBtn").onclick = () => { state.showFavToolbar = !state.showFavToolbar; saveAll(); renderToolsAndFavBar(); };
     $("precisionSel").onchange = (e) => { state.precision = e.target.value; saveAll(); syncMode(); };
@@ -1540,7 +1529,8 @@
     $("cfgGrid").onchange = (e) => { state.showGrid = e.target.checked; saveAll(); syncMode(); };
     $("cfgMagnet").onchange = (e) => { state.magnet = e.target.checked; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); };
     $("cfgAuto").onchange = (e) => { state.autoPrice = e.target.checked; if (state.autoPrice) state.pricePan = 0; drawMainChart(); };
-    $("cfgResetAll").onclick = () => { state.offsetBars = 0; state.barSpacing = 9; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true; state.slotViews = {}; saveAll(); syncMode(); };
+    $("fitHistoryBtn").onclick = fitHistoryView;
+    $("cfgResetAll").onclick = () => { state.offsetBars = 0; state.barSpacing = 3.5; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true; state.slotViews = {}; saveAll(); syncMode(); };
     $("resetViewBtn").onclick = () => $("cfgResetAll").click();
     $("openObjectsBtn").onclick = () => { renderObjectsDrawer(); $("objectsDrawer").classList.toggle("open"); };
     $("closeObjectsBtn").onclick = () => $("objectsDrawer").classList.remove("open");
@@ -1557,9 +1547,9 @@
     $("dlPhotoBtn").onclick = () => { const a = document.createElement("a"); a.href = $("photoCanvas").toDataURL("image/png"); a.download = `${state.active.sym}_${state.tf}.png`; a.click(); };
     $("shotBtn").onclick = () => openPhoto(state.trades[0] || null);
     ["drSearch","drSort"].forEach(id => $(id).oninput = renderDrawer);
-    $("toggleReplayBtn").onclick = () => { state.replay.active = !state.replay.active; if (state.replay.active && state.replay.index == null) state.replay.index = Math.max(60, ensureSeries(state.active).length - 40); $("replayBar").classList.toggle("open", state.replay.active); $("toggleReplayBtn").classList.toggle("active", state.replay.active); drawMainChart(); };
+    $("toggleReplayBtn").onclick = () => { state.replay.active = !state.replay.active; if (state.replay.active && state.replay.index == null) state.replay.index = Math.max(60, ensureSeries(state.active, state.tf).length - 40); $("replayBar").classList.toggle("open", state.replay.active); $("toggleReplayBtn").classList.toggle("active", state.replay.active); drawMainChart(); };
     $("repPlay").onclick = () => { state.replay.playing = !state.replay.playing; $("repPlay").textContent = state.replay.playing ? "⏸ Пауза" : "▶ Старт"; };
-    $("repStep").onclick = () => { const full = ensureSeries(state.active); state.replay.index = Math.min(full.length, (state.replay.index || 60) + 1); drawMainChart(); };
+    $("repStep").onclick = () => { const full = ensureSeries(state.active, state.tf); state.replay.index = Math.min(full.length, (state.replay.index || 60) + 1); drawMainChart(); };
     $("repBack").onclick = () => { state.replay.index = Math.max(40, (state.replay.index || 120) - 20); drawMainChart(); };
     $("repSpeed").onchange = (e) => state.replay.speed = Number(e.target.value);
     $("plusAlertBtn").onmouseenter = () => { const p = Number($("plusAlertBtn").dataset.price || state.alertPreviewPrice || 0); if (p) { state.alertPreviewPrice = p; drawMainChart(); } };
@@ -1581,7 +1571,7 @@
     function renderTrades() {
       $("tradeCount").textContent = String(state.trades.length + state.activePositions.length);
       const makeTechHtml = (coin) => `<div class="mono" style="font-size:10px;line-height:1.35"><div>Vol: <strong>${fmtCompactVol(coin.vol)}</strong> · 24h: <strong class="${coin.chg>=0?"up":"down"}">${coin.chg>=0?"+":""}${Number(coin.chg||0).toFixed(1)}%</strong></div><div>VolR: <strong>${Number(coin.volRatio||4.54).toFixed(2)}%</strong> · NATR: <strong>${Number(coin.natr||6.083).toFixed(3)}%</strong></div><div>Trades: <strong>${fmtCompactTrades(coin.trades)}</strong> · Corr: <strong>${Number(coin.corr??-20.1).toFixed(1)}%</strong></div></div>`;
-      const openRows = state.activePositions.map(t => { const coin = coins.find(c => keyOf(c) === t.pair) || state.active, lastP = ensureSeries(coin).at(-1)?.c || t.entry, calc = calcTradePnl(t.entry, lastP, t.side, t.margin || state.order.margin || 300, t.lev || state.order.lev || 10), cls = calc.pnlUsd >= 0 ? "up" : "down"; return `<tr><td>—</td><td class="mono">${t.time}</td><td class="mono"><strong>${baseCoinName(t.sym)}</strong> · ${t.side}</td><td class="mono">${t.lev||10}x / ${t.margin||300}$</td><td>${makeTechHtml(coin)}</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${fmtPrice(lastP)}</td><td class="mono ${cls}">${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%</td><td class="mono ${cls}">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$</td><td>OPEN</td></tr>`; });
+      const openRows = state.activePositions.map(t => { const coin = coins.find(c => keyOf(c) === t.pair) || state.active, lastP = ensureSeries(coin, state.tf).at(-1)?.c || t.entry, calc = calcTradePnl(t.entry, lastP, t.side, t.margin || state.order.margin || 300, t.lev || state.order.lev || 10), cls = calc.pnlUsd >= 0 ? "up" : "down"; return `<tr><td>—</td><td class="mono">${t.time}</td><td class="mono"><strong>${baseCoinName(t.sym)}</strong> · ${t.side}</td><td class="mono">${t.lev||10}x / ${t.margin||300}$</td><td>${makeTechHtml(coin)}</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${fmtPrice(lastP)}</td><td class="mono ${cls}">${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%</td><td class="mono ${cls}">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$</td><td>OPEN</td></tr>`; });
       const doneRows = state.trades.map((t, i) => { const coin = coins.find(c => keyOf(c) === t.pair) || state.active, calc = calcTradePnl(t.entry, t.exit ?? t.entry, t.side, t.margin || state.order.margin || 300, t.lev || state.order.lev || 10), cls = calc.pnlUsd >= 0 ? "up" : "down", src = buildPhotoImage(t, t.reason || ""); return `<tr><td><img class="shot-thumb" data-ph="${i}" src="${src}" alt="shot" /></td><td class="mono">${t.time}</td><td class="mono"><strong>${baseCoinName(t.sym)}</strong> · ${t.side}</td><td class="mono">${t.lev||10}x / ${t.margin||300}$</td><td>${makeTechHtml(coin)}</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${fmtPrice(t.exit ?? t.entry)}</td><td class="mono ${cls}">${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%</td><td class="mono ${cls}">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$</td><td>${t.reason || "DONE"}</td></tr>`; });
       $("tradesTbody").innerHTML = [...openRows, ...doneRows].join("") || `<tr><td colspan="10" style="color:var(--muted)">Сделок пока нет</td></tr>`;
       document.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => openPhoto(state.trades[Number(b.dataset.ph)]));
@@ -1604,23 +1594,13 @@
         const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
         const curTx = m.m41 || 0, curTy = m.m42 || 0;
         const baseLeft = r.left - curTx, baseTop = r.top - curTy;
-        drag = {
-          dx: e.clientX - r.left,
-          dy: e.clientY - r.top,
-          baseLeft,
-          baseTop,
-          maxX: Math.max(8, window.innerWidth - el.offsetWidth - 8),
-          maxY: Math.max(8, window.innerHeight - el.offsetHeight - 8),
-          ptrId: e.pointerId
-        };
-        pendingX = r.left;
-        pendingY = r.top;
+        drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, baseLeft, baseTop, maxX: Math.max(8, window.innerWidth - el.offsetWidth - 8), maxY: Math.max(8, window.innerHeight - el.offsetHeight - 8), ptrId: e.pointerId };
+        pendingX = r.left; pendingY = r.top;
         try { handle.setPointerCapture(e.pointerId); } catch {}
       });
       handle.addEventListener("pointermove", (e) => {
         if (!drag || drag.ptrId !== e.pointerId) return;
-        pendingX = e.clientX - drag.dx;
-        pendingY = e.clientY - drag.dy;
+        pendingX = e.clientX - drag.dx; pendingY = e.clientY - drag.dy;
         if (!rafId) rafId = requestAnimationFrame(applyPos);
       });
       const finish = (e) => {
@@ -1635,7 +1615,7 @@
     }
 
     setInterval(() => {
-      if (state.replay.active && state.replay.playing) { const full = ensureSeries(state.active); state.replay.index = Math.min(full.length, (state.replay.index || 60) + state.replay.speed); $("repStatus").textContent = `BAR ${state.replay.index}/${full.length}`; }
+      if (state.replay.active && state.replay.playing) { const full = ensureSeries(state.active, state.tf); state.replay.index = Math.min(full.length, (state.replay.index || 60) + state.replay.speed); $("repStatus").textContent = `BAR ${state.replay.index}/${full.length}`; }
       if (state.mode === "grid") { document.querySelectorAll("#gridMode .grid-card canvas").forEach((cv, idx) => { const list = getGridCoins(); if (list[idx]) drawGridCardCanvas(cv, list[idx], idx); }); }
       else drawMainChart();
     }, 1000);
