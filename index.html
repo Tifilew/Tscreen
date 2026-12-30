@@ -7,90 +7,132 @@
   <title>TifiScreener — TradingView Style Terminal</title>
   <style>
     :root, html[data-theme="dark"] {
-      --bg: #0b0e14; --panel: #0e1117; --panel-2: #06070a; --border: #3a3f4b;
+      --bg: #0b0e14; --panel: #0e1117; --panel-2: #06070a; --border: rgba(255, 255, 255, 0.08);
       --text: #e5e7eb; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
       --up: #26a69a; --down: #ef5350; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.12);
       --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
       --overlay-bg: rgba(10, 12, 18, 0.90); --photo-bg: #0b0e14;
-      --btn-bg: #111622; --btn-edge: rgba(4, 6, 10, 0.72); --btn-hover-mid: rgba(148, 163, 184, 0.28); --btn-glow: rgba(148, 163, 184, 0.20);
+      --btn-bg: rgba(255, 255, 255, 0.045); --btn-hover-bg: rgba(255, 255, 255, 0.10); --btn-active-bg: rgba(255, 255, 255, 0.15);
+      --btn-glow: rgba(148, 163, 184, 0.18);
     }
     html[data-theme="light"] {
-      --bg: #11141a; --panel: #0b0d12; --panel-2: #050608; --border: #4b5563;
+      --bg: #11141a; --panel: #0b0d12; --panel-2: #050608; --border: rgba(255, 255, 255, 0.10);
       --text: #f3f4f6; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
       --up: #26a69a; --down: #ef5350; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
       --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.24);
       --overlay-bg: rgba(10, 12, 18, 0.94); --photo-bg: #0b0e14;
-      --btn-bg: #161b24; --btn-edge: rgba(5, 7, 11, 0.68); --btn-hover-mid: rgba(209, 213, 219, 0.26); --btn-glow: rgba(209, 213, 219, 0.18);
+      --btn-bg: rgba(255, 255, 255, 0.06); --btn-hover-bg: rgba(255, 255, 255, 0.13); --btn-active-bg: rgba(255, 255, 255, 0.19);
+      --btn-glow: rgba(209, 213, 219, 0.16);
     }
     html[data-theme="oled"] {
-      --bg: #000000; --panel: #050608; --panel-2: #020304; --border: #374151;
+      --bg: #000000; --panel: #050608; --panel-2: #020304; --border: rgba(255, 255, 255, 0.07);
       --text: #f3f4f6; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
       --up: #10b981; --down: #f43f5e; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.1);
       --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
       --overlay-bg: rgba(4, 5, 8, 0.95); --photo-bg: #000000;
-      --btn-bg: #090b10; --btn-edge: rgba(0, 0, 0, 0.85); --btn-hover-mid: rgba(156, 163, 175, 0.24); --btn-glow: rgba(156, 163, 175, 0.16);
+      --btn-bg: rgba(255, 255, 255, 0.04); --btn-hover-bg: rgba(255, 255, 255, 0.09); --btn-active-bg: rgba(255, 255, 255, 0.14);
+      --btn-glow: rgba(156, 163, 175, 0.14);
     }
     html[data-theme="midnight"] {
-      --bg: #071324; --panel: #080d16; --panel-2: #04060b; --border: #3b4b63;
-      --text: #e5e7eb; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --bg: #071324; --panel: #080d16; --panel-2: #04060b; --border: rgba(56, 189, 248, 0.14);
+      --text: #e5e7eb; --muted: #93b0cf; --accent: #38bdf8; --accent-ink: #ffffff;
       --up: #2dd4bf; --down: #fb7185; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.12);
-      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --line-default: #ffffff; --fill-gray: rgba(56, 189, 248, 0.18);
       --overlay-bg: rgba(8, 13, 22, 0.94); --photo-bg: #071324;
-      --btn-bg: #0d1d34; --btn-edge: rgba(3, 9, 18, 0.78); --btn-hover-mid: rgba(56, 189, 248, 0.28); --btn-glow: rgba(56, 189, 248, 0.22);
+      --btn-bg: rgba(56, 189, 248, 0.08); --btn-hover-bg: rgba(56, 189, 248, 0.18); --btn-active-bg: rgba(56, 189, 248, 0.26);
+      --btn-glow: rgba(56, 189, 248, 0.22);
     }
     html[data-theme="nord"] {
-      --bg: #1b2028; --panel: #0c0f14; --panel-2: #050608; --border: #4c566a;
-      --text: #eceff4; --muted: #9aa5b8; --accent: #6b7280; --accent-ink: #ffffff;
+      --bg: #1b2028; --panel: #141820; --panel-2: #0f1218; --border: rgba(136, 192, 208, 0.14);
+      --text: #eceff4; --muted: #9aa5b8; --accent: #88c0d0; --accent-ink: #ffffff;
       --up: #a3be8c; --down: #bf616a; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
-      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --line-default: #ffffff; --fill-gray: rgba(136, 192, 208, 0.18);
       --overlay-bg: rgba(12, 15, 20, 0.95); --photo-bg: #1b2028;
-      --btn-bg: #242b36; --btn-edge: rgba(11, 14, 19, 0.74); --btn-hover-mid: rgba(136, 192, 208, 0.28); --btn-glow: rgba(136, 192, 208, 0.20);
+      --btn-bg: rgba(136, 192, 208, 0.08); --btn-hover-bg: rgba(136, 192, 208, 0.17); --btn-active-bg: rgba(136, 192, 208, 0.26);
+      --btn-glow: rgba(136, 192, 208, 0.20);
     }
     html[data-theme="emerald"] {
-      --bg: #06130e; --panel: #070e0b; --panel-2: #040705; --border: #3b5248;
-      --text: #e5e7eb; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --bg: #06130e; --panel: #070e0b; --panel-2: #040705; --border: rgba(52, 211, 153, 0.14);
+      --text: #e5e7eb; --muted: #9bb8ac; --accent: #34d399; --accent-ink: #ffffff;
       --up: #34d399; --down: #f87171; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
-      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --line-default: #ffffff; --fill-gray: rgba(52, 211, 153, 0.18);
       --overlay-bg: rgba(7, 14, 11, 0.94); --photo-bg: #06130e;
-      --btn-bg: #0d241b; --btn-edge: rgba(3, 10, 7, 0.78); --btn-hover-mid: rgba(52, 211, 153, 0.30); --btn-glow: rgba(52, 211, 153, 0.24);
+      --btn-bg: rgba(52, 211, 153, 0.08); --btn-hover-bg: rgba(52, 211, 153, 0.17); --btn-active-bg: rgba(52, 211, 153, 0.26);
+      --btn-glow: rgba(52, 211, 153, 0.22);
     }
     html[data-theme="sunset"] {
-      --bg: #180d14; --panel: #0d080c; --panel-2: #050305; --border: #524650;
-      --text: #f3f4f6; --muted: #9ca3af; --accent: #6b7280; --accent-ink: #ffffff;
+      --bg: #180d14; --panel: #11090e; --panel-2: #090507; --border: rgba(251, 113, 133, 0.14);
+      --text: #f3f4f6; --muted: #bfa3ae; --accent: #fb7185; --accent-ink: #ffffff;
       --up: #4ade80; --down: #fb7185; --alert: #e5e7eb; --grid: rgba(255, 255, 255, 0.11);
-      --line-default: #ffffff; --fill-gray: rgba(148, 163, 184, 0.22);
+      --line-default: #ffffff; --fill-gray: rgba(251, 113, 133, 0.18);
       --overlay-bg: rgba(13, 8, 12, 0.94); --photo-bg: #180d14;
-      --btn-bg: #271520; --btn-edge: rgba(10, 5, 8, 0.78); --btn-hover-mid: rgba(251, 113, 133, 0.28); --btn-glow: rgba(251, 113, 133, 0.22);
-    }
-
-    @keyframes waveSheen {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+      --btn-bg: rgba(251, 113, 133, 0.08); --btn-hover-bg: rgba(251, 113, 133, 0.17); --btn-active-bg: rgba(251, 113, 133, 0.26);
+      --btn-glow: rgba(251, 113, 133, 0.22);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, sans-serif; overflow: hidden; }
     .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
 
+    /* Мягкие кнопки без тёмной обводки, полностью подстраиваются под тему */
     button, input, select, a.nav-link-btn {
-      background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 52%, var(--btn-edge) 100%);
-      color: var(--text); border: none; border-radius: 5px; height: 28px; padding: 0 8px; font-size: 11px;
-      cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: inset 0 0 0 1px var(--btn-edge), inset 0 0 8px var(--btn-edge);
-      transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      background: var(--btn-bg);
+      color: var(--text);
+      border: none;
+      border-radius: 5px;
+      height: 28px;
+      padding: 0 8px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      outline: none;
+      transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
     }
     button:hover, select:hover, a.nav-link-btn:hover {
-      background: linear-gradient(115deg, var(--btn-edge) 0%, var(--btn-bg) 28%, var(--btn-hover-mid) 50%, var(--btn-bg) 74%, var(--btn-edge) 100%);
-      background-size: 240% 240%; animation: waveSheen 2.4s ease-in-out infinite; color: #ffffff;
-      box-shadow: inset 0 0 10px var(--btn-edge), 0 0 12px var(--btn-glow);
+      background: var(--btn-hover-bg);
+      color: #ffffff;
     }
-    input[type="text"], input[type="number"], input[type="password"] { cursor: text; background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 55%, var(--btn-edge) 100%); }
-    input[type="color"] { width: 28px; height: 24px; padding: 1px; border-radius: 4px; background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 50%, var(--btn-edge) 100%); }
-    button.primary { background: radial-gradient(125% 135% at 50% 45%, var(--btn-hover-mid) 0%, var(--btn-bg) 58%, var(--btn-edge) 100%); color: #ffffff; font-weight: 600; box-shadow: inset 0 0 8px var(--btn-edge), 0 0 10px var(--btn-glow); }
-    button.active { background: radial-gradient(125% 135% at 50% 50%, var(--btn-hover-mid) 0%, var(--btn-bg) 62%, var(--btn-edge) 100%); color: #ffffff; box-shadow: inset 0 0 9px var(--btn-edge); }
-    button.danger { background: radial-gradient(120% 130% at 50% 50%, rgba(239, 83, 80, 0.22) 0%, var(--btn-bg) 58%, var(--btn-edge) 100%); color: #fecaca; }
-    .nav-btn, a.nav-link-btn, .tf-btn, .tf-pencil, .tool-btn, .fav-tool-btn, .tw-lev-box, .tw-buy-btn, .tw-sell-btn, .grid-tf-sel, .fav-dot { border: none !important; }
+    select option { background: var(--panel); color: var(--text); }
+    input[type="text"], input[type="number"], input[type="password"] {
+      cursor: text;
+      background: var(--btn-bg);
+      border: none;
+      box-shadow: none;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus {
+      background: var(--btn-hover-bg);
+    }
+    input[type="color"] { width: 28px; height: 24px; padding: 1px; border-radius: 4px; background: var(--btn-bg); border: none; }
+    button.primary {
+      background: var(--btn-active-bg);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    button.primary:hover {
+      background: var(--btn-hover-bg);
+      filter: brightness(1.12);
+    }
+    button.active {
+      background: var(--btn-active-bg);
+      color: #ffffff;
+    }
+    button.danger {
+      background: rgba(239, 83, 80, 0.14);
+      color: #fecaca;
+    }
+    button.danger:hover {
+      background: rgba(239, 83, 80, 0.28);
+      color: #ffffff;
+    }
+    .nav-btn, a.nav-link-btn, .tf-btn, .tf-pencil, .tool-btn, .fav-tool-btn, .tw-lev-box, .tw-buy-btn, .tw-sell-btn, .grid-tf-sel, .fav-dot {
+      border: none !important;
+      box-shadow: none !important;
+    }
     .up { color: var(--up); } .down { color: var(--down); }
 
     .app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; }
@@ -100,9 +142,11 @@
     .top-left::-webkit-scrollbar { display: none; }
     .top-right { flex-shrink: 0; }
     .brand { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12px; margin-right: 4px; color: var(--text); flex-shrink: 0; }
-    .brand-badge { background: var(--btn-bg); color: #ffffff; padding: 2px 5px; border-radius: 4px; font-size: 10px; box-shadow: inset 0 0 0 1px var(--btn-edge); }
-    .nav-btn, a.nav-link-btn { color: var(--text); padding: 0 7px; height: 26px; font-size: 11px; font-weight: 500; flex-shrink: 0; }
-    .pill { font-size: 10px; padding: 1px 5px; border-radius: 999px; background: var(--btn-bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--btn-edge); }
+    .brand-badge { background: var(--btn-active-bg); color: #ffffff; padding: 2px 5px; border-radius: 4px; font-size: 10px; }
+    .nav-btn, a.nav-link-btn { color: var(--text); padding: 0 7px; height: 26px; font-size: 11px; font-weight: 500; flex-shrink: 0; background: transparent; }
+    .nav-btn:hover, a.nav-link-btn:hover { background: var(--btn-hover-bg); }
+    .nav-btn.active { background: var(--btn-active-bg); }
+    .pill { font-size: 10px; padding: 1px 5px; border-radius: 999px; background: var(--btn-bg); color: var(--text); }
     .dot-live { width: 6px; height: 6px; border-radius: 999px; background: var(--up); display: inline-block; }
 
     .subbar { min-height: 36px; padding: 2px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; z-index: 25; position: relative; }
@@ -111,33 +155,37 @@
     .sub-group.scroll-left::-webkit-scrollbar { display: none; }
     .sub-group.actions-right { flex-shrink: 0; }
     .sub-sep { width: 1px; height: 16px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
-    .tf-btn { height: 24px; padding: 0 6px; font-size: 11px; color: var(--text); flex-shrink: 0; }
-    .tf-btn.active { color: #ffffff; font-weight: 600; }
-    .tf-pencil { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; font-size: 11px; color: var(--text); flex-shrink: 0; }
+    .tf-btn { height: 24px; padding: 0 6px; font-size: 11px; color: var(--text); flex-shrink: 0; background: transparent; }
+    .tf-btn:hover { background: var(--btn-hover-bg); }
+    .tf-btn.active { background: var(--btn-active-bg); color: #ffffff; font-weight: 600; }
+    .tf-pencil { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; font-size: 11px; color: var(--text); flex-shrink: 0; background: transparent; }
 
     #tfPickerPopover { position: fixed; top: 80px; left: 190px; z-index: 45; width: 236px; display: none; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 11px; }
     #tfPickerPopover.open { display: flex; }
     .tf-grid-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .tf-pick-item { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px; border-radius: 4px; cursor: pointer; background: radial-gradient(120% 130% at 50% 50%, var(--btn-bg) 55%, var(--btn-edge) 100%); box-shadow: inset 0 0 6px var(--btn-edge); }
-    .tf-pick-item.fav { color: #ffffff; font-weight: 600; }
+    .tf-pick-item { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px; border-radius: 4px; cursor: pointer; background: var(--btn-bg); }
+    .tf-pick-item:hover { background: var(--btn-hover-bg); }
+    .tf-pick-item.fav { background: var(--btn-active-bg); color: #ffffff; font-weight: 600; }
 
     .workspace { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; }
     .tool-rail { width: 44px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 6px 0 12px; gap: 1px; overflow-y: auto; scrollbar-width: none; z-index: 25; }
     .tool-rail::-webkit-scrollbar { display: none; }
     .tool-row { position: relative; width: 44px; height: 32px; display: flex; align-items: center; justify-content: center; }
-    .tool-btn { width: 34px; height: 30px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); }
-    .tool-btn.active { color: #ffffff; }
+    .tool-btn { width: 34px; height: 30px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); background: transparent; }
+    .tool-btn:hover { background: var(--btn-hover-bg); }
+    .tool-btn.active { background: var(--btn-active-bg); color: #ffffff; }
     .tool-star { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); font-size: 8px; color: var(--muted); cursor: pointer; opacity: 0; }
     .tool-row:hover .tool-star, .tool-star.fav { opacity: 0.9; }
     .tool-star.fav { color: #ffffff; opacity: 1; }
     .tool-sep { width: 26px; height: 1px; background: var(--border); margin: 4px 0; flex-shrink: 0; }
 
-    #favToolbar { position: fixed; left: 58px; top: 92px; z-index: 38; display: none; align-items: center; gap: 2px; padding: 3px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); user-select: none; touch-action: none; will-change: transform; }
+    #favToolbar { position: fixed; left: 58px; top: 92px; z-index: 38; display: none; align-items: center; gap: 2px; padding: 3px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); user-select: none; touch-action: none; will-change: transform; }
     #favToolbar.open { display: flex; }
     .fav-grip { cursor: grab; color: var(--muted); padding: 0 4px; font-size: 11px; touch-action: none; }
     .fav-grip:active { cursor: grabbing; color: var(--text); }
-    .fav-tool-btn { width: 28px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); }
-    .fav-tool-btn.active { color: #ffffff; }
+    .fav-tool-btn { width: 28px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); background: transparent; }
+    .fav-tool-btn:hover { background: var(--btn-hover-bg); }
+    .fav-tool-btn.active { background: var(--btn-active-bg); color: #ffffff; }
 
     .stage { flex: 1; position: relative; min-width: 0; display: flex; flex-direction: column; }
     .ohlc-strip { position: absolute; left: 10px; top: 8px; z-index: 12; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 4px; padding: 4px 9px; font-size: 11px; max-width: calc(100% - 110px); pointer-events: none; }
@@ -183,12 +231,12 @@
     #gridMode.open { display: grid; }
     .grid-filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
     .grid-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 280px; background: var(--panel); border: 1px dashed var(--border); border-radius: 10px; padding: 24px; text-align: center; }
-    .grid-card { background: var(--panel); border: none; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; min-height: 170px; transition: box-shadow 0.25s ease; }
-    .grid-card:hover { background: linear-gradient(125deg, var(--panel) 0%, var(--btn-bg) 34%, var(--btn-hover-mid) 52%, var(--btn-bg) 74%, var(--panel) 100%); background-size: 280% 280%; animation: waveSheen 2.6s ease-in-out infinite; box-shadow: 0 0 18px var(--btn-glow); }
-    .grid-card.selected { box-shadow: inset 0 0 0 1px var(--btn-hover-mid); }
+    .grid-card { background: var(--panel); border: 1px solid transparent; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; min-height: 220px; transition: border-color 0.2s ease; }
+    .grid-card:hover { border-color: var(--border); }
+    .grid-card.selected { border-color: var(--btn-active-bg); }
     .grid-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10px; flex-wrap: wrap; background: var(--panel-2); padding: 4px 6px; border-radius: 4px; }
-    .grid-tf-sel { height: 20px; padding: 0 4px; font-size: 10px; color: #ffffff; }
-    .grid-card canvas { width: 100%; flex: 1; min-height: 110px; border-radius: 4px; background: var(--bg); cursor: crosshair; touch-action: none; }
+    .grid-tf-sel { height: 20px; padding: 0 4px; font-size: 10px; color: #ffffff; background: var(--btn-bg); }
+    .grid-card canvas { width: 100%; flex: 1; min-height: 150px; border-radius: 4px; background: var(--bg); cursor: crosshair; touch-action: none; }
     .grid-card canvas.grabbing { cursor: grabbing; }
     .fav-dot { width: 12px; height: 12px; border-radius: 999px; padding: 0; opacity: 0.5; }
     .fav-dot.active { opacity: 1; outline: 2px solid #ffffff; }
@@ -213,31 +261,31 @@
     #alertConfig { position: absolute; right: 118px; top: 52px; z-index: 28; width: 270px; display: none; flex-direction: column; gap: 9px; padding: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; }
     #alertConfig.open { display: flex; }
 
-    #tradeWindow { position: fixed; right: 84px; top: 96px; z-index: 35; width: 326px; max-width: 92vw; max-height: 86vh; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.65); will-change: transform; contain: layout style; }
+    #tradeWindow { position: fixed; right: 84px; top: 96px; z-index: 35; width: 326px; max-width: 92vw; max-height: 86vh; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.55); will-change: transform; contain: layout style; }
     #tradeWindow.open { display: flex; }
     #tradeWindow.collapsed { height: 38px !important; }
     .tw-head { height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; background: var(--panel-2); border-bottom: 1px solid var(--border); cursor: grab; user-select: none; touch-action: none; font-size: 12px; font-weight: 700; }
     .tw-head:active { cursor: grabbing; }
     .tw-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; overflow: auto; font-size: 11px; }
     .tw-top-pills { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; }
-    .tw-pill-box { background: var(--btn-bg); border-radius: 6px; height: 28px; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--text); box-shadow: inset 0 0 6px var(--btn-edge); }
-    .tw-lev-box { background: var(--btn-bg); border-radius: 6px; height: 28px; padding: 0 8px; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #ffffff; cursor: pointer; }
+    .tw-pill-box { background: var(--btn-bg); border-radius: 6px; height: 28px; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--text); }
+    .tw-lev-box { background: var(--btn-active-bg); border-radius: 6px; height: 28px; padding: 0 8px; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #ffffff; cursor: pointer; }
     .tw-order-tabs { display: flex; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; font-size: 11px; }
-    .tw-otab { background: none; border: none; box-shadow: none; height: auto; padding: 0 0 4px; border-radius: 0; color: var(--muted); font-weight: 600; }
-    .tw-otab:hover { background: none; animation: none; box-shadow: none; color: #ffffff; }
+    .tw-otab { background: none; border: none; height: auto; padding: 0 0 4px; border-radius: 0; color: var(--muted); font-weight: 600; }
+    .tw-otab:hover { background: none; color: #ffffff; }
     .tw-otab.active { color: #ffffff; border-bottom: 2px solid var(--up); }
-    .tw-field { background: var(--btn-bg); border-radius: 6px; padding: 6px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: inset 0 0 6px var(--btn-edge); }
+    .tw-field { background: var(--btn-bg); border-radius: 6px; padding: 6px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .tw-field label { color: var(--muted); font-size: 11px; }
-    .tw-field input { background: transparent; border: none; box-shadow: none; height: 20px; padding: 0; width: 110px; text-align: right; color: #ffffff; font-weight: 600; }
+    .tw-field input { background: transparent; border: none; height: 20px; padding: 0; width: 110px; text-align: right; color: #ffffff; font-weight: 600; }
     .tw-field .unit { color: var(--text); font-weight: 700; font-size: 10px; }
     .tw-meta-line { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; padding: 0 2px; }
     .tw-meta-line strong { color: var(--text); }
     .tw-tpsl-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; background: var(--panel-2); border-radius: 6px; }
     .tw-tpsl-btns { display: flex; gap: 5px; }
     .tw-side-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
-    .tw-buy-btn { height: 34px; background: radial-gradient(120% 130% at 50% 50%, #22b580 55%, #0f6b4a 100%); color: #ffffff; font-weight: 700; border-radius: 6px; }
-    .tw-sell-btn { height: 34px; background: radial-gradient(120% 130% at 50% 50%, #e05252 55%, #842323 100%); color: #ffffff; font-weight: 700; border-radius: 6px; }
-    .tw-buy-btn:hover, .tw-sell-btn:hover { animation: none; filter: brightness(1.08); }
+    .tw-buy-btn { height: 34px; background: rgba(38, 166, 154, 0.85); color: #ffffff; font-weight: 700; border-radius: 6px; }
+    .tw-sell-btn { height: 34px; background: rgba(239, 83, 80, 0.85); color: #ffffff; font-weight: 700; border-radius: 6px; }
+    .tw-buy-btn:hover, .tw-sell-btn:hover { filter: brightness(1.1); }
     .tw-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
     #replayBar { display: none; padding: 7px 12px; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--panel-2); border-top: 1px solid var(--border); font-size: 12px; flex-shrink: 0; }
@@ -251,7 +299,7 @@
     .coin-row:hover { background: var(--btn-bg); }
     .flag-group { display: inline-flex; align-items: center; gap: 3px; }
 
-    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-bg.open { display: flex; }
     .modal-box { width: min(1080px, 100%); max-height: 90vh; overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
     .modal-box.photo-wide { width: min(1220px, 100%); }
@@ -268,8 +316,8 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     #toasts { position: fixed; right: 12px; bottom: 52px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
-    .toast { background: var(--panel-2); border: 1px solid var(--border); border-left: 4px solid #ffffff; border-radius: 6px; padding: 10px 12px; font-size: 12px; cursor: pointer; }
-    .toast.trade-hit { border-color: #ffffff; border-left-color: #ffffff; }
+    .toast { background: var(--panel-2); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; font-size: 12px; cursor: pointer; }
+    .toast.trade-hit { border-left-color: var(--up); }
   </style>
 </head>
 <body>
@@ -286,9 +334,9 @@
       </header>
       <div class="lp-hero">
         <div>
-          <span class="pill">Bybit &amp; OKX · LocalStorage · JSON Backup</span>
+          <span class="pill">Bybit &amp; OKX · IndexedDB (5000 bars) · JSON Backup</span>
           <h1 class="lp-h1">Добро пожаловать в Iscreen</h1>
-          <p class="lp-lead">Быстрый криптотерминал с живыми котировками, мультиграфиком до 6×6, алертом по цене и расчётом PnL с плечом.</p>
+          <p class="lp-lead">Быстрый криптотерминал с плавным зумом как в TradingView, историей до 5000 баров, мультиграфиком до 6×6, алертом по цене и расчётом PnL.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button id="heroEnterBtn" class="primary" style="height:36px;padding:0 16px">Запустить график</button>
             <button id="heroGridBtn" style="height:36px;padding:0 16px">Открыть скринер</button>
@@ -304,8 +352,8 @@
       </div>
       <div class="lp-grid">
         <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Фильтр бирж</h3><p style="margin:0;color:var(--muted);font-size:13px">Bybit — только Bybit, OKX — только OKX.</p></div>
-        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Скринер до 6×6</h3><p style="margin:0;color:var(--muted);font-size:13px">Пустой по умолчанию — добавляйте монеты из правого списка.</p></div>
-        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Локальные бэкапы</h3><p style="margin:0;color:var(--muted);font-size:13px">Автосохранение в браузере и экспорт/импорт JSON.</p></div>
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Скринер до 6×6</h3><p style="margin:0;color:var(--muted);font-size:13px">Плавный зум колёсиком мыши прямо в каждой карточке скринера.</p></div>
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">База данных</h3><p style="margin:0;color:var(--muted);font-size:13px">IndexedDB кэширует до 5000 свечей и настройки без лимитов.</p></div>
       </div>
     </div>
   </section>
@@ -624,8 +672,9 @@
   <div id="toasts"></div>
 
   <script>
-    const LS_KEY = "tifiscreener_tv_v29";
+    const LS_KEY = "tifiscreener_tv_v30";
     const COINS_CACHE_KEY = "tifiscreener_coins_cache_v3";
+    const MAX_BARS = 5000;
     const FAV_COLORS = ["#ef4444", "#22c55e", "#9ca3af", "#f59e0b", "#a855f7"];
     const THEMES = [
       { id: "dark", label: "Dark" }, { id: "light", label: "Light" }, { id: "oled", label: "OLED Black" },
@@ -661,6 +710,42 @@
       lineColor: "#ffffff", emaLen: 21, emaColor: "#ffffff", gridColor: "#ffffff", countdown: true
     };
 
+    /* Лёгкая локальная БД IndexedDB для хранения до 5000 свечей и состояния без лимита localStorage */
+    const DB = {
+      db: null,
+      open() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open("TifiScreenerDB", 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("series")) db.createObjectStore("series");
+            if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+          };
+          req.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+          req.onerror = () => resolve(null);
+        });
+      },
+      async getSeries(k) {
+        if (!this.db) return null;
+        return new Promise((res) => {
+          try {
+            const tx = this.db.transaction("series", "readonly");
+            const r = tx.objectStore("series").get(k);
+            r.onsuccess = () => res(r.result || null);
+            r.onerror = () => res(null);
+          } catch { res(null); }
+        });
+      },
+      async putSeries(k, arr) {
+        if (!this.db || !Array.isArray(arr)) return;
+        try {
+          const tx = this.db.transaction("series", "readwrite");
+          tx.objectStore("series").put(arr.slice(-MAX_BARS), k);
+        } catch {}
+      }
+    };
+
     let coins = DEFAULT_COINS.map(c => ({ ...c }));
     const state = {
       theme: "dark", skipLanding: false, mode: "chart", marketFilter: "ALL", quoteFilter: "USDT",
@@ -670,7 +755,7 @@
       slotTfs: {}, slotViews: {}, favs: {}, favTools: ["trend", "ray", "hline", "fib", "rect", "longpos", "shortpos", "ruler"],
       showFavToolbar: true, feedSource: "ALL", tool: "cursor", selectedId: null, magnet: true,
       showVol: true, showEma: false, showGrid: true, autoPrice: true, tv: { ...TV_DEFAULTS },
-      barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0,
+      barSpacing: 6, offsetBars: 0, priceMul: 1, pricePan: 0,
       crosshair: null, alertPreviewPrice: null, hoverAlertId: null, drag: null, draft: null, shiftMeasure: null,
       series: {}, drawings: {}, alerts: [], trades: [], activePositions: [],
       order: { kind: "MARKET", side: "LONG", lev: 10, margin: 300, inf: false },
@@ -742,6 +827,95 @@
       if (sec >= 3600) return `${Math.floor(rem / 3600)}:${String(Math.floor((rem % 3600) / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
       if (sec >= 60) return `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, "0")}`;
       return `0:${String(rem).padStart(2, "0")}`;
+    }
+
+    /* ===== ПЛАВНЫЙ ЗУМ КАМЕРЫ КАК В TRADINGVIEW ===== */
+    const smoothTargets = new WeakMap();
+    let zoomRaf = 0;
+
+    function requestZoom(view, targetSpacing, targetOffset, drawFn, arrLen, anchorBarIdx = null, anchorX = null, plotW = null) {
+      let t = smoothTargets.get(view);
+      if (!t) {
+        t = {
+          barSpacing: view.barSpacing ?? 6,
+          offsetBars: view.offsetBars ?? 0,
+          drawFn,
+          arrLen,
+          anchorBarIdx,
+          anchorX,
+          plotW
+        };
+        smoothTargets.set(view, t);
+      }
+      t.barSpacing = Math.max(0.5, Math.min(48, targetSpacing));
+      t.offsetBars = Math.max(-Math.max(240, arrLen * 1.5), Math.min(Math.max(200, arrLen - 5), targetOffset));
+      t.drawFn = drawFn;
+      t.arrLen = arrLen;
+      if (anchorBarIdx !== null) {
+        t.anchorBarIdx = anchorBarIdx;
+        t.anchorX = anchorX;
+        t.plotW = plotW;
+      }
+      if (!zoomRaf) zoomRaf = requestAnimationFrame(stepSmoothZoom);
+    }
+
+    function stepSmoothZoom() {
+      zoomRaf = 0;
+      let anyActive = false;
+      const views = [state, ...Object.values(state.slotViews)];
+      const alpha = 0.24; // плавность инерции как в TradingView
+      for (const v of views) {
+        const t = smoothTargets.get(v);
+        if (!t) continue;
+        const dSp = t.barSpacing - (v.barSpacing ?? 6);
+        if (Math.abs(dSp) > 0.008) {
+          v.barSpacing = (v.barSpacing ?? 6) + dSp * alpha;
+          anyActive = true;
+          if (t.anchorBarIdx !== null && t.plotW != null) {
+            const rightAnchorX = t.plotW - v.barSpacing * 2;
+            const newAnchorBar = t.anchorBarIdx + (rightAnchorX - t.anchorX) / v.barSpacing;
+            v.offsetBars = (t.arrLen - 1) - newAnchorBar;
+          }
+        } else {
+          v.barSpacing = t.barSpacing;
+          smoothTargets.delete(v);
+        }
+        clampView(v, t.arrLen);
+        t.drawFn();
+      }
+      if (anyActive) zoomRaf = requestAnimationFrame(stepSmoothZoom);
+    }
+
+    function applyWheelZoom(e, view, arrLen, plotW, drawFn, isMain) {
+      e.preventDefault();
+      const rect = e.currentTarget.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const clampedDelta = Math.max(-120, Math.min(120, e.deltaY));
+      const factor = Math.exp((clampedDelta / 120) * 0.14);
+
+      if (e.shiftKey || mx > plotW) {
+        if (isMain) state.autoPrice = false;
+        view.priceMul = Math.max(0.05, Math.min(20, (view.priceMul || 1) * factor));
+        drawFn();
+        return;
+      }
+      if (e.altKey) {
+        view.offsetBars = (view.offsetBars || 0) + (clampedDelta / 120) * 35;
+        clampView(view, arrLen);
+        drawFn();
+        return;
+      }
+
+      const curSpacing = view.barSpacing ?? 6;
+      const curTarget = smoothTargets.get(view);
+      const baseSpacing = curTarget ? curTarget.barSpacing : curSpacing;
+      const nextSpacing = Math.max(0.5, Math.min(48, baseSpacing / factor));
+
+      const rightAnchorX = plotW - curSpacing * 2;
+      const anchorBar = (arrLen - 1) - (view.offsetBars || 0);
+      const idxAtMouse = anchorBar - (rightAnchorX - mx) / curSpacing;
+
+      requestZoom(view, nextSpacing, view.offsetBars || 0, drawFn, arrLen, idxAtMouse, mx, plotW);
     }
 
     function safeSetItem(k, v) { try { localStorage.setItem(k, v); } catch {} }
@@ -836,16 +1010,18 @@
       const step = Math.max(60, getTfSeconds(tf));
       const nowSec = Math.floor(Date.now() / 1000);
       let p = coin.price || 100;
-      const arr = [];
-      for (let i = 0; i < 1500; i++) {
+      const arr = new Array(MAX_BARS);
+      for (let i = 0; i < MAX_BARS; i++) {
         const o = p;
         const c = Math.max(0.000001, o + (Math.random() - 0.495) * p * 0.009);
         const h = Math.max(o, c) * (1 + Math.random() * 0.006);
         const l = Math.min(o, c) * (1 - Math.random() * 0.006);
-        arr.push({ t: nowSec - (1499 - i) * step, o, h, l, c, v: Math.round(400 + Math.random() * 2600) });
+        arr[i] = { t: nowSec - (MAX_BARS - 1 - i) * step, o, h, l, c, v: Math.round(400 + Math.random() * 2600) };
         p = c;
       }
-      return (state.series[k] = arr);
+      state.series[k] = arr;
+      DB.putSeries(k, arr);
+      return arr;
     }
 
     function timeToBarIndex(arr, ts, fallbackIdx = 0) {
@@ -914,11 +1090,11 @@
       return distToSeg(x, y, x1, y1, x2, y2) <= 11 ? "move" : null;
     }
     function clampView(view, arrLen) {
-      view.barSpacing = Math.max(1.0, Math.min(48, view.barSpacing ?? 3.5));
+      view.barSpacing = Math.max(0.5, Math.min(48, view.barSpacing ?? 6));
       const maxBack = Math.max(200, arrLen - 5);
       const maxRightSpace = Math.max(240, Math.floor(arrLen * 1.5));
       view.offsetBars = Math.max(-maxRightSpace, Math.min(maxBack, view.offsetBars ?? 0));
-      view.priceMul = Math.max(0.08, Math.min(16, view.priceMul ?? 1));
+      view.priceMul = Math.max(0.05, Math.min(20, view.priceMul ?? 1));
       view.pricePan = Math.max(-1e12, Math.min(1e12, view.pricePan ?? 0));
     }
     function getTransformFor(coin, w, h, view, tf = state.tf) {
@@ -930,8 +1106,15 @@
       const xOf = (i) => rightAnchorX - (anchorBarIdx - i) * spacing;
       const idxOf = (x) => anchorBarIdx - (rightAnchorX - x) / spacing;
       const start = Math.max(0, Math.floor(idxOf(0)) - 1), end = Math.min(arr.length, Math.ceil(idxOf(plotW)) + 2);
-      const slice = arr.slice(start, Math.max(start + 1, end)), baseSlice = slice.length ? slice : arr.slice(-20);
-      const rawMin = Math.min(...baseSlice.map(x => x.l)), rawMax = Math.max(...baseSlice.map(x => x.h)) || 1;
+      const slice = arr.slice(start, Math.max(start + 1, end));
+      let rawMin = Infinity, rawMax = -Infinity;
+      const base = slice.length ? slice : arr.slice(-20);
+      for (let i = 0; i < base.length; i++) {
+        if (base[i].l < rawMin) rawMin = base[i].l;
+        if (base[i].h > rawMax) rawMax = base[i].h;
+      }
+      if (!Number.isFinite(rawMin)) rawMin = 0;
+      if (!Number.isFinite(rawMax) || rawMax === 0) rawMax = 1;
       const span = Math.max(rawMax - rawMin, rawMax * 0.002, 1e-6);
       const clampedPan = Math.max(-span * 50, Math.min(span * 50, view.pricePan || 0));
       const mid = (rawMin + rawMax) / 2 + clampedPan, half = (span / 2) * (view.priceMul || 1);
@@ -941,28 +1124,36 @@
     function fitHistoryView() {
       const cv = $("chartCanvas"), r = cv.getBoundingClientRect(), axisW = r.width < 520 ? 54 : 74, plotW = Math.max(60, r.width - axisW);
       const arr = ensureSeries(state.active, state.tf);
-      state.barSpacing = Math.max(1.0, Math.min(48, plotW / Math.max(30, arr.length)));
+      state.barSpacing = Math.max(0.5, Math.min(48, plotW / Math.max(30, arr.length)));
       state.offsetBars = Math.max(0, arr.length - Math.floor(plotW / state.barSpacing));
       state.autoPrice = true; state.pricePan = 0; state.priceMul = 1;
       drawMainChart();
     }
     function drawSeriesBars(ctx, vt, isMini) {
-      const style = state.tv.chartType || "candles", bw = Math.max(1.0, vt.spacing * (isMini ? 0.65 : 0.72));
-      if (style === "line") {
-        ctx.strokeStyle = state.tv.lineColor || "#ffffff"; ctx.lineWidth = isMini ? 1.4 : 2; ctx.beginPath();
-        vt.slice.forEach((b, i) => { const x = vt.xOf(vt.start + i), y = vt.yOf(b.c); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-        ctx.stroke(); return;
+      const style = state.tv.chartType || "candles", spacing = vt.spacing;
+      const bw = Math.max(1.0, spacing * (isMini ? 0.65 : 0.72));
+      if (style === "line" || spacing < 1.2) {
+        ctx.strokeStyle = style === "line" ? (state.tv.lineColor || "#ffffff") : (state.tv.upBody || "#26a69a");
+        ctx.lineWidth = isMini ? 1.2 : 1.5;
+        ctx.beginPath();
+        const step = vt.slice.length > 1500 ? Math.ceil(vt.slice.length / 1500) : 1;
+        for (let i = 0; i < vt.slice.length; i += step) {
+          const b = vt.slice[i], x = vt.xOf(vt.start + i), y = vt.yOf(b.c);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        return;
       }
-      vt.slice.forEach((b, i) => {
-        const x = vt.xOf(vt.start + i), up = b.c >= b.o;
+      for (let i = 0; i < vt.slice.length; i++) {
+        const b = vt.slice[i], x = vt.xOf(vt.start + i), up = b.c >= b.o;
         const bodyCol = up ? state.tv.upBody : state.tv.downBody, borderCol = up ? state.tv.upBorder : state.tv.downBorder, wickCol = up ? state.tv.upWick : state.tv.downWick;
         const yO = vt.yOf(b.o), yC = vt.yOf(b.c), yH = vt.yOf(b.h), yL = vt.yOf(b.l);
-        if (style === "bars") { ctx.strokeStyle = borderCol; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.moveTo(x - bw * 0.45, yO); ctx.lineTo(x, yO); ctx.moveTo(x, yC); ctx.lineTo(x + bw * 0.45, yC); ctx.stroke(); return; }
+        if (style === "bars") { ctx.strokeStyle = borderCol; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.moveTo(x - bw * 0.45, yO); ctx.lineTo(x, yO); ctx.moveTo(x, yC); ctx.lineTo(x + bw * 0.45, yC); ctx.stroke(); continue; }
         ctx.strokeStyle = wickCol; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.stroke();
-        const top = Math.min(yO, yC), h = Math.max(1.2, Math.abs(yC - yO));
-        if (style === "hollow" && up) { ctx.fillStyle = cssVar("--bg"); ctx.fillRect(x - bw * 0.5, top, bw, h); ctx.strokeStyle = borderCol; ctx.lineWidth = 1.2; ctx.strokeRect(x - bw * 0.5, top, bw, h); }
+        const top = Math.min(yO, yC), h = Math.max(1, Math.abs(yC - yO));
+        if (style === "hollow" && up) { ctx.fillStyle = cssVar("--bg"); ctx.fillRect(x - bw * 0.5, top, bw, h); ctx.strokeStyle = borderCol; ctx.lineWidth = 1.1; ctx.strokeRect(x - bw * 0.5, top, bw, h); }
         else { ctx.fillStyle = bodyCol; ctx.fillRect(x - bw * 0.5, top, bw, h); }
-      });
+      }
     }
     function drawAxisTag(ctx, plotW, axisW, y, text, bg, fg = "#fff") {
       const clampedY = Math.max(10, Math.min(ctx.canvas.clientHeight - 36, y));
@@ -1039,7 +1230,6 @@
       }
       const mskStr = getMskTimeStr();
       ctx.fillStyle = cssVar("--panel-2"); ctx.fillRect(vt.plotW, vt.plotH, vt.axisW, vt.axisH);
-      ctx.strokeStyle = cssVar("--border"); ctx.strokeRect(vt.plotW + 0.5, vt.plotH + 0.5, vt.axisW - 1, vt.axisH - 1);
       ctx.fillStyle = "#ffffff"; ctx.font = "bold 10px monospace"; ctx.fillText(mskStr, vt.plotW + 5, vt.plotH + 16);
     }
     function syncObjToolbar() {
@@ -1078,14 +1268,20 @@
       const cv = $("chartCanvas"); if (!cv) return;
       const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
       if (r.width < 20 || r.height < 20) return;
-      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-      const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+      if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) {
+        cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      }
+      const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
       ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
-      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.16); for (let i = 0; i <= 6; i++) { const y = (vt.plotH / 6) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vt.plotW, y); ctx.stroke(); } }
-      if (state.showVol && vt.slice.length) {
-        const maxV = Math.max(...vt.slice.map(x => x.v), 1);
-        vt.slice.forEach((c, i) => { const vh = (c.v / maxV) * (vt.plotH * 0.16); ctx.fillStyle = c.c >= c.o ? hexToRgba(state.tv.upBody, 0.32) : hexToRgba(state.tv.downBody, 0.32); ctx.fillRect(vt.xOf(vt.start + i) - vt.spacing * 0.35, vt.plotH - vh, vt.spacing * 0.7, vh); });
+      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.14); for (let i = 0; i <= 6; i++) { const y = (vt.plotH / 6) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vt.plotW, y); ctx.stroke(); } }
+      if (state.showVol && vt.slice.length && vt.spacing >= 1.5) {
+        let maxV = 1; for (let i = 0; i < vt.slice.length; i++) if (vt.slice[i].v > maxV) maxV = vt.slice[i].v;
+        for (let i = 0; i < vt.slice.length; i++) {
+          const c = vt.slice[i], vh = (c.v / maxV) * (vt.plotH * 0.16);
+          ctx.fillStyle = c.c >= c.o ? hexToRgba(state.tv.upBody, 0.30) : hexToRgba(state.tv.downBody, 0.30);
+          ctx.fillRect(vt.xOf(vt.start + i) - vt.spacing * 0.35, vt.plotH - vh, vt.spacing * 0.7, vh);
+        }
       }
       drawSeriesBars(ctx, vt, false); drawEma(ctx, vt); drawObjects(ctx, state.active, vt, false);
       if (state.shiftMeasure) { const m = state.shiftMeasure, x1 = vt.xOf(m.i1), y1 = vt.yOf(m.p1), x2 = vt.xOf(m.i2), y2 = vt.yOf(m.p2); const pct = ((m.p2 - m.p1) / (m.p1 || 1)) * 100, bars = Math.round(m.i2 - m.i1); ctx.save(); ctx.fillStyle = "rgba(156,163,175,0.2)"; ctx.strokeStyle = "#ffffff"; ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.fillStyle = "#ffffff"; ctx.font = "11px monospace"; ctx.fillText(`${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% · ${bars} bars`, Math.min(x1, x2) + 6, Math.max(16, Math.min(y1, y2) - 8)); ctx.restore(); }
@@ -1139,18 +1335,19 @@
     function drawGridCardCanvas(cv, coin, slotIdx) {
       const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
       if (r.width < 20 || r.height < 20) return;
-      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-      const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
-      const tf = state.slotTfs[slotIdx] || state.tf, view = (state.slotViews[slotIdx] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 });
+      if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) {
+        cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      }
+      const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const tf = state.slotTfs[slotIdx] || state.tf, view = (state.slotViews[slotIdx] ||= { barSpacing: 5, offsetBars: 0, priceMul: 1, pricePan: 0 });
       const vt = getTransformFor(coin, r.width, r.height, view, tf);
       ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
-      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.14); for (let g = 1; g < 4; g++) { const gy = (vt.plotH / 4) * g; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(vt.plotW, gy); ctx.stroke(); } }
+      if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.12); for (let g = 1; g < 4; g++) { const gy = (vt.plotH / 4) * g; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(vt.plotW, gy); ctx.stroke(); } }
       drawSeriesBars(ctx, vt, true); drawEma(ctx, vt); drawObjects(ctx, coin, vt, true);
       ctx.fillStyle = cssVar("--panel-2"); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH); drawTimeAxis30m(ctx, vt, r.width);
-      ctx.strokeStyle = cssVar("--border"); ctx.beginPath(); ctx.moveTo(vt.plotW, 0); ctx.lineTo(vt.plotW, vt.plotH); ctx.stroke();
       const last = vt.arr.at(-1);
       if (last) { const ly = vt.yOf(last.c), up = last.c >= last.o; ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 10, vt.axisW, 20); ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4); }
-      ctx.fillStyle = "#9ca3af"; ctx.font = "10px monospace"; ctx.fillText(`${coin.ex}·${tf.toUpperCase()}`, 6, r.height - 10);
+      ctx.fillStyle = "#9ca3af"; ctx.font = "10px monospace"; ctx.fillText(`${coin.ex}·${tf.toUpperCase()} (${vt.slice.length}/${vt.arr.length})`, 6, r.height - 10);
     }
     function getGridCapacity() { return Math.max(1, (window.innerWidth < 680 ? 1 : state.grid.cols) * state.grid.rows); }
     function getGridCoins() { const cap = getGridCapacity(); return state.gridSlots.map(k => coins.find(c => keyOf(c) === k)).filter(Boolean).filter(c => !state.gridFavFilter || state.favs[keyOf(c)] === state.gridFavFilter).slice(0, cap); }
@@ -1199,13 +1396,64 @@
         card.querySelector(".open-full-btn").onclick = (e) => { e.stopPropagation(); state.active = c; syncCoinSelect(); state.mode = "chart"; syncMode(); connectExchangeWS(); };
         card.querySelector(".del-slot-btn").onclick = (e) => { e.stopPropagation(); removeCoinFromScreener(c); };
         gm.appendChild(card);
-        const cv = card.querySelector("canvas"); let cardDrag = null;
-        cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), view = (state.slotViews[i] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view, tf); addRayAtPoint(c, vt.idxOf(e.clientX - r.left), vt.pOf(e.clientY - r.top)); drawGridCardCanvas(cv, c, i); };
-        cv.onpointerdown = (e) => { if (e.button === 2) return; e.stopPropagation(); const r = cv.getBoundingClientRect(), view = (state.slotViews[i] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view, tf); cardDrag = { kind: (e.clientX - r.left) > vt.plotW ? "price" : "cam", x: e.clientX - r.left, y: e.clientY - r.top, ptrId: e.pointerId }; cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {} };
-        cv.onpointermove = (e) => { if (!cardDrag || cardDrag.ptrId !== e.pointerId) return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, view = (state.slotViews[i] ||= { barSpacing: 3.5, offsetBars: 0, priceMul: 1, pricePan: 0 }), vt = getTransformFor(c, r.width, r.height, view, tf); if (cardDrag.kind === "price") view.priceMul = Math.max(0.08, Math.min(16, view.priceMul * Math.exp((y - cardDrag.y) * 0.01))); else { view.offsetBars += (x - cardDrag.x) / vt.spacing; view.pricePan -= vt.pOf(y) - vt.pOf(cardDrag.y); clampView(view, vt.arr.length); } cardDrag.x = x; cardDrag.y = y; drawGridCardCanvas(cv, c, i); };
-        const endT = (e) => { if (cardDrag?.ptrId === e.pointerId) { try { cv.releasePointerCapture(e.pointerId); } catch {} cardDrag = null; } cv.classList.remove("grabbing"); };
+
+        const cv = card.querySelector("canvas");
+        const view = (state.slotViews[i] ||= { barSpacing: 5, offsetBars: 0, priceMul: 1, pricePan: 0 });
+        const redraw = () => drawGridCardCanvas(cv, c, i);
+        let cardDrag = null;
+        const cardTouches = new Map();
+        let cardPinchDist = 0;
+
+        cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf); addRayAtPoint(c, vt.idxOf(e.clientX - r.left), vt.pOf(e.clientY - r.top)); redraw(); };
+        cv.onwheel = (e) => {
+          const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf);
+          applyWheelZoom(e, view, vt.arr.length, vt.plotW, redraw, false);
+        };
+        cv.ondblclick = () => {
+          view.offsetBars = 0; view.barSpacing = 5; view.priceMul = 1; view.pricePan = 0;
+          redraw();
+        };
+        cv.onpointerdown = (e) => {
+          if (e.button === 2) return;
+          e.stopPropagation();
+          cardTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (cardTouches.size >= 2) {
+            const pts = Array.from(cardTouches.values());
+            cardPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            cardDrag = { kind: "pinch" };
+            return;
+          }
+          const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf);
+          cardDrag = { kind: (e.clientX - r.left) > vt.plotW ? "price" : "cam", x: e.clientX - r.left, y: e.clientY - r.top, ptrId: e.pointerId };
+          cv.classList.add("grabbing");
+          try { cv.setPointerCapture(e.pointerId); } catch {}
+        };
+        cv.onpointermove = (e) => {
+          if (cardTouches.has(e.pointerId)) cardTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (cardTouches.size >= 2 && cardDrag?.kind === "pinch") {
+            const pts = Array.from(cardTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            if (cardPinchDist > 0) {
+              const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf);
+              requestZoom(view, view.barSpacing * (dist / cardPinchDist), view.offsetBars, redraw, vt.arr.length);
+            }
+            cardPinchDist = dist;
+            return;
+          }
+          if (!cardDrag || cardDrag.ptrId !== e.pointerId) return;
+          const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(c, r.width, r.height, view, tf);
+          if (cardDrag.kind === "price") view.priceMul = Math.max(0.05, Math.min(20, view.priceMul * Math.exp((y - cardDrag.y) * 0.01)));
+          else { view.offsetBars += (x - cardDrag.x) / vt.spacing; view.pricePan -= vt.pOf(y) - vt.pOf(cardDrag.y); clampView(view, vt.arr.length); }
+          cardDrag.x = x; cardDrag.y = y;
+          redraw();
+        };
+        const endT = (e) => {
+          cardTouches.delete(e.pointerId);
+          if (cardTouches.size < 2) cardPinchDist = 0;
+          if (cardDrag?.ptrId === e.pointerId) { try { cv.releasePointerCapture(e.pointerId); } catch {} cardDrag = null; }
+          cv.classList.remove("grabbing");
+        };
         cv.onpointerup = endT; cv.onpointercancel = endT;
-        requestAnimationFrame(() => drawGridCardCanvas(cv, c, i));
+        requestAnimationFrame(redraw);
       });
     }
     function setGlobalTf(tf) { if (!tf) return; state.tf = tf; Object.keys(state.slotTfs).forEach(k => { state.slotTfs[k] = tf; }); renderTfFavBar(); saveAll(); syncMode(); connectExchangeWS(); }
@@ -1325,20 +1573,48 @@
     const tfToBybit = { "1m": "1", "5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
     const tfToOkx = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" };
     async function loadRestHistory(coin) {
+      const k = seriesKey(coin, state.tf);
+      const cached = await DB.getSeries(k);
+      if (cached && cached.length >= 100) {
+        state.series[k] = cached;
+        coin.price = cached.at(-1).c;
+      }
       try {
         if (coin.ex === "BYBIT") {
           const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[state.tf] || "5";
-          const j = await (await fetch(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${coin.sym}&interval=${iv}&limit=1000`, { signal: AbortSignal.timeout(5000) })).json();
-          if (Array.isArray(j?.result?.list) && j.result.list.length) {
-            state.series[seriesKey(coin, state.tf)] = j.result.list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
-            coin.price = state.series[seriesKey(coin, state.tf)].at(-1).c;
+          let all = [], endMs = null;
+          for (let page = 0; page < 5; page++) {
+            const url = `https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${coin.sym}&interval=${iv}&limit=1000${endMs ? `&end=${endMs}` : ""}`;
+            const j = await (await fetch(url, { signal: AbortSignal.timeout(5000) })).json();
+            const list = j?.result?.list || [];
+            if (!list.length) break;
+            const parsed = list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+            all = [...parsed, ...all];
+            endMs = Number(list[list.length - 1][0]) - 1;
+            if (list.length < 1000) break;
+          }
+          if (all.length) {
+            state.series[k] = all.slice(-MAX_BARS);
+            coin.price = state.series[k].at(-1).c;
+            DB.putSeries(k, state.series[k]);
           }
         } else if (coin.ex === "OKX") {
           const bar = tfToOkx[state.tf] || "5m";
-          const j = await (await fetch(`https://www.okx.com/api/v5/market/candles?instId=${coin.sym}&bar=${bar}&limit=300`, { signal: AbortSignal.timeout(5000) })).json();
-          if (Array.isArray(j?.data) && j.data.length) {
-            state.series[seriesKey(coin, state.tf)] = j.data.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
-            coin.price = state.series[seriesKey(coin, state.tf)].at(-1).c;
+          let all = [], after = null;
+          for (let page = 0; page < 5; page++) {
+            const url = `https://www.okx.com/api/v5/market/candles?instId=${coin.sym}&bar=${bar}&limit=300${after ? `&after=${after}` : ""}`;
+            const j = await (await fetch(url, { signal: AbortSignal.timeout(5000) })).json();
+            const list = j?.data || [];
+            if (!list.length) break;
+            const parsed = list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+            all = [...parsed, ...all];
+            after = list[list.length - 1][0];
+            if (list.length < 300) break;
+          }
+          if (all.length) {
+            state.series[k] = all.slice(-MAX_BARS);
+            coin.price = state.series[k].at(-1).c;
+            DB.putSeries(k, state.series[k]);
           }
         }
       } catch {}
@@ -1353,11 +1629,11 @@
           const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[state.tf] || "5";
           const ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`); activeWs = ws;
           ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [`kline.${iv}.${coin.sym}`, `tickers.${coin.sym}`] })); $("feedLabel").textContent = `BYBIT ${coin.mkt}`; $("feedDot").style.background = "#26a69a"; };
-          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null; if (k) { const arr = ensureSeries(coin, state.tf), ts = Math.floor(+k.start / 1000), last = arr.at(-1); if (last && last.t === ts) { last.o = +k.open; last.h = Math.max(last.h, +k.high); last.l = Math.min(last.l, +k.low); last.c = +k.close; last.v = +k.volume; } else arr.push({ t: ts, o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }); coin.price = +k.close; checkAlertsAndPositions(coin, +k.close); syncMode(); } };
+          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null; if (k) { const arr = ensureSeries(coin, state.tf), ts = Math.floor(+k.start / 1000), last = arr.at(-1); if (last && last.t === ts) { last.o = +k.open; last.h = Math.max(last.h, +k.high); last.l = Math.min(last.l, +k.low); last.c = +k.close; last.v = +k.volume; } else { arr.push({ t: ts, o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }); if (arr.length > MAX_BARS) arr.shift(); } coin.price = +k.close; checkAlertsAndPositions(coin, +k.close); syncMode(); } };
         } else {
           const ch = `candle${tfToOkx[state.tf] || "5m"}`; const ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public"); activeWs = ws;
           ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: ch, instId: coin.sym }, { channel: "tickers", instId: coin.sym }] })); $("feedLabel").textContent = `OKX ${coin.mkt}`; $("feedDot").style.background = "#9ca3af"; };
-          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const r = msg?.data?.[0]; if (msg?.arg?.channel?.startsWith("candle") && r) { const arr = ensureSeries(coin, state.tf), ts = Math.floor(+r[0] / 1000), last = arr.at(-1); if (last && last.t === ts) { last.o = +r[1]; last.h = Math.max(last.h, +r[2]); last.l = Math.min(last.l, +r[3]); last.c = +r[4]; last.v = +r[5]; } else arr.push({ t: ts, o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }); coin.price = +r[4]; checkAlertsAndPositions(coin, +r[4]); syncMode(); } };
+          ws.onmessage = (ev) => { const msg = JSON.parse(ev.data || "{}"); const r = msg?.data?.[0]; if (msg?.arg?.channel?.startsWith("candle") && r) { const arr = ensureSeries(coin, state.tf), ts = Math.floor(+r[0] / 1000), last = arr.at(-1); if (last && last.t === ts) { last.o = +r[1]; last.h = Math.max(last.h, +r[2]); last.l = Math.min(last.l, +r[3]); last.c = +r[4]; last.v = +r[5]; } else { arr.push({ t: ts, o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }); if (arr.length > MAX_BARS) arr.shift(); } coin.price = +r[4]; checkAlertsAndPositions(coin, +r[4]); syncMode(); } };
         }
       } catch { $("feedLabel").textContent = "WS ERR"; }
     }
@@ -1447,7 +1723,7 @@
     };
     cv.onpointermove = (e) => {
       if (mainTouches.has(e.pointerId)) mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (mainTouches.size >= 2 && state.drag?.kind === "pinch") { const pts = Array.from(mainTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (mainPinchDist > 0) { state.barSpacing *= dist / mainPinchDist; clampView(state, ensureSeries(state.active, state.tf).length); drawMainChart(); } mainPinchDist = dist; return; }
+      if (mainTouches.size >= 2 && state.drag?.kind === "pinch") { const pts = Array.from(mainTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (mainPinchDist > 0) { const arrLen = ensureSeries(state.active, state.tf).length; requestZoom(state, state.barSpacing * (dist / mainPinchDist), state.offsetBars, drawMainChart, arrLen); } mainPinchDist = dist; return; }
       const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; state.crosshair = { x, y };
       const vt = getTransformFor(state.active, r.width, r.height, state, state.tf), idx = vt.idxOf(x), price = vt.pOf(y);
       if (x > vt.plotW - 120 && y > 10 && y < vt.plotH - 10) state.alertPreviewPrice = price; else if (!$("alertConfig").classList.contains("open")) state.alertPreviewPrice = null;
@@ -1455,8 +1731,8 @@
       if (state.draft) { const sp = snapPoint(state.active, idx, price, state.tf); state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t; drawMainChart(); return; }
       if (!state.drag || state.drag.ptrId !== e.pointerId) { drawMainChart(); return; }
       const d = state.drag;
-      if (d.kind === "price") { state.autoPrice = false; state.priceMul = Math.max(0.08, Math.min(16, state.priceMul * Math.exp((y - d.y) * 0.008))); }
-      else if (d.kind === "ribbon") { state.barSpacing = Math.max(1.0, Math.min(48, state.barSpacing * Math.exp((x - d.x) * 0.01))); }
+      if (d.kind === "price") { state.autoPrice = false; state.priceMul = Math.max(0.05, Math.min(20, state.priceMul * Math.exp((y - d.y) * 0.008))); }
+      else if (d.kind === "ribbon") { state.barSpacing = Math.max(0.5, Math.min(48, state.barSpacing * Math.exp((x - d.x) * 0.01))); }
       else if (d.kind === "camera") { state.offsetBars += (x - d.x) / vt.spacing; state.autoPrice = false; state.pricePan -= vt.pOf(y) - vt.pOf(d.y); clampView(state, vt.arr.length); }
       else if (d.kind === "draw") {
         const obj = getDraws().find(o => o.id === d.id);
@@ -1493,7 +1769,10 @@
     };
     cv.onpointerup = finishMainPointer; cv.onpointercancel = finishMainPointer;
     cv.ondblclick = (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); if ((e.clientX - r.left) > vt.plotW) { state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; drawMainChart(); return; } $("cfgResetAll").click(); };
-    cv.onwheel = (e) => { e.preventDefault(); const clamped = Math.max(-120, Math.min(120, e.deltaY)), factor = Math.exp((clamped / 120) * 0.14), r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); if (e.shiftKey || (e.clientX - r.left) > vt.plotW) { state.autoPrice = false; state.priceMul = Math.max(0.08, Math.min(16, state.priceMul * factor)); } else if (e.altKey) state.offsetBars += (clamped / 120) * 40; else state.barSpacing = Math.max(1.0, Math.min(48, state.barSpacing / factor)); clampView(state, vt.arr.length); drawMainChart(); };
+    cv.onwheel = (e) => {
+      const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
+      applyWheelZoom(e, state, vt.arr.length, vt.plotW, drawMainChart, true);
+    };
 
     $("toggleFavBarBtn").onclick = () => { state.showFavToolbar = !state.showFavToolbar; saveAll(); renderToolsAndFavBar(); };
     $("precisionSel").onchange = (e) => { state.precision = e.target.value; saveAll(); syncMode(); };
@@ -1530,7 +1809,7 @@
     $("cfgMagnet").onchange = (e) => { state.magnet = e.target.checked; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); };
     $("cfgAuto").onchange = (e) => { state.autoPrice = e.target.checked; if (state.autoPrice) state.pricePan = 0; drawMainChart(); };
     $("fitHistoryBtn").onclick = fitHistoryView;
-    $("cfgResetAll").onclick = () => { state.offsetBars = 0; state.barSpacing = 3.5; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true; state.slotViews = {}; saveAll(); syncMode(); };
+    $("cfgResetAll").onclick = () => { state.offsetBars = 0; state.barSpacing = 6; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true; state.slotViews = {}; saveAll(); syncMode(); };
     $("resetViewBtn").onclick = () => $("cfgResetAll").click();
     $("openObjectsBtn").onclick = () => { renderObjectsDrawer(); $("objectsDrawer").classList.toggle("open"); };
     $("closeObjectsBtn").onclick = () => $("objectsDrawer").classList.remove("open");
@@ -1620,17 +1899,20 @@
       else drawMainChart();
     }, 1000);
 
-    populateThemeSelects(); loadAll(); renderLandingBars(); applyTheme(state.theme);
-    $("landingSkipChk").checked = state.skipLanding; $("landingPage").classList.toggle("open", !state.skipLanding);
-    $("marketSel").value = state.marketFilter; $("quoteSel").value = state.quoteFilter; $("feedSourceSel").value = state.feedSource; $("drExchange").value = state.feedSource;
-    $("allExchangesBtn").classList.toggle("active", state.feedSource === "ALL"); $("precisionSel").value = state.precision;
-    syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar();
-    makeDraggable($("favToolbar"), $("favGrip"));
-    makeDraggable($("objToolbar"), $("objToolbar"), true);
-    makeDraggable($("tradeWindow"), $("twDragHandle"));
-    renderAlerts(); renderTrades(); syncMode();
-    fetchAllExchangeCoins(false); connectExchangeWS();
-    window.onresize = () => syncMode();
+    (async () => {
+      await DB.open();
+      populateThemeSelects(); loadAll(); renderLandingBars(); applyTheme(state.theme);
+      $("landingSkipChk").checked = state.skipLanding; $("landingPage").classList.toggle("open", !state.skipLanding);
+      $("marketSel").value = state.marketFilter; $("quoteSel").value = state.quoteFilter; $("feedSourceSel").value = state.feedSource; $("drExchange").value = state.feedSource;
+      $("allExchangesBtn").classList.toggle("active", state.feedSource === "ALL"); $("precisionSel").value = state.precision;
+      syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar();
+      makeDraggable($("favToolbar"), $("favGrip"));
+      makeDraggable($("objToolbar"), $("objToolbar"), true);
+      makeDraggable($("tradeWindow"), $("twDragHandle"));
+      renderAlerts(); renderTrades(); syncMode();
+      fetchAllExchangeCoins(false); connectExchangeWS();
+      window.onresize = () => syncMode();
+    })();
   </script>
 </body>
 </html>
