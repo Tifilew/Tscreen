@@ -2030,11 +2030,42 @@
     const tfToBybit = { "1m": "1", "5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
     const tfToOkx = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" };
 
+    let mainDrawRaf = 0, mt5DrawRaf = 0;
+    function scheduleMainDraw() {
+      if (mainDrawRaf) return;
+      mainDrawRaf = requestAnimationFrame(() => { mainDrawRaf = 0; drawMainChart(); });
+    }
+    function scheduleMt5Draw() {
+      if (mt5DrawRaf) return;
+      mt5DrawRaf = requestAnimationFrame(() => { mt5DrawRaf = 0; drawMt5Chart(); });
+    }
+
     function mergeBar(arr, bar, maxBars = MAX_BARS) {
-      if (!arr.length) { arr.push(bar); return; }
+      if (!bar || !Number.isFinite(bar.t) || !Number.isFinite(bar.c)) return false;
+      if (!arr.length) { arr.push(bar); return true; }
       const last = arr[arr.length - 1];
-      if (last.t === bar.t) { last.o = bar.o; last.h = Math.max(last.h, bar.h); last.l = Math.min(last.l, bar.l); last.c = bar.c; last.v = bar.v; }
-      else if (bar.t > last.t) { arr.push(bar); if (arr.length > maxBars) arr.shift(); }
+      if (last.t === bar.t) {
+        if (last.o === bar.o && last.h === bar.h && last.l === bar.l && last.c === bar.c && last.v === bar.v) {
+          return false;
+        }
+        // Доверяем реальным OHLCV с биржи без накопления фейковых теней
+        last.o = bar.o; last.h = bar.h; last.l = bar.l; last.c = bar.c; last.v = bar.v;
+        return true;
+      }
+      if (bar.t > last.t) {
+        arr.push(bar);
+        if (arr.length > maxBars) arr.shift();
+        return true;
+      }
+      // Обновление исторического бара по точному timestamp, если пришёл с задержкой
+      for (let i = arr.length - 2; i >= Math.max(0, arr.length - 20); i--) {
+        if (arr[i].t === bar.t) {
+          if (arr[i].o === bar.o && arr[i].h === bar.h && arr[i].l === bar.l && arr[i].c === bar.c && arr[i].v === bar.v) return false;
+          arr[i] = bar;
+          return true;
+        }
+      }
+      return false;
     }
 
     async function loadRestHistory(coin, tf = state.tf) {
@@ -2042,7 +2073,7 @@
       const cached = await DB.getSeries(k);
       if (cached && cached.length >= 20 && (!state.series[k] || !state.series[k].length)) {
         state.series[k] = cached; coin.price = cached.at(-1).c;
-        if (coin === state.active && state.mode === "chart") drawMainChart();
+        if (coin === state.active && state.mode === "chart") scheduleMainDraw();
       }
       try {
         if (coin.ex === "BYBIT") {
@@ -2097,7 +2128,7 @@
           ws.onmessage = (ev) => {
             if (mySeq !== reqSeq) return;
             const msg = JSON.parse(ev.data || "{}"), k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null;
-            if (k) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+k.start / 1000), o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }; mergeBar(arr, bar); coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") drawMt5Chart(); else if (state.mode === "chart") drawMainChart(); }
+            if (k) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+k.start / 1000), o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }; if (mergeBar(arr, bar)) { coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") scheduleMt5Draw(); else if (state.mode === "chart") scheduleMainDraw(); } }
           };
           ws.onclose = () => { if (mySeq !== reqSeq) return; clearWsTimers(); $("feedLabel").textContent = "RECONN..."; $("feedDot").style.background = "#ef5350"; wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 2000); };
           ws.onerror = () => { try { ws.close(); } catch {} };
@@ -2112,7 +2143,7 @@
           ws.onmessage = (ev) => {
             if (mySeq !== reqSeq || ev.data === "pong") return;
             const msg = JSON.parse(ev.data || "{}"), r = msg?.data?.[0];
-            if (msg?.arg?.channel?.startsWith("candle") && r) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }; mergeBar(arr, bar); coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") drawMt5Chart(); else if (state.mode === "chart") drawMainChart(); }
+            if (msg?.arg?.channel?.startsWith("candle") && r) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }; if (mergeBar(arr, bar)) { coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") scheduleMt5Draw(); else if (state.mode === "chart") scheduleMainDraw(); } }
           };
           ws.onclose = () => { if (mySeq !== reqSeq) return; clearWsTimers(); $("feedLabel").textContent = "RECONN..."; $("feedDot").style.background = "#ef5350"; wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 2000); };
           ws.onerror = () => { try { ws.close(); } catch {} };
@@ -2556,8 +2587,8 @@
     $("repSpeed").onchange = (e) => state.replay.speed = Number(e.target.value || 1);
     setInterval(() => {
       if (state.replay.active && state.replay.playing) { const arr = ensureSeries(state.active, state.tf); if ((state.replay.index || 20) < arr.length) { state.replay.index += state.replay.speed; drawMainChart(); } else { state.replay.playing = false; $("repPlay").textContent = "▶ Старт"; } }
-      if (isMobile() && state.mobileTab === "chart") drawMt5Chart();
-      else if (state.mode === "chart") drawMainChart();
+      if (isMobile() && state.mobileTab === "chart") scheduleMt5Draw();
+      else if (state.mode === "chart") scheduleMainDraw();
       else if (state.mode === "grid") { gridCardEntries.forEach(e => e.dirty = true); scheduleGridDraw(); }
     }, 1000);
     document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
