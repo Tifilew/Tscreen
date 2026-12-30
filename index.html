@@ -1429,6 +1429,7 @@
       const last = vt.arr.at(-1);
       if (last) {
         const ly = vt.yOf(last.c), up = last.c >= last.o, timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
+        ctx.save(); ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke(); ctx.restore();
         ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 14, vt.axisW, 28);
         ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly - 1); if (timerStr) ctx.fillText(timerStr, vt.plotW + 4, ly + 11);
         $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()} (${vt.slice.length}/${vt.arr.length} баров)</strong> <span class="${up ? "up" : "down"}">O ${fmtPrice(last.o)} H ${fmtPrice(last.h)} L ${fmtPrice(last.l)} C ${fmtPrice(last.c)}</span>`;
@@ -1511,7 +1512,7 @@
       state.alerts.filter(a => a.active && a.key === keyOf(coin)).forEach(a => drawAlertLineOnCanvas(ctx, vt, a.price, `⋮ ${fmtPrice(a.price)}`, "#4b5563"));
       ctx.fillStyle = cssVar("--panel-2"); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH); drawTimeAxis30m(ctx, vt, r.width);
       const last = vt.arr.at(-1);
-      if (last) { const ly = vt.yOf(last.c), up = last.c >= last.o; ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 10, vt.axisW, 20); ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4); }
+      if (last) { const ly = vt.yOf(last.c), up = last.c >= last.o; ctx.save(); ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke(); ctx.restore(); ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 10, vt.axisW, 20); ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4); }
       ctx.fillStyle = "#9ca3af"; ctx.font = "10px monospace"; ctx.fillText(`${coin.ex}·${tf.toUpperCase()} (${vt.slice.length}/${vt.arr.length})`, 6, r.height - 10);
       const card = cv.parentElement;
       if (card) {
@@ -1896,6 +1897,7 @@
       const last = vt.arr.at(-1);
       if (last) {
         const ly = vt.yOf(last.c), up = last.c >= last.o;
+        ctx.save(); ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke(); ctx.restore();
         ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 11, vt.axisW, 22);
         ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4);
         const chg = Number(state.active.chg || 0);
