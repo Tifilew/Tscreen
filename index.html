@@ -128,16 +128,16 @@
     .tf-pick-item.fav { background: var(--btn-active-bg); color: #ffffff; font-weight: 600; }
 
     .workspace { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; }
-    .tool-rail { width: 44px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 6px 0 12px; gap: 1px; overflow-y: auto; scrollbar-width: none; z-index: 25; }
+    .tool-rail { width: 42px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 3px 0 4px; gap: 0; overflow: hidden; z-index: 25; }
     .tool-rail::-webkit-scrollbar { display: none; }
-    .tool-row { position: relative; width: 44px; height: 30px; display: flex; align-items: center; justify-content: center; }
-    .tool-btn { width: 34px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); background: transparent; }
+    .tool-row { position: relative; width: 42px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tool-btn { width: 32px; height: 23px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); background: transparent; }
     .tool-btn:hover { background: var(--btn-hover-bg); }
     .tool-btn.active { background: var(--btn-active-bg); color: #ffffff; }
     .tool-star { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); font-size: 8px; color: var(--muted); cursor: pointer; opacity: 0; }
     .tool-row:hover .tool-star, .tool-star.fav { opacity: 0.9; }
     .tool-star.fav { color: #ffffff; opacity: 1; }
-    .tool-sep { width: 26px; height: 1px; background: var(--border); margin: 3px 0; flex-shrink: 0; }
+    .tool-sep { width: 24px; height: 1px; background: var(--border); margin: 1px 0; flex-shrink: 0; }
 
     #favToolbar { position: fixed; left: 58px; top: 92px; z-index: 38; display: none; align-items: center; gap: 2px; padding: 3px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); user-select: none; touch-action: none; will-change: transform; }
     #favToolbar.open { display: flex; }
@@ -860,21 +860,21 @@
       { ex: "OKX", mkt: "FUT", quote: "USDT", sym: "BTC-USDT-SWAP", price: 47438, chg: -2.85, vol: 5.4e9, trades: 3.1e6, volRatio: 2.05, natr: 1.39, corr: 99 }
     ];
     const TOOLS = [
-      { id: "cursor", label: "Курсор", t: "Перекрестие / камера", p: "M12 4v16M4 12h16M12 8a4 4 0 100 8 4 4 0 000-8z", sep: true },
-      { id: "trend", label: "Тренд", t: "Линия тренда", p: "M5 19L19 5" },
-      { id: "ray", label: "Луч", t: "Горизонтальный луч (ПКМ)", p: "M4 12h16M16 8l4 4-4 4" },
-      { id: "hline", label: "Гориз", t: "Горизонтальная линия", p: "M3 12h18" },
-      { id: "vline", label: "Верт", t: "Вертикальная линия", p: "M12 3v18" },
-      { id: "channel", label: "Канал", t: "Параллельный канал", p: "M4 15L18 5M6 20L20 10", sep: true },
-      { id: "fib", label: "Фибо", t: "Уровни Фибоначчи", p: "M4 6h16M4 10.5h16M4 14.5h16M4 19h16" },
-      { id: "rect", label: "Зона", t: "Прямоугольник", p: "M4 6h16v12H4z" },
-      { id: "longpos", label: "Long", t: "Длинная позиция (TP/SL)", p: "M5 17l7-10 7 10M12 7v13" },
-      { id: "shortpos", label: "Short", t: "Короткая позиция (TP/SL)", p: "M5 7l7 10 7-10M12 4v13" },
-      { id: "ruler", label: "Линейка", t: "Линейка", p: "M3 8h18v8H3z", sep: true },
-      { id: "text", label: "Текст", t: "Текст / заметка", p: "M6 6h12M12 6v13" },
-      { id: "arrow", label: "Стрелка", t: "Стрелка", p: "M5 18L19 6M13 6h6v6" },
-      { id: "brush", label: "Кисть", t: "Кисть", p: "M4 18c3-6 5 2 8-5s5-7 8-5" },
-      { id: "trash", label: "Очист", t: "Очистить объекты", p: "M5 7h14M9 7V5h6v2m-7 0l1 12h6l1-12" }
+      { id: "cursor", label: "Курсор", t: "Перекрестие", svg: '<circle cx="12" cy="12" r="2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>', sep: true },
+      { id: "trend", label: "Тренд", t: "Линия тренда (Shift — 45°)", svg: '<circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/>' },
+      { id: "ray", label: "Луч", t: "Горизонтальный луч", svg: '<circle cx="5" cy="12" r="1.8"/><path d="M7 12h14"/><path d="M18 9l3 3-3 3"/>' },
+      { id: "hline", label: "Гориз", t: "Горизонтальная линия", svg: '<path d="M3 12h18"/><circle cx="12" cy="12" r="1.5"/>' },
+      { id: "channel", label: "Канал", t: "Параллельный канал", svg: '<path d="M4 15L17 4M7 20L20 9"/><circle cx="4" cy="15" r="1.5"/><circle cx="20" cy="9" r="1.5"/>', sep: true },
+      { id: "fib", label: "Фибо", t: "Уровни Фибоначчи", svg: '<path d="M4 5h16M4 9.5h16M4 14.5h16M4 19h16"/>' },
+      { id: "rect", label: "Зона", t: "Прямоугольник / зона", svg: '<rect x="4" y="6" width="16" height="12" rx="1"/>' },
+      { id: "brush", label: "Кисть", t: "Кисть", svg: '<path d="M4 19c2.5-5 4.5-2 7-7s4.5-7 9-6"/><path d="M15 18l5-4"/>', sep: true },
+      { id: "text", label: "Текст", t: "Текст / заметка", svg: '<path d="M6 6h12M12 6v13M9.5 19h5"/>' },
+      { id: "arrow", label: "Стрелка", t: "Стрелка", svg: '<path d="M5 19L19 5M12 5h7v7"/>' },
+      { id: "longpos", label: "Long", t: "Длинная позиция (TP/SL)", svg: '<path d="M4 17h16M12 4v16"/><path d="M8.5 8L12 4.5 15.5 8"/>' },
+      { id: "shortpos", label: "Short", t: "Короткая позиция (TP/SL)", svg: '<path d="M4 7h16M12 4v16"/><path d="M8.5 16L12 19.5 15.5 16"/>', sep: true },
+      { id: "ruler", label: "Линейка", t: "Линейка (% и бары)", svg: '<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M12 8v4M17 8v3"/>' },
+      { id: "magnet", label: "Магнит", t: "Магнит OHLC", svg: '<path d="M6 4v7a6 6 0 0012 0V4"/><path d="M6 7h3M15 7h3"/>' },
+      { id: "trash", label: "Очист", t: "Удалить объекты", svg: '<path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/>' }
     ];
     const TV_DEFAULTS = {
       chartType: "candles", upBody: "#26a69a", upBorder: "#26a69a", upWick: "#26a69a",
@@ -1311,7 +1311,14 @@
         else if (d.type === "text") { ctx.font = "12px monospace"; ctx.fillText(d.text || "Note", x1, y1); }
         else if (d.type === "arrow") { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
         else if (d.type === "brush") { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo((x1 + x2) * 0.5, Math.min(y1, y2) - 18); ctx.lineTo(x2, y2); ctx.stroke(); }
-        else { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+        else {
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          if (isSel && !isMini) {
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.arc(x1, y1, 4, 0, Math.PI * 2); ctx.arc(x2, y2, 4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
         ctx.restore();
       });
     }
@@ -1567,6 +1574,16 @@
       gm.querySelectorAll(".gm-btn").forEach(b => b.onclick = () => { state.marketFilter = b.dataset.gm; $("marketSel").value = state.marketFilter; syncCoinSelect(); saveAll(); renderGrid(); });
       $("gmQuote").onchange = (e) => { state.quoteFilter = e.target.value; $("quoteSel").value = state.quoteFilter; syncCoinSelect(); saveAll(); renderGrid(); };
       gm.querySelectorAll(".gf-btn").forEach(b => b.onclick = () => { state.gridFavFilter = b.dataset.gf; saveAll(); renderGrid(); });
+      const gToolsBar = document.createElement("div");
+      gToolsBar.style.cssText = "grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:5px 8px;";
+      gToolsBar.innerHTML = `<span style="font-size:11px;color:var(--muted);margin-right:4px">Инструменты:</span>` + TOOLS.map(t => `<button class="tool-btn ${t.id==="magnet"?(state.magnet?"active":""):(state.tool===t.id?"active":"")}" data-gt="${t.id}" title="${t.t}" style="width:28px;height:26px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${t.svg}</svg></button>`).join("");
+      gm.insertBefore(gToolsBar, gm.firstChild.nextSibling);
+      gToolsBar.querySelectorAll("[data-gt]").forEach(btn => btn.onclick = () => {
+        const id = btn.dataset.gt;
+        if (id === "trash") { state.drawings[keyOf(state.active)] = []; state.selectedId = null; saveAll(); renderGrid(); return; }
+        if (id === "magnet") { state.magnet = !state.magnet; $("cfgMagnet").checked = state.magnet; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); renderGrid(); renderToolsAndFavBar(); return; }
+        state.tool = id; syncToolButtons(); renderGrid();
+      });
       const list = getGridCoins();
       if (!list.length) {
         const empty = document.createElement("div"); empty.className = "grid-empty";
@@ -1629,6 +1646,39 @@
             cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {}
             return;
           }
+          if (state.tool !== "cursor" && x <= vt.plotW && y <= vt.plotH) {
+            const sp = snapPoint(c, vt.idxOf(x), vt.pOf(y), tf);
+            const arrCard = ensureSeries(c, tf);
+            if (state.tool === "hline") {
+              const obj = { id: `gh_${Date.now()}`, type: "hline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid" };
+              getDraws(c).push(obj); state.selectedId = obj.id; state.selectedCoinKey = k;
+              state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
+            }
+            if (state.tool === "vline") {
+              const obj = { id: `gv_${Date.now()}`, type: "vline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid" };
+              getDraws(c).push(obj); state.selectedId = obj.id; state.selectedCoinKey = k;
+              state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
+            }
+            if (state.tool === "text") {
+              const txt = prompt("Текст заметки:", "Note") || "Note";
+              const obj = { id: `gt_${Date.now()}`, type: "text", text: txt, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid" };
+              getDraws(c).push(obj); state.selectedId = obj.id; state.selectedCoinKey = k;
+              state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
+            }
+            const i2Init = state.tool === "ray" ? Math.min(arrCard.length - 1, sp.i + 20) : sp.i;
+            cardDrag = {
+              kind: "draft",
+              draft: {
+                key: k, id: `gd_${Date.now()}`, type: state.tool,
+                i1: sp.i, p1: sp.p, t1: sp.t,
+                i2: i2Init, p2: sp.p, t2: arrCard[i2Init]?.t ?? sp.t,
+                fillColor: "#9ca3af", color: "#ffffff", style: "solid"
+              },
+              x, y, ptrId: e.pointerId
+            };
+            try { cv.setPointerCapture(e.pointerId); } catch {}
+            redraw(); return;
+          }
           cardDrag = { kind: x > vt.plotW ? "price" : "cam", x, y, ptrId: e.pointerId };
           cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {}
         };
@@ -1658,6 +1708,23 @@
             }
             cardDrag.x = x; cardDrag.y = y; redraw(); return;
           }
+          if (cardDrag.kind === "draft" && cardDrag.draft) {
+            const sp = snapPoint(c, vt.idxOf(x), vt.pOf(y), tf);
+            const arrCard = vt.arr;
+            if (cardDrag.draft.type === "ray") {
+              cardDrag.draft.p1 = sp.p; cardDrag.draft.p2 = sp.p; cardDrag.draft.t1 = sp.t;
+            } else if (cardDrag.draft.type === "trend" && e.shiftKey) {
+              const di = sp.i - cardDrag.draft.i1, dir = di >= 0 ? 1 : -1, stepMag = Math.max(1, Math.abs(di));
+              const pDelta = Math.abs(sp.p - cardDrag.draft.p1) || (cardDrag.draft.p1 * 0.01);
+              cardDrag.draft.i2 = Math.max(0, Math.min(arrCard.length - 1, cardDrag.draft.i1 + dir * stepMag));
+              cardDrag.draft.p2 = Math.max(1e-6, cardDrag.draft.p1 + (sp.p >= cardDrag.draft.p1 ? 1 : -1) * pDelta);
+              cardDrag.draft.t2 = arrCard[cardDrag.draft.i2]?.t ?? sp.t;
+            } else {
+              cardDrag.draft.i2 = sp.i; cardDrag.draft.p2 = sp.p; cardDrag.draft.t2 = sp.t;
+            }
+            state.draft = cardDrag.draft;
+            cardDrag.x = x; cardDrag.y = y; redraw(); return;
+          }
           if (cardDrag.kind === "alert") {
             const al = state.alerts.find(a => a.id === cardDrag.id);
             if (al) {
@@ -1674,7 +1741,34 @@
           else { view.offsetBars += (x - cardDrag.x) / vt.spacing; view.pricePan -= vt.pOf(y) - vt.pOf(cardDrag.y); clampView(view, vt.arr.length); }
           cardDrag.x = x; cardDrag.y = y; redraw();
         };
-        const endT = (e) => { cardTouches.delete(e.pointerId); if (cardTouches.size < 2) cardPinchDist = 0; if (cardDrag?.ptrId === e.pointerId) { if (cardDrag.kind === "alert") { saveAll(); renderAlerts(); } if (cardDrag.kind === "tpsl") { syncTradeLinesToInputs(); saveAll(); } try { cv.releasePointerCapture(e.pointerId); } catch {} cardDrag = null; } cv.classList.remove("grabbing"); };
+        const endT = (e) => {
+          cardTouches.delete(e.pointerId); if (cardTouches.size < 2) cardPinchDist = 0;
+          if (cardDrag?.ptrId === e.pointerId) {
+            if (cardDrag.kind === "draft" && cardDrag.draft) {
+              const dr = cardDrag.draft;
+              const arrCard = ensureSeries(c, tf);
+              if (dr.type === "ray") {
+                dr.i2 = Math.min(arrCard.length - 1, dr.i1 + 20);
+                dr.p2 = dr.p1;
+                dr.t2 = arrCard[dr.i2]?.t ?? dr.t1;
+              }
+              if (dr.type === "longpos" || dr.type === "shortpos") {
+                const base = dr.p1 || 100;
+                dr.p2 = base * (dr.type === "longpos" ? 1.02 : 0.98);
+              }
+              getDraws(c).push(dr);
+              state.selectedId = dr.id; state.selectedCoinKey = k;
+              state.draft = null; state.tool = "cursor";
+              syncToolButtons(); syncObjToolbar(); saveAll();
+              gToolsBar.querySelectorAll("[data-gt]").forEach(b => b.classList.toggle("active", b.dataset.gt === "magnet" ? state.magnet : b.dataset.gt === state.tool));
+            }
+            if (cardDrag.kind === "alert") { saveAll(); renderAlerts(); }
+            if (cardDrag.kind === "tpsl") { syncTradeLinesToInputs(); saveAll(); }
+            try { cv.releasePointerCapture(e.pointerId); } catch {}
+            cardDrag = null;
+          }
+          cv.classList.remove("grabbing");
+        };
         cv.onpointerup = endT; cv.onpointercancel = endT;
       });
       scheduleGridDraw();
@@ -1683,13 +1777,13 @@
     function setGlobalTf(tf) { if (!tf) return; state.tf = tf; Object.keys(state.slotTfs).forEach(k => { state.slotTfs[k] = tf; }); renderTfFavBar(); renderMt5TfStrip(); saveAll(); syncMode(); connectExchangeWS(); }
     function syncToolButtons() { document.querySelectorAll("[data-t],[data-ft]").forEach(x => x.classList.toggle("active", (x.dataset.t || x.dataset.ft) === state.tool)); }
     function renderToolsAndFavBar() {
-      $("toolRail").innerHTML = TOOLS.map(t => { const isFav = state.favTools.includes(t.id); return `<div class="tool-row"><button class="tool-btn ${state.tool === t.id ? "active" : ""}" data-t="${t.id}" title="${t.t}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${t.p}"/></svg></button>${t.id !== "trash" ? `<span class="tool-star ${isFav ? "fav" : ""}" data-star="${t.id}">★</span>` : ""}</div>${t.sep ? '<div class="tool-sep"></div>' : ""}`; }).join("");
-      document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { if (b.dataset.t === "trash") { state.drawings[keyOf(state.active)] = []; state.selectedId = null; saveAll(); } else state.tool = b.dataset.t; syncToolButtons(); syncMode(); });
+      $("toolRail").innerHTML = TOOLS.map(t => { const isFav = state.favTools.includes(t.id); const isAct = t.id === "magnet" ? state.magnet : state.tool === t.id; return `<div class="tool-row"><button class="tool-btn ${isAct ? "active" : ""}" data-t="${t.id}" title="${t.t}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${t.svg}</svg></button>${t.id !== "trash" && t.id !== "magnet" ? `<span class="tool-star ${isFav ? "fav" : ""}" data-star="${t.id}">★</span>` : ""}</div>${t.sep ? '<div class="tool-sep"></div>' : ""}`; }).join("");
+      document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { if (b.dataset.t === "trash") { state.drawings[keyOf(state.active)] = []; state.selectedId = null; saveAll(); } else if (b.dataset.t === "magnet") { state.magnet = !state.magnet; $("cfgMagnet").checked = state.magnet; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); renderToolsAndFavBar(); return; } else state.tool = b.dataset.t; syncToolButtons(); syncMode(); });
       document.querySelectorAll("[data-star]").forEach(st => st.onclick = (e) => { e.stopPropagation(); const id = st.dataset.star; state.favTools = state.favTools.includes(id) ? state.favTools.filter(x => x !== id) : [...state.favTools, id]; saveAll(); renderToolsAndFavBar(); });
       const favObjs = TOOLS.filter(t => state.favTools.includes(t.id) && t.id !== "trash");
-      $("favToolbarItems").innerHTML = favObjs.map(t => `<button class="fav-tool-btn ${state.tool === t.id ? "active" : ""}" data-ft="${t.id}" title="${t.t}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${t.p}"/></svg></button>`).join("");
+      $("favToolbarItems").innerHTML = favObjs.map(t => `<button class="fav-tool-btn ${state.tool === t.id ? "active" : ""}" data-ft="${t.id}" title="${t.t}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${t.svg}</svg></button>`).join("");
       document.querySelectorAll("[data-ft]").forEach(b => b.onclick = () => { state.tool = b.dataset.ft; syncToolButtons(); syncMode(); });
-      $("favToolbar").classList.toggle("open", state.showFavToolbar && state.mode === "chart" && favObjs.length > 0 && window.innerWidth >= 768);
+      $("favToolbar").classList.toggle("open", state.showFavToolbar && (state.mode === "chart" || state.mode === "grid") && favObjs.length > 0 && window.innerWidth >= 768);
       $("toggleFavBarBtn").classList.toggle("active", state.showFavToolbar);
     }
     function syncMode() {
@@ -2116,7 +2210,22 @@
       if (x > vt.plotW - 140 && y > 10 && y < vt.plotH - 10) state.alertPreviewPrice = price;
       else if (!$("alertConfig").classList.contains("open") && !$("plusAlertBtn").matches(":hover")) state.alertPreviewPrice = null;
       if (state.drag?.kind === "shift") { state.shiftMeasure.i2 = idx; state.shiftMeasure.p2 = price; drawMainChart(); return; }
-      if (state.draft) { const sp = snapPoint(state.active, idx, price, state.tf); state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t; drawMainChart(); return; }
+      if (state.draft) {
+        const sp = snapPoint(state.active, idx, price, state.tf);
+        if (state.draft.type === "trend" && e.shiftKey) {
+          const arrDraft = ensureSeries(state.active, state.tf);
+          const di = sp.i - state.draft.i1;
+          const dir = di >= 0 ? 1 : -1;
+          const stepMag = Math.max(1, Math.abs(di));
+          const pDelta = Math.abs(sp.p - state.draft.p1) || (state.draft.p1 * 0.01);
+          state.draft.i2 = Math.max(0, Math.min(arrDraft.length - 1, state.draft.i1 + dir * stepMag));
+          state.draft.p2 = Math.max(1e-6, state.draft.p1 + (sp.p >= state.draft.p1 ? 1 : -1) * pDelta);
+          state.draft.t2 = arrDraft[state.draft.i2]?.t ?? sp.t;
+        } else {
+          state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t;
+        }
+        drawMainChart(); return;
+      }
       if (!state.drag || state.drag.ptrId !== e.pointerId) { drawMainChart(); return; }
       const d = state.drag;
       if (d.kind === "alert") {
