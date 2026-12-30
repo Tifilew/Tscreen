@@ -128,10 +128,10 @@
     .tf-pick-item.fav { background: var(--btn-active-bg); color: #ffffff; font-weight: 600; }
 
     .workspace { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; }
-    .tool-rail { width: 42px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 3px 0 4px; gap: 0; overflow: hidden; z-index: 25; }
+    .tool-rail { width: 42px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 3px 0 4px; gap: 0; overflow-y: auto; scrollbar-width: none; z-index: 25; }
     .tool-rail::-webkit-scrollbar { display: none; }
-    .tool-row { position: relative; width: 42px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .tool-btn { width: 32px; height: 23px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); background: transparent; }
+    .tool-row { position: relative; width: 42px; height: 23px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tool-btn { width: 32px; height: 22px; padding: 0; display: grid; place-items: center; border-radius: 5px; color: var(--text); background: transparent; }
     .tool-btn:hover { background: var(--btn-hover-bg); }
     .tool-btn.active { background: var(--btn-active-bg); color: #ffffff; }
     .tool-star { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); font-size: 8px; color: var(--muted); cursor: pointer; opacity: 0; }
@@ -160,7 +160,7 @@
     #chartCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
     #chartCanvas.grabbing { cursor: grabbing; }
 
-    /* ===== MT5 MOBILE SHELL (ТОЛЬКО ТЕЛЕФОНЫ <= 768px) ===== */
+    /* ===== MT5 MOBILE SHELL ===== */
     #mt5MobileApp { display: none; }
     @media (max-width: 768px) {
       .app, #landingPage { display: none !important; }
@@ -168,24 +168,16 @@
         display: flex; flex-direction: column; height: 100dvh; width: 100vw;
         background: var(--bg); color: var(--text); position: fixed; inset: 0; z-index: 100; overflow: hidden;
       }
-      .mt5-top {
-        height: 48px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; z-index: 20;
-      }
+      .mt5-top { height: 48px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; z-index: 20; }
       .mt5-top-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; min-width: 0; }
       .mt5-top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
       .mt5-icon-btn { width: 34px; height: 34px; padding: 0; border-radius: 8px; font-size: 16px; background: var(--btn-bg); }
       .mt5-body { flex: 1; position: relative; min-height: 0; overflow: hidden; }
       .mt5-view { display: none; flex-direction: column; height: 100%; width: 100%; overflow: hidden; }
       .mt5-view.active { display: flex; }
-
-      /* Quotes / Монеты */
       .mt5-quotes-bar { padding: 8px 10px; display: flex; gap: 6px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
       .mt5-quotes-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-      .mt5-quote-row {
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        padding: 11px 12px; border-bottom: 1px solid var(--border); background: var(--panel-2);
-      }
+      .mt5-quote-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-bottom: 1px solid var(--border); background: var(--panel-2); }
       .mt5-quote-row:active { background: var(--btn-active-bg); }
       .mt5-quote-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
       .mt5-quote-sym { font-size: 14px; font-weight: 700; }
@@ -194,85 +186,33 @@
       .mt5-quote-chg { font-size: 13px; font-weight: 700; min-width: 64px; text-align: right; }
       .mt5-quote-price { font-size: 13px; font-weight: 700; min-width: 72px; text-align: right; }
       .mt5-add-btn { width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 700; background: var(--btn-active-bg); }
-
-      /* Charts / График MT5 */
-      .mt5-tf-strip {
-        height: 34px; padding: 0 6px; display: flex; align-items: center; gap: 4px;
-        background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto; scrollbar-width: none;
-      }
+      .mt5-tf-strip { height: 34px; padding: 0 6px; display: flex; align-items: center; gap: 4px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto; scrollbar-width: none; }
       .mt5-tf-strip::-webkit-scrollbar { display: none; }
       .mt5-tf-btn { height: 24px; padding: 0 8px; font-size: 11px; font-weight: 700; background: transparent; border-radius: 5px; flex-shrink: 0; }
       .mt5-tf-btn.active { background: var(--btn-active-bg); color: #ffffff; }
       .mt5-chart-wrap { flex: 1; position: relative; min-height: 0; }
       #mt5ChartCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
-      .mt5-hud-badge {
-        position: absolute; left: 8px; top: 8px; z-index: 6; pointer-events: none;
-        background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 6px;
-        padding: 4px 8px; font-size: 11px; display: flex; gap: 8px; align-items: center;
-      }
-      .mt5-measure-badge {
-        position: absolute; left: 8px; top: 40px; z-index: 6; pointer-events: none;
-        background: rgba(37, 99, 235, 0.9); color: #fff; border-radius: 6px;
-        padding: 3px 8px; font-size: 11px; font-weight: 700; display: none;
-      }
+      .mt5-hud-badge { position: absolute; left: 8px; top: 8px; z-index: 6; pointer-events: none; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 11px; display: flex; gap: 8px; align-items: center; }
+      .mt5-measure-badge { position: absolute; left: 8px; top: 40px; z-index: 6; pointer-events: none; background: rgba(37, 99, 235, 0.9); color: #fff; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; display: none; }
       .mt5-measure-badge.open { display: block; }
-
-      /* MT5 Radial Wheel */
-      #mt5RadialWheel {
-        position: fixed; z-index: 140; width: 210px; height: 210px; margin-left: -105px; margin-top: -105px;
-        border-radius: 50%; background: rgba(11, 14, 20, 0.94); border: 1px solid var(--border);
-        box-shadow: 0 14px 36px rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center;
-        backdrop-filter: blur(6px);
-      }
+      #mt5RadialWheel { position: fixed; z-index: 140; width: 210px; height: 210px; margin-left: -105px; margin-top: -105px; border-radius: 50%; background: rgba(11, 14, 20, 0.94); border: 1px solid var(--border); box-shadow: 0 14px 36px rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; backdrop-filter: blur(6px); }
       #mt5RadialWheel.open { display: block; }
-      .mt5-wheel-center {
-        position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px;
-        border-radius: 50%; background: var(--panel-2); border: 1px solid var(--border);
-        color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-      }
-      .mt5-wheel-item {
-        position: absolute; left: 50%; top: 50%; width: 54px; height: 34px; margin: -17px 0 0 -27px;
-        border-radius: 8px; font-size: 10px; font-weight: 700; padding: 0 4px;
-        background: var(--btn-active-bg); color: #fff; border: 1px solid rgba(255,255,255,0.14);
-      }
-
-      /* Trade / Торговля MT5 */
+      .mt5-wheel-center { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--panel-2); border: 1px solid var(--border); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+      .mt5-wheel-item { position: absolute; left: 50%; top: 50%; width: 54px; height: 34px; margin: -17px 0 0 -27px; border-radius: 8px; font-size: 10px; font-weight: 700; padding: 0 4px; background: var(--btn-active-bg); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
       .mt5-trade-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
       .mt5-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
       .mt5-pos-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); }
-
-      /* History / История MT5 */
       .mt5-hist-scroll { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
       .mt5-hist-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-
-      /* Bottom Nav MT5 */
-      .mt5-bottom-nav {
-        height: 54px; display: grid; grid-template-columns: repeat(4, 1fr);
-        background: var(--panel); border-top: 1px solid var(--border); flex-shrink: 0; z-index: 25;
-      }
-      .mt5-nav-btn {
-        background: transparent; border-radius: 0; height: 100%; flex-direction: column; gap: 2px;
-        font-size: 10px; color: var(--muted); padding: 4px 2px;
-      }
+      .mt5-bottom-nav { height: 54px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border-top: 1px solid var(--border); flex-shrink: 0; z-index: 25; }
+      .mt5-nav-btn { background: transparent; border-radius: 0; height: 100%; flex-direction: column; gap: 2px; font-size: 10px; color: var(--muted); padding: 4px 2px; }
       .mt5-nav-btn.active { color: #ffffff; background: var(--btn-bg); font-weight: 700; }
       .mt5-nav-ico { font-size: 16px; line-height: 1; }
-
-      /* Drawers & Sheets MT5 */
-      .mt5-drawer-backdrop {
-        position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,0.65); display: none;
-      }
+      .mt5-drawer-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,0.65); display: none; }
       .mt5-drawer-backdrop.open { display: block; }
-      .mt5-side-drawer {
-        position: fixed; left: 0; top: 0; bottom: 0; width: 270px; z-index: 160;
-        background: var(--panel); border-right: 1px solid var(--border); transform: translateX(-100%);
-        transition: transform 0.2s ease; display: flex; flex-direction: column; padding: 14px; gap: 8px;
-      }
+      .mt5-side-drawer { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; z-index: 160; background: var(--panel); border-right: 1px solid var(--border); transform: translateX(-100%); transition: transform 0.2s ease; display: flex; flex-direction: column; padding: 14px; gap: 8px; }
       .mt5-side-drawer.open { transform: translateX(0); }
-      .mt5-sheet {
-        position: fixed; left: 0; right: 0; bottom: 0; max-height: 86dvh; z-index: 165;
-        background: var(--panel); border-top: 1px solid var(--border); border-radius: 14px 14px 0 0;
-        transform: translateY(100%); transition: transform 0.22s ease; display: flex; flex-direction: column; padding: 14px; gap: 10px; overflow-y: auto;
-      }
+      .mt5-sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 86dvh; z-index: 165; background: var(--panel); border-top: 1px solid var(--border); border-radius: 14px 14px 0 0; transform: translateY(100%); transition: transform 0.22s ease; display: flex; flex-direction: column; padding: 14px; gap: 10px; overflow-y: auto; }
       .mt5-sheet.open { transform: translateY(0); }
     }
 
@@ -295,7 +235,7 @@
     #gridMode.open { display: grid; }
     .grid-filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
     .grid-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 280px; background: var(--panel); border: 1px dashed var(--border); border-radius: 10px; padding: 24px; text-align: center; }
-    .grid-card { background: var(--panel); border: 1px solid transparent; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; min-height: 220px; transition: border-color 0.2s ease; }
+    .grid-card { background: var(--panel); border: 1px solid transparent; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; min-height: 220px; transition: border-color 0.2s ease; position: relative; }
     .grid-card:hover { border-color: var(--border); }
     .grid-card.selected { border-color: #ffffff; box-shadow: 0 0 0 1px rgba(255,255,255,0.35); }
     .grid-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10px; flex-wrap: wrap; background: var(--panel-2); padding: 4px 6px; border-radius: 4px; }
@@ -322,7 +262,6 @@
 
     #plusAlertBtn { position: absolute; right: 86px; z-index: 15; width: 24px; height: 24px; padding: 0; border-radius: 999px; font-weight: 700; display: none; place-items: center; }
     .grid-plus-alert-btn { position: absolute; right: 78px; z-index: 15; width: 22px; height: 22px; padding: 0; border-radius: 999px; font-weight: 700; font-size: 13px; display: none; place-items: center; line-height: 1; }
-    .grid-card { position: relative; }
     .alert-del-x { position: absolute; right: 2px; z-index: 18; width: 16px; height: 16px; padding: 0; border-radius: 50%; background: rgba(239,83,80,0.9); color: #fff; font-size: 10px; line-height: 1; display: grid; place-items: center; cursor: pointer; border: none; }
     .alert-del-x:hover { background: #ef5350; }
     #alertConfig { position: absolute; right: 118px; top: 52px; z-index: 28; width: 270px; display: none; flex-direction: column; gap: 9px; padding: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; }
@@ -398,9 +337,9 @@
       </header>
       <div class="lp-hero">
         <div>
-          <span class="pill">Bybit &amp; OKX · IndexedDB (5000 bars) · JSON Backup</span>
+          <span class="pill">Bybit &amp; OKX · IndexedDB (10000 bars) · JSON Backup</span>
           <h1 class="lp-h1">Добро пожаловать в Iscreen</h1>
-          <p class="lp-lead">Быстрый криптотерминал с плавным зумом как в TradingView, историей до 5000 баров, мультиграфиком до 6×6, алертом по цене и расчётом PnL.</p>
+          <p class="lp-lead">Быстрый криптотерминал с плавным зумом как в TradingView, историей до 10000 баров, мультиграфиком до 6×6, алертом по цене и расчётом PnL.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button id="heroEnterBtn" class="primary" style="height:36px;padding:0 16px">Запустить график</button>
             <button id="heroGridBtn" style="height:36px;padding:0 16px">Открыть скринер</button>
@@ -417,7 +356,7 @@
       <div class="lp-grid">
         <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Фильтр бирж</h3><p style="margin:0;color:var(--muted);font-size:13px">Bybit — только Bybit, OKX — только OKX.</p></div>
         <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">Скринер до 6×6</h3><p style="margin:0;color:var(--muted);font-size:13px">Плавный зум колёсиком мыши прямо в каждой карточке скринера.</p></div>
-        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">База данных</h3><p style="margin:0;color:var(--muted);font-size:13px">IndexedDB кэширует до 5000 свечей и настройки без лимитов.</p></div>
+        <div class="lp-card"><h3 style="margin:0 0 6px;font-size:15px">База данных</h3><p style="margin:0;color:var(--muted);font-size:13px">IndexedDB кэширует до 10000 свечей и настройки без лимитов.</p></div>
       </div>
     </div>
   </section>
@@ -534,6 +473,8 @@
           <label>Цена <input id="acPrice" type="number" step="any" style="width:100%" /></label>
           <label>Пересечение <select id="acDir" style="width:100%"><option value="up">Снизу вверх</option><option value="down">Сверху вниз</option><option value="both">С двух сторон</option></select></label>
           <label>Срабатываний <select id="acRepeat" style="width:100%"><option value="1">1 раз</option><option value="2">2 раза</option><option value="3">3 раза</option><option value="inf">Бесконечно (∞)</option></select></label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input id="acFollow" type="checkbox" /> Преследовать цену (trailing)</label>
+          <label id="acTrailWrap" style="display:none">Отступ % <input id="acTrailPct" type="number" step="0.1" min="0.05" value="0.5" style="width:100%" /></label>
           <div style="display:flex;gap:8px;justify-content:flex-end"><button id="acCancel">Отмена</button><button id="acCreate" class="primary">Создать</button></div>
         </div>
 
@@ -623,7 +564,7 @@
     </div>
   </div>
 
-  <!-- ===== MT5 MOBILE APP (<= 768px) ===== -->
+  <!-- ===== MT5 MOBILE APP ===== -->
   <div id="mt5MobileApp">
     <header class="mt5-top">
       <div class="mt5-top-title">
@@ -637,9 +578,7 @@
         <button id="mt5ChartCfgBtn" class="mt5-icon-btn" title="Настройки графика">⚙</button>
       </div>
     </header>
-
     <div class="mt5-body">
-      <!-- 1. Монеты (вместо Котировки) -->
       <section id="mt5ViewQuotes" class="mt5-view active">
         <div class="mt5-quotes-bar">
           <input id="mt5SearchInput" type="text" placeholder="Поиск монеты..." style="flex:1;height:32px" />
@@ -648,8 +587,6 @@
         </div>
         <div id="mt5QuotesList" class="mt5-quotes-list"></div>
       </section>
-
-      <!-- 2. Чарты (MT5 график) -->
       <section id="mt5ViewChart" class="mt5-view">
         <div class="mt5-tf-strip" id="mt5TfStrip"></div>
         <div class="mt5-chart-wrap">
@@ -658,8 +595,6 @@
           <canvas id="mt5ChartCanvas"></canvas>
         </div>
       </section>
-
-      <!-- 3. Торговля (только активные позиции) -->
       <section id="mt5ViewTrade" class="mt5-view">
         <div class="mt5-trade-scroll">
           <div class="mt5-card">
@@ -671,13 +606,10 @@
           </div>
         </div>
       </section>
-
-      <!-- 4. История (сделки: монета + $ + % движения) -->
       <section id="mt5ViewHistory" class="mt5-view">
         <div class="mt5-hist-scroll" id="mt5HistoryList"></div>
       </section>
     </div>
-
     <nav class="mt5-bottom-nav">
       <button class="mt5-nav-btn active" data-mt5tab="quotes"><span class="mt5-nav-ico">⇅</span><span>Монеты</span></button>
       <button class="mt5-nav-btn" data-mt5tab="chart"><span class="mt5-nav-ico">🕯</span><span>Чарты</span></button>
@@ -686,11 +618,10 @@
     </nav>
   </div>
 
-  <!-- Радиальное меню инструментов по нажатию пальцем на график -->
   <div id="mt5RadialWheel">
     <button class="mt5-wheel-center" id="mt5WheelClose">✕</button>
     <button class="mt5-wheel-item" data-mtool="trend" style="transform:translate(0,-76px)">Тренд</button>
-    <button class="mt5-wheel-item" data-mtool="ray" style="transform:translate(54px,-54px)">Луч</button>
+    <button class="mt5-wheel-item" data-mtool="pencil" style="transform:translate(54px,-54px)">Карандаш</button>
     <button class="mt5-wheel-item" data-mtool="hline" style="transform:translate(76px,0)">Гориз</button>
     <button class="mt5-wheel-item" data-mtool="fib" style="transform:translate(54px,54px)">Фибо</button>
     <button class="mt5-wheel-item" data-mtool="rect" style="transform:translate(0,76px)">Зона</button>
@@ -699,7 +630,6 @@
     <button class="mt5-wheel-item" data-mtool="ruler" style="transform:translate(-54px,-54px)">Линейка</button>
   </div>
 
-  <!-- Боковое меню (3 полоски слева сверху) -->
   <div id="mt5DrawerBackdrop" class="mt5-drawer-backdrop"></div>
   <aside id="mt5SideDrawer" class="mt5-side-drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
@@ -714,7 +644,7 @@
       <input id="mt5VolChk" type="checkbox" checked /> Объёмы (Volume)
     </label>
     <label style="font-size:12px;display:flex;align-items:center;gap:8px;padding:6px 0">
-      <input id="mt5GridChk" type="checkbox" checked /> Сетка графика
+      <input id="mt5GridChk" type="checkbox" /> Сетка графика
     </label>
     <label style="font-size:12px;display:flex;align-items:center;gap:8px;padding:6px 0">
       <input id="mt5MagnetChk" type="checkbox" checked /> Магнит OHLC
@@ -723,7 +653,6 @@
     <a class="nav-link-btn primary" href="https://tifilew.github.io/Tradely/" target="_blank" rel="noopener noreferrer" style="height:36px;margin-top:auto">Tradely (Дневник)</a>
   </aside>
 
-  <!-- Нижнее меню входа в сделку MT5 (Лонг / Шорт -> Плечо -> TP/SL -> Сохранить) -->
   <div id="mt5OrderSheet" class="mt5-sheet">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <strong id="mt5OrderTitle" class="mono">Сделка · SOLUSDT</strong>
@@ -733,19 +662,11 @@
       <button id="mt5PickLongBtn" class="tw-buy-btn">LONG</button>
       <button id="mt5PickShortBtn" class="tw-sell-btn">SHORT</button>
     </div>
-    <label style="font-size:12px">Плечо (x)
-      <input id="mt5LevInput" type="number" min="1" max="125" value="10" style="width:100%;height:34px;margin-top:4px" />
-    </label>
-    <label style="font-size:12px">Маржа (USDT)
-      <input id="mt5MarginInput" type="number" min="1" value="300" style="width:100%;height:34px;margin-top:4px" />
-    </label>
+    <label style="font-size:12px">Плечо (x) <input id="mt5LevInput" type="number" min="1" max="125" value="10" style="width:100%;height:34px;margin-top:4px" /></label>
+    <label style="font-size:12px">Маржа (USDT) <input id="mt5MarginInput" type="number" min="1" value="300" style="width:100%;height:34px;margin-top:4px" /></label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <label style="font-size:12px">Take Profit
-        <input id="mt5TpInput" type="number" step="any" style="width:100%;height:34px;margin-top:4px" />
-      </label>
-      <label style="font-size:12px">Stop Loss
-        <input id="mt5SlInput" type="number" step="any" style="width:100%;height:34px;margin-top:4px" />
-      </label>
+      <label style="font-size:12px">Take Profit <input id="mt5TpInput" type="number" step="any" style="width:100%;height:34px;margin-top:4px" /></label>
+      <label style="font-size:12px">Stop Loss <input id="mt5SlInput" type="number" step="any" style="width:100%;height:34px;margin-top:4px" /></label>
     </div>
     <button id="mt5SaveOrderBtn" class="primary" style="height:38px">Сохранить</button>
   </div>
@@ -775,7 +696,7 @@
       </div>
       <div id="tvTabCanvas" class="tv-sec">
         <div class="tv-row"><span>Тема</span><select id="cfgTheme"></select></div>
-        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgGrid" type="checkbox" checked /> Сетка</label><input id="tvGridColor" type="color" /></div>
+        <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgGrid" type="checkbox" /> Сетка</label><input id="tvGridColor" type="color" /></div>
         <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgMagnet" type="checkbox" /> Магнит OHLC</label></div>
         <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgAuto" type="checkbox" checked /> Авто-масштаб цены</label></div>
         <div class="tv-row"><label style="display:flex;gap:8px;align-items:center"><input id="cfgCountdown" type="checkbox" checked /> Таймер свечи</label></div>
@@ -839,9 +760,9 @@
   <div id="toasts"></div>
 
   <script>
-    const LS_KEY = "tifiscreener_tv_v31";
+    const LS_KEY = "tifiscreener_tv_v32";
     const COINS_CACHE_KEY = "tifiscreener_coins_cache_v3";
-    const MAX_BARS = 5000;
+    const MAX_BARS = 10000;
     const FAV_COLORS = ["#ef4444", "#22c55e", "#9ca3af", "#f59e0b", "#a855f7"];
     const THEMES = [
       { id: "dark", label: "Dark" }, { id: "light", label: "Light" }, { id: "oled", label: "OLED Black" },
@@ -861,7 +782,8 @@
     ];
     const TOOLS = [
       { id: "cursor", label: "Курсор", t: "Перекрестие", svg: '<circle cx="12" cy="12" r="2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>', sep: true },
-      { id: "trend", label: "Тренд", t: "Линия тренда (Shift — 45°)", svg: '<circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/>' },
+      { id: "trend", label: "Тренд", t: "Линия тренда (ПКМ — отмена/удаление <2с)", svg: '<circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/>' },
+      { id: "pencil", label: "Карандаш", t: "Карандаш (свободное рисование)", svg: '<path d="M17 3a2.8 2.8 0 114 4L7.5 20.5 3 21l.5-4.5L17 3z"/>' },
       { id: "ray", label: "Луч", t: "Горизонтальный луч", svg: '<circle cx="5" cy="12" r="1.8"/><path d="M7 12h14"/><path d="M18 9l3 3-3 3"/>' },
       { id: "hline", label: "Гориз", t: "Горизонтальная линия", svg: '<path d="M3 12h18"/><circle cx="12" cy="12" r="1.5"/>' },
       { id: "channel", label: "Канал", t: "Параллельный канал", svg: '<path d="M4 15L17 4M7 20L20 9"/><circle cx="4" cy="15" r="1.5"/><circle cx="20" cy="9" r="1.5"/>', sep: true },
@@ -919,9 +841,9 @@
       marketFilter: "ALL", quoteFilter: "USDT", drawerTab: "all", drawerFlagFilter: "",
       grid: { cols: 2, rows: 2 }, selectedGridSlot: -1, gridFavFilter: "", gridSlots: [], gridInitialized: true,
       active: coins[0], tf: "5m", favTfs: ["1m", "5m", "15m", "1h", "4h"], precision: "auto", entryManual: false,
-      slotTfs: {}, slotViews: {}, favs: {}, favTools: ["trend", "ray", "hline", "fib", "rect", "longpos", "shortpos", "ruler"],
+      slotTfs: {}, slotViews: {}, favs: {}, favTools: ["trend", "pencil", "ray", "hline", "fib", "rect", "longpos", "shortpos", "ruler"],
       showFavToolbar: true, feedSource: "ALL", tool: "cursor", selectedId: null, magnet: true,
-      showVol: true, showEma: false, showGrid: true, autoPrice: true, tv: { ...TV_DEFAULTS },
+      showVol: true, showEma: false, showGrid: false, autoPrice: true, tv: { ...TV_DEFAULTS },
       barSpacing: 6, offsetBars: 0, priceMul: 1, pricePan: 0,
       crosshair: null, alertPreviewPrice: null, hoverAlertId: null, drag: null, draft: null, shiftMeasure: null,
       series: {}, drawings: {}, alerts: [], trades: [], activePositions: [],
@@ -996,7 +918,7 @@
       return `0:${String(rem).padStart(2, "0")}`;
     }
 
-    /* ===== ПЛАВНЫЙ ЗУМ КАМЕРЫ ===== */
+    /* ===== ПЛАВНЫЙ ЗУМ БЕЗ СКАЧКОВ ===== */
     const smoothTargets = new WeakMap();
     let zoomRaf = 0;
     function requestZoom(view, targetSpacing, targetOffset, drawFn, arrLen, anchorBarIdx = null, anchorX = null, plotW = null) {
@@ -1017,7 +939,7 @@
         if (!t) continue;
         const dSp = t.barSpacing - (v.barSpacing ?? 6);
         if (Math.abs(dSp) > 0.008) {
-          v.barSpacing = (v.barSpacing ?? 6) + dSp * 0.24;
+          v.barSpacing = (v.barSpacing ?? 6) + dSp * 0.28;
           anyActive = true;
           if (t.anchorBarIdx !== null && t.plotW != null) {
             const rightAnchorX = t.plotW - v.barSpacing * 2;
@@ -1035,8 +957,15 @@
       const rect = e.currentTarget.getBoundingClientRect(), mx = e.clientX - rect.left;
       const clampedDelta = Math.max(-120, Math.min(120, e.deltaY));
       const factor = Math.exp((clampedDelta / 120) * 0.14);
-      if (e.shiftKey || mx > plotW) { if (isMain) state.autoPrice = false; view.priceMul = Math.max(0.05, Math.min(20, (view.priceMul || 1) * factor)); drawFn(); return; }
-      if (e.altKey) { view.offsetBars = (view.offsetBars || 0) + (clampedDelta / 120) * 35; clampView(view, arrLen); drawFn(); return; }
+      if (e.shiftKey || mx > plotW) {
+        if (isMain) state.autoPrice = false;
+        view.priceMul = Math.max(0.05, Math.min(20, (view.priceMul || 1) * factor));
+        drawFn(); return;
+      }
+      if (e.altKey) {
+        view.offsetBars = (view.offsetBars || 0) + (clampedDelta / 120) * 35;
+        clampView(view, arrLen); drawFn(); return;
+      }
       const curSpacing = view.barSpacing ?? 6, curTarget = smoothTargets.get(view);
       const nextSpacing = Math.max(0.5, Math.min(48, (curTarget ? curTarget.barSpacing : curSpacing) / factor));
       const rightAnchorX = plotW - curSpacing * 2, anchorBar = (arrLen - 1) - (view.offsetBars || 0);
@@ -1068,7 +997,13 @@
       state.grid = { cols: Math.max(1, Math.min(6, Number(r.grid?.cols || 2))), rows: Math.max(1, Math.min(6, Number(r.grid?.rows || 2))) };
       state.tv = { ...TV_DEFAULTS, ...(r.tv || {}) };
       state.order = { kind: "MARKET", side: "LONG", lev: 10, margin: 300, inf: false, ...(r.order || {}) };
-      if (r.cfg) { state.showVol = r.cfg.showVol ?? true; state.showEma = r.cfg.showEma ?? false; state.showGrid = r.cfg.showGrid ?? true; state.magnet = r.cfg.magnet ?? true; state.autoPrice = r.cfg.autoPrice ?? true; }
+      if (r.cfg) {
+        state.showVol = r.cfg.showVol ?? true;
+        state.showEma = r.cfg.showEma ?? false;
+        state.showGrid = r.cfg.showGrid ?? false;
+        state.magnet = r.cfg.magnet ?? true;
+        state.autoPrice = r.cfg.autoPrice ?? true;
+      }
       const custom = Array.isArray(r.customCoins) ? r.customCoins : [], base = loadCachedCoins() || DEFAULT_COINS, map = new Map();
       [...custom, ...base].forEach(c => map.set(keyOf(c), { quote: detectQuote(c.sym), ...c }));
       coins = Array.from(map.values());
@@ -1177,9 +1112,9 @@
       const arr = ensureSeries(coin, tf);
       const b = arr[Math.max(0, Math.min(arr.length - 1, Math.round(idx)))];
       if (!b) return { i: idx, p: price, t: Math.floor(Date.now() / 1000) };
-      if (!state.magnet) return { i: Math.round(idx), p: price, t: b.t };
+      if (!state.magnet) return { i: idx, p: price, t: b.t };
       const bestP = [b.o, b.h, b.l, b.c].reduce((a, x) => Math.abs(x - price) < Math.abs(a - price) ? x : a, price);
-      return { i: Math.round(idx), p: bestP, t: b.t };
+      return { i: idx, p: bestP, t: b.t };
     }
     const getDraws = (c = state.active) => (state.drawings[keyOf(c)] ||= []);
     function snapPoint(coin, idx, price, tf = state.tf) { return snapBarToWick(coin, idx, price, tf); }
@@ -1198,6 +1133,13 @@
     function hitTestObject(o, x, y, vt) {
       const idxs = syncObjectBarIndices(vt.arr, o);
       const x1 = vt.xOf(idxs.i1), y1 = vt.yOf(o.p1), x2 = vt.xOf(idxs.i2), y2 = vt.yOf(o.p2);
+      if (o.type === "pencil" && Array.isArray(o.pts)) {
+        for (let i = 0; i < o.pts.length - 1; i++) {
+          const a = o.pts[i], b = o.pts[i + 1];
+          if (distToSeg(x, y, vt.xOf(a.i), vt.yOf(a.p), vt.xOf(b.i), vt.yOf(b.p)) <= 10) return "move";
+        }
+        return null;
+      }
       if (o.type === "ray") return (x >= x1 - 12 && x <= vt.plotW && Math.abs(y - y1) <= 10) ? "move" : null;
       if (o.type === "longpos" || o.type === "shortpos") {
         const c = getPositionCircles(o, vt, o.type === "longpos", idxs);
@@ -1216,6 +1158,24 @@
       }
       return distToSeg(x, y, x1, y1, x2, y2) <= 11 ? "move" : null;
     }
+
+    function tryDeleteRecentByRmb(coin, x, y, vt) {
+      const now = Date.now();
+      const list = getDraws(coin);
+      for (let i = list.length - 1; i >= 0; i--) {
+        const o = list[i];
+        if (o.createdAt && (now - o.createdAt) <= 2000 && hitTestObject(o, x, y, vt)) {
+          list.splice(i, 1);
+          if (state.selectedId === o.id) state.selectedId = null;
+          saveAll();
+          syncObjToolbar();
+          toast("Удалено по ПКМ (<2 сек)");
+          return true;
+        }
+      }
+      return false;
+    }
+
     function clampView(view, arrLen) {
       view.barSpacing = Math.max(0.5, Math.min(48, view.barSpacing ?? 6));
       const maxBack = Math.max(200, arrLen - 5);
@@ -1225,7 +1185,7 @@
       view.pricePan = Math.max(-1e12, Math.min(1e12, view.pricePan ?? 0));
     }
     function getTransformFor(coin, w, h, view, tf = state.tf) {
-      const axisW = w < 520 ? 54 : 74, axisH = 24, plotW = Math.max(30, w - axisW), plotH = Math.max(30, h - axisH);
+      const axisW = w < 520 ? 58 : 78, axisH = 24, plotW = Math.max(30, w - axisW), plotH = Math.max(30, h - axisH);
       const full = ensureSeries(coin, tf);
       const arr = (coin === state.active && tf === state.tf && state.replay.active && state.replay.index != null) ? full.slice(0, state.replay.index) : full;
       clampView(view, arr.length);
@@ -1245,7 +1205,7 @@
       return { axisW, axisH, plotW, plotH, arr, start, slice, xOf, yOf: (p) => plotH - ((p - min) / (max - min || 1)) * (plotH - 18) - 9, pOf: (y) => min + ((plotH - 9 - y) / (plotH - 18)) * (max - min), idxOf, spacing };
     }
     function fitHistoryView() {
-      const cv = $("chartCanvas"), r = cv.getBoundingClientRect(), axisW = r.width < 520 ? 54 : 74, plotW = Math.max(60, r.width - axisW);
+      const cv = $("chartCanvas"), r = cv.getBoundingClientRect(), axisW = r.width < 520 ? 58 : 78, plotW = Math.max(60, r.width - axisW);
       const arr = ensureSeries(state.active, state.tf);
       state.barSpacing = Math.max(0.5, Math.min(48, plotW / Math.max(30, arr.length)));
       state.offsetBars = Math.max(0, arr.length - Math.floor(plotW / state.barSpacing));
@@ -1253,10 +1213,10 @@
     }
     function drawSeriesBars(ctx, vt, isMini) {
       const style = state.tv.chartType || "candles", spacing = vt.spacing;
-      const bw = Math.max(1.0, spacing * (isMini ? 0.65 : 0.72));
+      const bw = Math.max(1.0, spacing * (isMini ? 0.68 : 0.72));
       if (style === "line" || spacing < 1.2) {
         ctx.strokeStyle = style === "line" ? (state.tv.lineColor || "#ffffff") : (state.tv.upBody || "#26a69a");
-        ctx.lineWidth = isMini ? 1.2 : 1.5; ctx.beginPath();
+        ctx.lineWidth = isMini ? 1.3 : 1.6; ctx.beginPath();
         const step = vt.slice.length > 1500 ? Math.ceil(vt.slice.length / 1500) : 1;
         for (let i = 0; i < vt.slice.length; i += step) { const b = vt.slice[i], x = vt.xOf(vt.start + i), y = vt.yOf(b.c); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
         ctx.stroke(); return;
@@ -1273,7 +1233,7 @@
       }
     }
     function drawAxisTag(ctx, plotW, axisW, y, text, bg, fg = "#fff") {
-      const clampedY = Math.max(10, Math.min(ctx.canvas.clientHeight - 36, y));
+      const clampedY = Math.max(12, Math.min(ctx.canvas.clientHeight - 36, y));
       ctx.fillStyle = bg; ctx.fillRect(plotW, clampedY - 10, axisW, 20);
       ctx.fillStyle = fg; ctx.font = "10px monospace"; ctx.fillText(text, plotW + 4, clampedY + 4);
     }
@@ -1308,7 +1268,11 @@
         const isSel = d.id === state.selectedId && coin === state.active, strokeCol = d.color || "#ffffff";
         ctx.save(); ctx.strokeStyle = strokeCol; ctx.fillStyle = strokeCol; ctx.lineWidth = isSel ? 2.6 : 1.8;
         if (d.style === "dashed") ctx.setLineDash([6, 4]);
-        if (d.type === "ray") { const rx = Math.max(0, Math.min(vt.plotW, x1)); ctx.beginPath(); ctx.moveTo(rx, y1); ctx.lineTo(vt.plotW, y1); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(rx, y1, isSel ? 5 : 3.5, 0, Math.PI * 2); ctx.fill(); }
+        if (d.type === "pencil" && Array.isArray(d.pts) && d.pts.length) {
+          ctx.beginPath();
+          d.pts.forEach((pt, idx) => { const px = vt.xOf(pt.i), py = vt.yOf(pt.p); if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+          ctx.stroke();
+        } else if (d.type === "ray") { const rx = Math.max(0, Math.min(vt.plotW, x1)); ctx.beginPath(); ctx.moveTo(rx, y1); ctx.lineTo(vt.plotW, y1); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(rx, y1, isSel ? 5 : 3.5, 0, Math.PI * 2); ctx.fill(); }
         else if (d.type === "hline") { ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(vt.plotW, y1); ctx.stroke(); if (d.role) { ctx.setLineDash([]); ctx.font = "10px monospace"; ctx.fillText(`${d.role} ${fmtPrice(d.p1)}`, 8, y1 - 4); } }
         else if (d.type === "vline") { ctx.beginPath(); ctx.moveTo(x1, 0); ctx.lineTo(x1, vt.plotH); ctx.stroke(); }
         else if (d.type === "channel") { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.moveTo(x1, y1 + 48); ctx.lineTo(x2, y2 + 48); ctx.stroke(); }
@@ -1398,9 +1362,28 @@
       ctx.restore();
     }
 
+    function drawPriceRibbonBadge(ctx, vt, price, up, timerStr) {
+      const ly = Math.max(16, Math.min(vt.plotH - 16, vt.yOf(price)));
+      const bg = up ? (state.tv.upBody || "#26a69a") : (state.tv.downBody || "#ef5350");
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = bg;
+      ctx.fillRect(vt.plotW, ly - 15, vt.axisW, 30);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 10px monospace";
+      ctx.fillText(fmtPrice(price), vt.plotW + 4, ly - 2);
+      if (timerStr) {
+        ctx.font = "10px monospace";
+        ctx.fillText(timerStr, vt.plotW + 4, ly + 11);
+      }
+      ctx.restore();
+    }
+
     function drawMainChart() {
       const cv = $("chartCanvas"); if (!cv) return;
-      const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1), r = cv.getBoundingClientRect();
       if (r.width < 20 || r.height < 20) return;
       if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
       const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1418,11 +1401,11 @@
       drawSeriesBars(ctx, vt, false); drawEma(ctx, vt); drawObjects(ctx, state.active, vt, false);
       if (state.shiftMeasure) { const m = state.shiftMeasure, x1 = vt.xOf(m.i1), y1 = vt.yOf(m.p1), x2 = vt.xOf(m.i2), y2 = vt.yOf(m.p2); const pct = ((m.p2 - m.p1) / (m.p1 || 1)) * 100, bars = Math.round(m.i2 - m.i1); ctx.save(); ctx.fillStyle = "rgba(156,163,175,0.2)"; ctx.strokeStyle = "#ffffff"; ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1); ctx.fillStyle = "#ffffff"; ctx.font = "11px monospace"; ctx.fillText(`${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% · ${bars} bars`, Math.min(x1, x2) + 6, Math.max(16, Math.min(y1, y2) - 8)); ctx.restore(); }
 
-      state.alerts.filter(a => a.active && a.key === keyOf(state.active)).forEach(a => drawAlertLineOnCanvas(ctx, vt, a.price, `⋮ ${fmtPrice(a.price)}`, "#4b5563"));
+      state.alerts.filter(a => a.active && a.key === keyOf(state.active)).forEach(a => drawAlertLineOnCanvas(ctx, vt, a.price, `${a.follow ? "↻" : "⋮"} ${fmtPrice(a.price)}`, a.follow ? "#334155" : "#4b5563"));
 
-      /* Линия оповещения НИКОГДА не пропадает при наведении на плюсик или открытом конфиге */
       const configOpen = $("alertConfig").classList.contains("open");
-      const previewP = configOpen ? Number($("acPrice").value || state.alertPreviewPrice) : (state.alertPreviewPrice ?? (state.crosshair && state.crosshair.x > vt.plotW - 140 ? vt.pOf(state.crosshair.y) : null));
+      const plusHover = $("plusAlertBtn").matches(":hover");
+      const previewP = configOpen ? Number($("acPrice").value || state.alertPreviewPrice) : (plusHover ? state.alertPreviewPrice : null);
       if (previewP != null && Number.isFinite(previewP) && previewP > 0) {
         drawAlertLineOnCanvas(ctx, vt, previewP, `+ ${fmtPrice(previewP)}`, "#374151");
       }
@@ -1435,13 +1418,15 @@
         drawAxisTag(ctx, vt.plotW, vt.axisW, cy, fmtPrice(vt.pOf(cy)), cssVar("--panel-2"), "#ffffff"); ctx.restore();
       }
       const last = vt.arr.at(-1);
+      const timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
       if (last) {
-        const ly = vt.yOf(last.c), up = last.c >= last.o, timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
-        ctx.save(); ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke(); ctx.restore();
-        ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 14, vt.axisW, 28);
-        ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly - 1); if (timerStr) ctx.fillText(timerStr, vt.plotW + 4, ly + 11);
+        const up = last.c >= last.o;
+        drawPriceRibbonBadge(ctx, vt, last.c, up, timerStr);
         $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()} (${vt.slice.length}/${vt.arr.length} баров)</strong> <span class="${up ? "up" : "down"}">O ${fmtPrice(last.o)} H ${fmtPrice(last.h)} L ${fmtPrice(last.l)} C ${fmtPrice(last.c)}</span>`;
         if ($("tradeWindow").classList.contains("open")) { if (!state.entryManual) $("twEntry").value = fmtPrice(last.c); updateOrderCalc(); }
+      } else {
+        drawPriceRibbonBadge(ctx, vt, state.active.price || 0, true, timerStr);
+        $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()}</strong> <span style="color:var(--muted)">Загрузка...</span>`;
       }
       const c = state.active;
       $("metricsBox").innerHTML = `
@@ -1468,7 +1453,8 @@
         $("plusAlertBtn").style.display = "grid";
         $("plusAlertBtn").style.top = `${state.crosshair.y - 12}px`;
         $("plusAlertBtn").dataset.price = String(p);
-      } else if (!configOpen && !$("plusAlertBtn").matches(":hover") && state.alertPreviewPrice == null) {
+      } else if (!configOpen && !$("plusAlertBtn").matches(":hover")) {
+        state.alertPreviewPrice = null;
         $("plusAlertBtn").style.display = "none";
       }
       renderObjectsDrawer();
@@ -1493,7 +1479,7 @@
       }
     }
 
-    /* ===== ОПТИМИЗИРОВАННЫЙ СКРИНЕР (без лагов + кнопка оповещения 🔔) ===== */
+    /* ===== СКРИНЕР (высокое качество + инструменты + ПКМ отмена/удаление) ===== */
     let gridRafId = 0;
     const gridCardEntries = [];
     function scheduleGridDraw() {
@@ -1507,7 +1493,7 @@
       });
     }
     function drawGridCardCanvas(cv, coin, slotIdx) {
-      const dpr = Math.min(2, window.devicePixelRatio || 1), r = cv.getBoundingClientRect();
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1), r = cv.getBoundingClientRect();
       if (r.width < 20 || r.height < 20) return;
       const bw = Math.round(r.width * dpr), bh = Math.round(r.height * dpr);
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
@@ -1517,10 +1503,15 @@
       ctx.fillStyle = cssVar("--bg"); ctx.fillRect(0, 0, r.width, r.height);
       if (state.showGrid) { ctx.strokeStyle = hexToRgba(state.tv.gridColor || "#ffffff", 0.12); for (let g = 1; g < 4; g++) { const gy = (vt.plotH / 4) * g; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(vt.plotW, gy); ctx.stroke(); } }
       drawSeriesBars(ctx, vt, true); drawEma(ctx, vt); drawObjects(ctx, coin, vt, true);
-      state.alerts.filter(a => a.active && a.key === keyOf(coin)).forEach(a => drawAlertLineOnCanvas(ctx, vt, a.price, `⋮ ${fmtPrice(a.price)}`, "#4b5563"));
+      state.alerts.filter(a => a.active && a.key === keyOf(coin)).forEach(a => drawAlertLineOnCanvas(ctx, vt, a.price, `${a.follow ? "↻" : "⋮"} ${fmtPrice(a.price)}`, a.follow ? "#334155" : "#4b5563"));
       ctx.fillStyle = cssVar("--panel-2"); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH); drawTimeAxis30m(ctx, vt, r.width);
       const last = vt.arr.at(-1);
-      if (last) { const ly = vt.yOf(last.c), up = last.c >= last.o; ctx.save(); ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke(); ctx.restore(); ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 10, vt.axisW, 20); ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4); }
+      const timerStr = state.tv.countdown ? getCandleCountdown(tf) : "";
+      if (last) {
+        drawPriceRibbonBadge(ctx, vt, last.c, last.c >= last.o, timerStr);
+      } else {
+        drawPriceRibbonBadge(ctx, vt, coin.price || 0, true, timerStr);
+      }
       ctx.fillStyle = "#9ca3af"; ctx.font = "10px monospace"; ctx.fillText(`${coin.ex}·${tf.toUpperCase()} (${vt.slice.length}/${vt.arr.length})`, 6, r.height - 10);
       const card = cv.parentElement;
       if (card) {
@@ -1556,7 +1547,7 @@
     function addRayAtPoint(coin, idx, price) {
       const arr = ensureSeries(coin, state.tf), list = getDraws(coin), sp = snapPoint(coin, idx, price, state.tf);
       const t2 = arr[Math.min(arr.length - 1, sp.i + 25)]?.t ?? (sp.t + 25 * getTfSeconds(state.tf));
-      const ray = { id: `ray_${Date.now()}`, type: "ray", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 25, p2: sp.p, t2, color: "#ffffff", style: "solid" };
+      const ray = { id: `ray_${Date.now()}`, type: "ray", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 25, p2: sp.p, t2, color: "#ffffff", style: "solid", createdAt: Date.now() };
       list.push(ray); state.selectedId = ray.id; syncObjToolbar(); saveAll();
     }
     function toggleFlag(coin, color) { const k = keyOf(coin); state.favs[k] = state.favs[k] === color ? "" : color; saveAll(); renderDrawer(); if (state.mode === "grid") renderGrid(); }
@@ -1604,7 +1595,12 @@
         const k = keyOf(c), fav = state.favs[k] || "", tf = state.slotTfs[i] || state.tf, card = document.createElement("div");
         card.className = "grid-card" + (i === state.selectedGridSlot ? " selected" : "");
         card.innerHTML = `<div class="grid-head"><div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"><strong>${c.sym}</strong> <span class="pill">${c.ex}</span><select class="grid-tf-sel">${tfOptionsHtml}</select><span class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fav===col?"active":""}" data-col="${col}" style="background:${col}"></button>`).join("")}</span></div><div style="display:flex;gap:4px;align-items:center">${(() => { const aCnt = state.alerts.filter(a => a.active && a.key === k).length; const hasPos = state.activePositions.some(p => p.pair === k); return (aCnt ? `<span class="pill mono" title="Активные алерты">🔔${aCnt}</span>` : "") + (hasPos ? `<span class="pill mono" style="color:var(--up)" title="Открыта позиция">POS</span>` : ""); })()}<span class="mono ${c.chg>=0?"up":"down"}">${fmtPrice(c.price)}</span><button class="open-full-btn" style="height:20px;padding:0 5px">Полный</button><button class="del-slot-btn danger" style="height:20px;padding:0 5px">✕</button></div></div><button class="grid-plus-alert-btn primary" title="Поставить оповещение">+</button><canvas></canvas>`;
-        const tfSel = card.querySelector(".grid-tf-sel"); tfSel.value = tf; tfSel.onclick = (e) => e.stopPropagation(); tfSel.onchange = (e) => { state.slotTfs[i] = e.target.value; saveAll(); entry.dirty = true; scheduleGridDraw(); };
+        const tfSel = card.querySelector(".grid-tf-sel"); tfSel.value = tf; tfSel.onclick = (e) => e.stopPropagation();
+        tfSel.onchange = (e) => {
+          state.slotTfs[i] = e.target.value;
+          state.slotViews[i] = { barSpacing: 5, offsetBars: 0, priceMul: 1, pricePan: 0 };
+          saveAll(); entry.dirty = true; scheduleGridDraw();
+        };
         card.onclick = () => { state.selectedGridSlot = i; state.active = c; syncCoinSelect(); renderGrid(); };
         card.querySelectorAll(".fav-dot").forEach(b => b.onclick = (e) => { e.stopPropagation(); toggleFlag(c, b.dataset.col); });
 
@@ -1630,12 +1626,24 @@
         };
         plusBtn.onmouseleave = () => { plusBtn.style.display = "none"; };
 
-        cv.onpointerleave = () => {
-          if (!plusBtn.matches(":hover")) plusBtn.style.display = "none";
+        cv.onpointerleave = () => { if (!plusBtn.matches(":hover")) plusBtn.style.display = "none"; };
+        cv.oncontextmenu = (e) => {
+          e.preventDefault();
+          const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(c, r.width, r.height, view, tf);
+          if (cardDrag && cardDrag.kind === "draft") {
+            cardDrag = null; state.draft = null; cv.classList.remove("grabbing"); toast("Отменено по ПКМ"); redraw(); return;
+          }
+          if (tryDeleteRecentByRmb(c, x, y, vt)) { redraw(); return; }
+          addRayAtPoint(c, vt.idxOf(x), vt.pOf(y)); redraw();
         };
-        cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf); addRayAtPoint(c, vt.idxOf(e.clientX - r.left), vt.pOf(e.clientY - r.top)); redraw(); };
         cv.onwheel = (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf); applyWheelZoom(e, view, vt.arr.length, vt.plotW, redraw, false); };
-        cv.ondblclick = () => { view.offsetBars = 0; view.barSpacing = 5; view.priceMul = 1; view.pricePan = 0; redraw(); };
+        cv.ondblclick = (e) => {
+          const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf);
+          if ((e.clientX - r.left) > vt.plotW) {
+            view.offsetBars = 0; view.barSpacing = 5; view.priceMul = 1; view.pricePan = 0;
+            redraw(); loadRestHistory(c, tf).then(redraw);
+          }
+        };
         cv.onpointerdown = (e) => {
           if (e.button === 2) return; e.stopPropagation();
           cardTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1659,20 +1667,17 @@
             const sp = snapPoint(c, vt.idxOf(x), vt.pOf(y), tf);
             const arrCard = ensureSeries(c, tf);
             if (state.tool === "hline") {
-              const obj = { id: `gh_${Date.now()}`, type: "hline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid" };
-              getDraws(c).push(obj); state.selectedId = obj.id; state.selectedCoinKey = k;
-              state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
+              const obj = { id: `gh_${Date.now()}`, type: "hline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid", createdAt: Date.now() };
+              getDraws(c).push(obj); state.selectedId = obj.id; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
             }
             if (state.tool === "vline") {
-              const obj = { id: `gv_${Date.now()}`, type: "vline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid" };
-              getDraws(c).push(obj); state.selectedId = obj.id; state.selectedCoinKey = k;
-              state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
+              const obj = { id: `gv_${Date.now()}`, type: "vline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid", createdAt: Date.now() };
+              getDraws(c).push(obj); state.selectedId = obj.id; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
             }
             if (state.tool === "text") {
               const txt = prompt("Текст заметки:", "Note") || "Note";
-              const obj = { id: `gt_${Date.now()}`, type: "text", text: txt, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid" };
-              getDraws(c).push(obj); state.selectedId = obj.id; state.selectedCoinKey = k;
-              state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
+              const obj = { id: `gt_${Date.now()}`, type: "text", text: txt, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid", createdAt: Date.now() };
+              getDraws(c).push(obj); state.selectedId = obj.id; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); renderGrid(); return;
             }
             const i2Init = state.tool === "ray" ? Math.min(arrCard.length - 1, sp.i + 20) : sp.i;
             cardDrag = {
@@ -1681,10 +1686,12 @@
                 key: k, id: `gd_${Date.now()}`, type: state.tool,
                 i1: sp.i, p1: sp.p, t1: sp.t,
                 i2: i2Init, p2: sp.p, t2: arrCard[i2Init]?.t ?? sp.t,
-                fillColor: "#9ca3af", color: "#ffffff", style: "solid"
+                pts: state.tool === "pencil" ? [{ i: sp.i, p: sp.p }] : undefined,
+                fillColor: "#9ca3af", color: "#ffffff", style: "solid", createdAt: Date.now()
               },
               x, y, ptrId: e.pointerId
             };
+            state.draft = cardDrag.draft;
             try { cv.setPointerCapture(e.pointerId); } catch {}
             redraw(); return;
           }
@@ -1696,31 +1703,23 @@
           if (cardTouches.size >= 2 && cardDrag?.kind === "pinch") { const pts = Array.from(cardTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (cardPinchDist > 0) { const r = cv.getBoundingClientRect(), vt = getTransformFor(c, r.width, r.height, view, tf); requestZoom(view, view.barSpacing * (dist / cardPinchDist), view.offsetBars, redraw, vt.arr.length); } cardPinchDist = dist; return; }
           const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(c, r.width, r.height, view, tf);
           if (!cardDrag && x > vt.plotW - 100 && y > 8 && y < vt.plotH - 8) {
-            const p = vt.pOf(y);
-            const cardRect = card.getBoundingClientRect();
-            const topOffset = (r.top - cardRect.top) + y - 11;
-            plusBtn.style.display = "grid";
-            plusBtn.style.top = `${topOffset}px`;
-            plusBtn.dataset.price = String(p);
-          } else if (!plusBtn.matches(":hover")) {
-            plusBtn.style.display = "none";
-          }
+            const p = vt.pOf(y), cardRect = card.getBoundingClientRect();
+            plusBtn.style.display = "grid"; plusBtn.style.top = `${(r.top - cardRect.top) + y - 11}px`; plusBtn.dataset.price = String(p);
+          } else if (!plusBtn.matches(":hover")) plusBtn.style.display = "none";
           if (!cardDrag || cardDrag.ptrId !== e.pointerId) return;
           if (cardDrag.kind === "tpsl") {
             const obj = getDraws(c).find(o => o.id === cardDrag.id);
-            if (obj) {
-              const newPrice = vt.pOf(y);
-              if (Number.isFinite(newPrice) && newPrice > 0) {
-                obj.p1 = newPrice; obj.p2 = newPrice;
-                syncTradeLinesToInputs();
-              }
-            }
+            if (obj) { const newPrice = vt.pOf(y); if (Number.isFinite(newPrice) && newPrice > 0) { obj.p1 = newPrice; obj.p2 = newPrice; syncTradeLinesToInputs(); } }
             cardDrag.x = x; cardDrag.y = y; redraw(); return;
           }
           if (cardDrag.kind === "draft" && cardDrag.draft) {
             const sp = snapPoint(c, vt.idxOf(x), vt.pOf(y), tf);
             const arrCard = vt.arr;
-            if (cardDrag.draft.type === "ray") {
+            if (cardDrag.draft.type === "pencil") {
+              cardDrag.draft.pts = cardDrag.draft.pts || [];
+              cardDrag.draft.pts.push({ i: vt.idxOf(x), p: vt.pOf(y) });
+              cardDrag.draft.i2 = sp.i; cardDrag.draft.p2 = sp.p; cardDrag.draft.t2 = sp.t;
+            } else if (cardDrag.draft.type === "ray") {
               cardDrag.draft.p1 = sp.p; cardDrag.draft.p2 = sp.p; cardDrag.draft.t1 = sp.t;
             } else if (cardDrag.draft.type === "trend" && e.shiftKey) {
               const di = sp.i - cardDrag.draft.i1, dir = di >= 0 ? 1 : -1, stepMag = Math.max(1, Math.abs(di));
@@ -1736,14 +1735,7 @@
           }
           if (cardDrag.kind === "alert") {
             const al = state.alerts.find(a => a.id === cardDrag.id);
-            if (al) {
-              const newPrice = vt.pOf(y);
-              if (Number.isFinite(newPrice) && newPrice > 0) {
-                al.price = newPrice;
-                const last = vt.arr.at(-1);
-                if (last) al.dir = newPrice >= last.c ? "up" : "down";
-              }
-            }
+            if (al) updateAlertPrice(al, vt.pOf(y), vt.arr.at(-1)?.c);
             cardDrag.x = x; cardDrag.y = y; redraw(); return;
           }
           if (cardDrag.kind === "price") view.priceMul = Math.max(0.05, Math.min(20, view.priceMul * Math.exp((y - cardDrag.y) * 0.01)));
@@ -1756,18 +1748,11 @@
             if (cardDrag.kind === "draft" && cardDrag.draft) {
               const dr = cardDrag.draft;
               const arrCard = ensureSeries(c, tf);
-              if (dr.type === "ray") {
-                dr.i2 = Math.min(arrCard.length - 1, dr.i1 + 20);
-                dr.p2 = dr.p1;
-                dr.t2 = arrCard[dr.i2]?.t ?? dr.t1;
-              }
-              if (dr.type === "longpos" || dr.type === "shortpos") {
-                const base = dr.p1 || 100;
-                dr.p2 = base * (dr.type === "longpos" ? 1.02 : 0.98);
-              }
+              if (dr.type === "ray") { dr.i2 = Math.min(arrCard.length - 1, dr.i1 + 20); dr.p2 = dr.p1; dr.t2 = arrCard[dr.i2]?.t ?? dr.t1; }
+              if (dr.type === "longpos" || dr.type === "shortpos") { const base = dr.p1 || 100; dr.p2 = base * (dr.type === "longpos" ? 1.02 : 0.98); }
+              dr.createdAt = Date.now();
               getDraws(c).push(dr);
-              state.selectedId = dr.id; state.selectedCoinKey = k;
-              state.draft = null; state.tool = "cursor";
+              state.selectedId = dr.id; state.draft = null; state.tool = "cursor";
               syncToolButtons(); syncObjToolbar(); saveAll();
               gToolsBar.querySelectorAll("[data-gt]").forEach(b => b.classList.toggle("active", b.dataset.gt === "magnet" ? state.magnet : b.dataset.gt === state.tool));
             }
@@ -1784,7 +1769,14 @@
       syncGridFeeds();
     }
 
-    function setGlobalTf(tf) { if (!tf) return; state.tf = tf; Object.keys(state.slotTfs).forEach(k => { state.slotTfs[k] = tf; }); renderTfFavBar(); renderMt5TfStrip(); saveAll(); syncMode(); connectExchangeWS(); }
+    function setGlobalTf(tf) {
+      if (!tf) return;
+      state.tf = tf;
+      Object.keys(state.slotTfs).forEach(k => { state.slotTfs[k] = tf; });
+      state.offsetBars = 0; state.barSpacing = 6; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true;
+      state.slotViews = {};
+      renderTfFavBar(); renderMt5TfStrip(); saveAll(); syncMode(); connectExchangeWS();
+    }
     function syncToolButtons() { document.querySelectorAll("[data-t],[data-ft]").forEach(x => x.classList.toggle("active", (x.dataset.t || x.dataset.ft) === state.tool)); }
     function renderToolsAndFavBar() {
       $("toolRail").innerHTML = TOOLS.map(t => { const isFav = state.favTools.includes(t.id); const isAct = t.id === "magnet" ? state.magnet : state.tool === t.id; return `<div class="tool-row"><button class="tool-btn ${isAct ? "active" : ""}" data-t="${t.id}" title="${t.t}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${t.svg}</svg></button>${t.id !== "trash" && t.id !== "magnet" ? `<span class="tool-star ${isFav ? "fav" : ""}" data-star="${t.id}">★</span>` : ""}</div>${t.sep ? '<div class="tool-sep"></div>' : ""}`; }).join("");
@@ -1802,7 +1794,7 @@
       renderToolsAndFavBar(); syncObjToolbar();
       if (isMobile()) { renderMt5All(); }
       else if (state.mode === "grid") renderGrid();
-      else { closeGridWsPool(); drawMainChart(); }
+      else { closeGridWsPool(); requestAnimationFrame(drawMainChart); }
     }
     function setExchangeFilter(ex) { state.feedSource = ex; $("feedSourceSel").value = ex; $("drExchange").value = ex; $("mt5ExSel").value = ex; $("allExchangesBtn").classList.toggle("active", ex === "ALL"); syncCoinSelect(); saveAll(); renderDrawer(); renderMt5Quotes(); if (state.mode === "grid") renderGrid(); connectExchangeWS(); }
     function renderDrawer() {
@@ -1816,13 +1808,13 @@
       $("drList").innerHTML = shown.map((c, i) => { const fc = state.favs[keyOf(c)] || "", inGrid = state.gridSlots.includes(keyOf(c)); return `<div class="coin-row" data-i="${i}"><div><strong>${c.sym}</strong> <span class="pill">${c.ex}·${c.mkt}</span></div><div class="flag-group">${FAV_COLORS.map(col => `<button class="fav-dot ${fc===col?"active":""}" data-flag="${col}" style="background:${col}"></button>`).join("")}</div><div class="mono ${c.chg>=0?"up":"down"}">${c.chg>=0?"+":""}${c.chg.toFixed(1)}%</div><div class="mono" style="color:var(--muted)">${(c.vol/1e9).toFixed(1)}B</div><button class="add-grid-btn ${inGrid?"active":""}" data-addgrid="1" style="height:22px;padding:0 6px;font-weight:700">${inGrid?"✓":"+"}</button></div>`; }).join("") || `<div style="padding:14px;color:var(--muted)">Пусто</div>`;
       document.querySelectorAll(".coin-row").forEach(r => {
         const coin = shown[Number(r.dataset.i)];
-        r.onclick = () => { state.active = coin; state.entryManual = false; syncCoinSelect(); state.mode = "chart"; $("coinsDrawer").classList.remove("open"); syncMode(); connectExchangeWS(); };
+        r.onclick = () => { state.active = coin; state.entryManual = false; state.offsetBars = 0; state.pricePan = 0; state.autoPrice = true; syncCoinSelect(); state.mode = "chart"; $("coinsDrawer").classList.remove("open"); syncMode(); connectExchangeWS(); };
         r.querySelectorAll("[data-flag]").forEach(btn => btn.onclick = (e) => { e.stopPropagation(); toggleFlag(coin, btn.dataset.flag); });
         const addBtn = r.querySelector("[data-addgrid]"); if (addBtn) addBtn.onclick = (e) => { e.stopPropagation(); addCoinToScreener(coin); renderDrawer(); };
       });
     }
 
-    /* ===== MT5 MOBILE RENDER & INTERACTIONS ===== */
+    /* ===== MT5 MOBILE ===== */
     let mt5MeasureActive = false, mt5MeasureStart = null, mt5MeasureEnd = null;
     function setMt5Tab(tab) {
       state.mobileTab = tab;
@@ -1831,14 +1823,11 @@
       $("mt5ViewChart").classList.toggle("active", tab === "chart");
       $("mt5ViewTrade").classList.toggle("active", tab === "trade");
       $("mt5ViewHistory").classList.toggle("active", tab === "history");
-      const titles = { quotes: "Монеты", chart: `${baseCoinName(state.active.sym)} ${state.chg >= 0 ? "" : ""}`, trade: "Торговля", history: "История" };
       if (tab === "chart") {
         const chg = Number(state.active.chg || 0);
         $("mt5HeaderTitle").innerHTML = `<span>${baseCoinName(state.active.sym)}</span> <span class="${chg>=0?"up":"down"}">${chg>=0?"+":""}${chg.toFixed(1)}%</span>`;
         requestAnimationFrame(drawMt5Chart);
-      } else {
-        $("mt5HeaderTitle").textContent = titles[tab] || "Монеты";
-      }
+      } else $("mt5HeaderTitle").textContent = { quotes: "Монеты", trade: "Торговля", history: "История" }[tab] || "Монеты";
       if (tab === "quotes") renderMt5Quotes();
       if (tab === "trade") renderMt5Trade();
       if (tab === "history") renderMt5History();
@@ -1848,27 +1837,11 @@
       $("mt5TfStrip").querySelectorAll("[data-mt5tf]").forEach(b => b.onclick = () => setGlobalTf(b.dataset.mt5tf));
     }
     function renderMt5Quotes() {
-      const q = ($("mt5SearchInput").value || "").trim().toUpperCase();
-      const ex = $("mt5ExSel").value, mkt = $("mt5MktSel").value;
-      const list = coins.filter(c => {
-        if (ex !== "ALL" && c.ex !== ex) return false;
-        if (mkt !== "ALL" && c.mkt !== mkt) return false;
-        if (q && !c.sym.includes(q)) return false;
-        return true;
-      }).slice(0, 120);
+      const q = ($("mt5SearchInput").value || "").trim().toUpperCase(), ex = $("mt5ExSel").value, mkt = $("mt5MktSel").value;
+      const list = coins.filter(c => (ex === "ALL" || c.ex === ex) && (mkt === "ALL" || c.mkt === mkt) && (!q || c.sym.includes(q))).slice(0, 120);
       $("mt5QuotesList").innerHTML = list.map((c, i) => {
         const chg = Number(c.chg || 0), inGrid = state.gridSlots.includes(keyOf(c));
-        return `<div class="mt5-quote-row" data-qi="${i}">
-          <div class="mt5-quote-left">
-            <span class="mt5-quote-sym mono">${baseCoinName(c.sym)}</span>
-            <span class="mt5-quote-meta mono">${c.sym} · ${c.ex}·${c.mkt}</span>
-          </div>
-          <div class="mt5-quote-right">
-            <span class="mt5-quote-chg mono ${chg>=0?"up":"down"}">${chg>=0?"+":""}${chg.toFixed(1)}%</span>
-            <span class="mt5-quote-price mono">${fmtPrice(c.price)}</span>
-            <button class="mt5-add-btn" data-qadd="${i}">${inGrid?"✓":"+"}</button>
-          </div>
-        </div>`;
+        return `<div class="mt5-quote-row" data-qi="${i}"><div class="mt5-quote-left"><span class="mt5-quote-sym mono">${baseCoinName(c.sym)}</span><span class="mt5-quote-meta mono">${c.sym} · ${c.ex}·${c.mkt}</span></div><div class="mt5-quote-right"><span class="mt5-quote-chg mono ${chg>=0?"up":"down"}">${chg>=0?"+":""}${chg.toFixed(1)}%</span><span class="mt5-quote-price mono">${fmtPrice(c.price)}</span><button class="mt5-add-btn" data-qadd="${i}">${inGrid?"✓":"+"}</button></div></div>`;
       }).join("");
       $("mt5QuotesList").querySelectorAll(".mt5-quote-row").forEach(row => {
         const c = list[Number(row.dataset.qi)];
@@ -1878,7 +1851,7 @@
     }
     function drawMt5Chart() {
       const cv = $("mt5ChartCanvas"); if (!cv) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1), r = cv.getBoundingClientRect();
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1), r = cv.getBoundingClientRect();
       if (r.width < 20 || r.height < 20) return;
       const bw = Math.round(r.width * dpr), bh = Math.round(r.height * dpr);
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
@@ -1895,7 +1868,7 @@
         }
       }
       drawSeriesBars(ctx, vt, false); drawEma(ctx, vt); drawObjects(ctx, state.active, vt, false);
-      state.alerts.filter(a => a.active && a.key === keyOf(state.active)).forEach(a => drawAlertLineOnCanvas(ctx, vt, a.price, `⋮ ${fmtPrice(a.price)}`, "#4b5563"));
+      state.alerts.filter(a => a.active && a.key === keyOf(state.active)).forEach(a => drawAlertLineOnCanvas(ctx, vt, a.price, `${a.follow ? "↻" : "⋮"} ${fmtPrice(a.price)}`, a.follow ? "#334155" : "#4b5563"));
       if (mt5MeasureStart && mt5MeasureEnd) {
         const x1 = vt.xOf(mt5MeasureStart.i), y1 = vt.yOf(mt5MeasureStart.p), x2 = vt.xOf(mt5MeasureEnd.i), y2 = vt.yOf(mt5MeasureEnd.p);
         ctx.save(); ctx.strokeStyle = "#38bdf8"; ctx.fillStyle = "rgba(56,189,248,0.16)"; ctx.lineWidth = 1.6;
@@ -1903,54 +1876,36 @@
       }
       ctx.fillStyle = cssVar("--panel"); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH);
       drawTimeAxis30m(ctx, vt, r.width);
-      const last = vt.arr.at(-1);
+      const last = vt.arr.at(-1), timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
       if (last) {
-        const ly = vt.yOf(last.c), up = last.c >= last.o;
-        ctx.save(); ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke(); ctx.restore();
-        ctx.fillStyle = up ? state.tv.upBody : state.tv.downBody; ctx.fillRect(vt.plotW, ly - 11, vt.axisW, 22);
-        ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.fillText(fmtPrice(last.c), vt.plotW + 4, ly + 4);
+        drawPriceRibbonBadge(ctx, vt, last.c, last.c >= last.o, timerStr);
         const chg = Number(state.active.chg || 0);
         $("mt5HudBadge").innerHTML = `<strong>${baseCoinName(state.active.sym)}</strong> <span class="${chg>=0?"up":"down"}">${chg>=0?"+":""}${chg.toFixed(1)}%</span> <span class="mono">${fmtPrice(last.c)}</span>`;
-      }
+      } else drawPriceRibbonBadge(ctx, vt, state.active.price || 0, true, timerStr);
     }
     function renderMt5Trade() {
       $("mt5TradePairTitle").textContent = `${state.active.sym} (${state.active.ex})`;
       const list = state.activePositions;
       if (!list.length) { $("mt5PositionsList").innerHTML = `<div style="color:var(--muted);font-size:12px">Нет открытых позиций</div>`; return; }
       $("mt5PositionsList").innerHTML = list.map((p, idx) => {
-        const coin = coins.find(c => keyOf(c) === p.pair) || state.active;
-        const lastP = ensureSeries(coin, state.tf).at(-1)?.c || p.entry;
-        const calc = calcTradePnl(p.entry, lastP, p.side, p.margin, p.lev);
-        const cls = calc.pnlUsd >= 0 ? "up" : "down";
-        return `<div class="mt5-pos-row">
-          <div><div class="mono"><strong>${baseCoinName(p.sym)}</strong> · ${p.side} ${p.lev}x</div><div class="mono" style="font-size:11px;color:var(--muted)">Вход ${fmtPrice(p.entry)} · TP ${fmtPrice(p.tp||0)} · SL ${fmtPrice(p.sl||0)}</div></div>
-          <div style="text-align:right"><div class="mono ${cls}" style="font-weight:700">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$ (${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%)</div><button data-closepos="${idx}" class="danger" style="height:24px;margin-top:4px">Закрыть</button></div>
-        </div>`;
+        const coin = coins.find(c => keyOf(c) === p.pair) || state.active, lastP = ensureSeries(coin, state.tf).at(-1)?.c || p.entry;
+        const calc = calcTradePnl(p.entry, lastP, p.side, p.margin, p.lev), cls = calc.pnlUsd >= 0 ? "up" : "down";
+        return `<div class="mt5-pos-row"><div><div class="mono"><strong>${baseCoinName(p.sym)}</strong> · ${p.side} ${p.lev}x</div><div class="mono" style="font-size:11px;color:var(--muted)">Вход ${fmtPrice(p.entry)} · TP ${fmtPrice(p.tp||0)} · SL ${fmtPrice(p.sl||0)}</div></div><div style="text-align:right"><div class="mono ${cls}" style="font-weight:700">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$ (${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%)</div><button data-closepos="${idx}" class="danger" style="height:24px;margin-top:4px">Закрыть</button></div></div>`;
       }).join("");
       $("mt5PositionsList").querySelectorAll("[data-closepos]").forEach(btn => {
         btn.onclick = () => {
-          const idx = Number(btn.dataset.closepos), pos = state.activePositions[idx];
-          if (!pos) return;
-          const coin = coins.find(c => keyOf(c) === pos.pair) || state.active;
-          const exitP = ensureSeries(coin, state.tf).at(-1)?.c || pos.entry;
+          const idx = Number(btn.dataset.closepos), pos = state.activePositions[idx]; if (!pos) return;
+          const coin = coins.find(c => keyOf(c) === pos.pair) || state.active, exitP = ensureSeries(coin, state.tf).at(-1)?.c || pos.entry;
           state.trades.unshift({ ...pos, exit: exitP, reason: "CLOSE", time: getMskTimeStr() });
-          state.activePositions.splice(idx, 1);
-          saveAll(); renderMt5Trade(); renderMt5History(); renderTrades();
+          state.activePositions.splice(idx, 1); saveAll(); renderMt5Trade(); renderMt5History(); renderTrades();
         };
       });
     }
     function renderMt5History() {
       if (!state.trades.length) { $("mt5HistoryList").innerHTML = `<div style="color:var(--muted);font-size:12px;padding:12px">История сделок пуста</div>`; return; }
       $("mt5HistoryList").innerHTML = state.trades.map(t => {
-        const calc = calcTradePnl(t.entry, t.exit ?? t.entry, t.side, t.margin || 300, t.lev || 10);
-        const cls = calc.pnlUsd >= 0 ? "up" : "down";
-        return `<div class="mt5-hist-card">
-          <div><div class="mono"><strong>${baseCoinName(t.sym)}</strong> · ${t.side} ${t.lev||10}x</div><div class="mono" style="font-size:11px;color:var(--muted)">${t.time} · ${t.reason||"DONE"}</div></div>
-          <div style="text-align:right" class="mono ${cls}">
-            <div style="font-weight:700">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$</div>
-            <div style="font-size:12px">${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%</div>
-          </div>
-        </div>`;
+        const calc = calcTradePnl(t.entry, t.exit ?? t.entry, t.side, t.margin || 300, t.lev || 10), cls = calc.pnlUsd >= 0 ? "up" : "down";
+        return `<div class="mt5-hist-card"><div><div class="mono"><strong>${baseCoinName(t.sym)}</strong> · ${t.side} ${t.lev||10}x</div><div class="mono" style="font-size:11px;color:var(--muted)">${t.time} · ${t.reason||"DONE"}</div></div><div style="text-align:right" class="mono ${cls}"><div style="font-weight:700">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$</div><div style="font-size:12px">${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%</div></div></div>`;
       }).join("");
     }
     function renderMt5All() { renderMt5TfStrip(); renderMt5Quotes(); renderMt5Trade(); renderMt5History(); if (state.mobileTab === "chart") requestAnimationFrame(drawMt5Chart); }
@@ -2021,7 +1976,48 @@
     function openPairOnChart(pairKey, focusPrice = null) { const coin = coins.find(c => keyOf(c) === pairKey); if (!coin) return; state.active = coin; state.mode = "chart"; syncCoinSelect(); syncMode(); if (focusPrice != null) { const last = ensureSeries(coin, state.tf).at(-1); if (last) { state.autoPrice = false; state.pricePan = Number(focusPrice) - last.c; drawMainChart(); } } connectExchangeWS(); }
     function checkAlertsAndPositions(coin, price) {
       const k = keyOf(coin);
-      state.alerts.forEach(a => { if (!a.active || a.key !== k) return; const prev = a.lastPrice ?? price; const crossed = (a.dir === "up" && prev < a.price && price >= a.price) || (a.dir === "down" && prev > a.price && price <= a.price) || (a.dir === "both" && (prev - a.price) * (price - a.price) <= 0) || Math.abs(price - a.price) <= price * 0.00015; a.lastPrice = price; if (crossed) { a.triggeredAt = getMskTimeStr(); playSound1s(); toast(`Алерт ${coin.sym} @ ${fmtPrice(a.price)}`, () => openPairOnChart(a.key, a.price)); if (a.remaining !== Infinity) { a.remaining -= 1; if (a.remaining <= 0) a.active = false; } saveAll(); renderAlerts(); } });
+      let alertMoved = false;
+      state.alerts.forEach(a => {
+        if (!a.active || a.key !== k) return;
+        const prev = a.lastPrice ?? price;
+        const oldPrice = a.price;
+        if (a.follow) {
+          const gap = Math.max(0.0005, (Number(a.trailPct || 0.5)) / 100);
+          if (a.dir === "down") {
+            const t = price * (1 + gap);
+            if (t > a.price) { a.price = t; alertMoved = true; }
+          } else if (a.dir === "up") {
+            const t = price * (1 - gap);
+            if (t < a.price) { a.price = t; alertMoved = true; }
+          } else {
+            const maxDist = price * gap;
+            if (price > a.price + maxDist) { a.price = price - maxDist; alertMoved = true; }
+            else if (price < a.price - maxDist) { a.price = price + maxDist; alertMoved = true; }
+          }
+        }
+        const crossed =
+          (a.dir === "up" && prev < a.price && price >= a.price) ||
+          (a.dir === "down" && prev > a.price && price <= a.price) ||
+          (a.dir === "both" && ((prev - oldPrice) * (price - oldPrice) <= 0 || Math.abs(price - a.price) <= price * 0.00015));
+        a.lastPrice = price;
+        if (crossed) {
+          a.triggeredAt = getMskTimeStr();
+          playSound1s();
+          toast(`Алерт ${coin.sym} @ ${fmtPrice(a.price)}`, () => openPairOnChart(a.key, a.price));
+          if (a.remaining !== Infinity) {
+            a.remaining -= 1;
+            if (a.remaining <= 0) a.active = false;
+          }
+          saveAll();
+          renderAlerts();
+          alertMoved = true;
+        }
+      });
+      if (alertMoved) {
+        if (isMobile() && state.mobileTab === "chart") drawMt5Chart();
+        else if (state.mode === "grid") { gridCardEntries.forEach(e => e.dirty = true); scheduleGridDraw(); }
+        else drawMainChart();
+      }
       for (let i = state.activePositions.length - 1; i >= 0; i--) {
         const pos = state.activePositions[i]; if (pos.pair !== k) continue; const draws = state.drawings[k] || [];
         const tp = draws.find(d => d.role === "TP")?.p1 ?? Number(pos.tp || 0), sl = draws.find(d => d.role === "SL")?.p1 ?? Number(pos.sl || 0);
@@ -2030,471 +2026,174 @@
       }
     }
 
-    let activeWs = null;
-    let wsPingTimer = null;
-    let wsReconnectTimer = null;
-    let reqSeq = 0;
-
+    let activeWs = null, wsPingTimer = null, wsReconnectTimer = null, reqSeq = 0;
     const tfToBybit = { "1m": "1", "5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
     const tfToOkx = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" };
 
     function mergeBar(arr, bar, maxBars = MAX_BARS) {
       if (!arr.length) { arr.push(bar); return; }
       const last = arr[arr.length - 1];
-      if (last.t === bar.t) {
-        last.o = bar.o;
-        last.h = Math.max(last.h, bar.h);
-        last.l = Math.min(last.l, bar.l);
-        last.c = bar.c;
-        last.v = bar.v;
-      } else if (bar.t > last.t) {
-        arr.push(bar);
-        if (arr.length > maxBars) arr.shift();
-      }
+      if (last.t === bar.t) { last.o = bar.o; last.h = Math.max(last.h, bar.h); last.l = Math.min(last.l, bar.l); last.c = bar.c; last.v = bar.v; }
+      else if (bar.t > last.t) { arr.push(bar); if (arr.length > maxBars) arr.shift(); }
     }
 
     async function loadRestHistory(coin, tf = state.tf) {
-      const apiTf = getEffectiveTfForApi(tf);
-      const k = seriesKey(coin, tf);
+      const apiTf = getEffectiveTfForApi(tf), k = seriesKey(coin, tf);
       const cached = await DB.getSeries(k);
       if (cached && cached.length >= 20 && (!state.series[k] || !state.series[k].length)) {
-        state.series[k] = cached;
-        coin.price = cached.at(-1).c;
+        state.series[k] = cached; coin.price = cached.at(-1).c;
+        if (coin === state.active && state.mode === "chart") drawMainChart();
       }
       try {
         if (coin.ex === "BYBIT") {
-          const cat = coin.mkt === "SPOT" ? "spot" : "linear";
-          const iv = tfToBybit[apiTf] || "5";
+          const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[apiTf] || "5";
           let all = [], endMs = null;
-          for (let page = 0; page < 2; page++) {
+          for (let page = 0; page < 10; page++) {
             const url = `https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${coin.sym}&interval=${iv}&limit=1000${endMs ? `&end=${endMs}` : ""}`;
             const j = await (await fetch(url, { signal: AbortSignal.timeout(7000) })).json();
-            const list = j?.result?.list || [];
-            if (!list.length) break;
-            const parsed = list.slice().reverse().map(r => ({
-              t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
-            }));
-            all = [...parsed, ...all];
+            const list = j?.result?.list || []; if (!list.length) break;
+            all = [...list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })), ...all];
             endMs = Number(list[list.length - 1][0]) - 1;
-            if (list.length < 1000) break;
+            if (list.length < 1000 || all.length >= MAX_BARS) break;
           }
-          if (all.length) {
-            const map = new Map();
-            for (const b of all) map.set(b.t, b);
-            const clean = Array.from(map.values()).sort((a, b) => a.t - b.t).slice(-MAX_BARS);
-            state.series[k] = clean;
-            coin.price = clean.at(-1).c;
-            DB.putSeries(k, clean);
-          }
+          if (all.length) { const map = new Map(); for (const b of all) map.set(b.t, b); const clean = Array.from(map.values()).sort((a, b) => a.t - b.t).slice(-MAX_BARS); state.series[k] = clean; coin.price = clean.at(-1).c; DB.putSeries(k, clean); }
         } else if (coin.ex === "OKX") {
           const bar = tfToOkx[apiTf] || "5m";
           let all = [], after = null;
-          for (let page = 0; page < 3; page++) {
+          for (let page = 0; page < 34; page++) {
             const url = `https://www.okx.com/api/v5/market/candles?instId=${coin.sym}&bar=${bar}&limit=300${after ? `&after=${after}` : ""}`;
             const j = await (await fetch(url, { signal: AbortSignal.timeout(7000) })).json();
-            const list = j?.data || [];
-            if (!list.length) break;
-            const parsed = list.slice().reverse().map(r => ({
-              t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
-            }));
-            all = [...parsed, ...all];
+            const list = j?.data || []; if (!list.length) break;
+            all = [...list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })), ...all];
             after = list[list.length - 1][0];
-            if (list.length < 300) break;
+            if (list.length < 300 || all.length >= MAX_BARS) break;
           }
-          if (all.length) {
-            const map = new Map();
-            for (const b of all) map.set(b.t, b);
-            const clean = Array.from(map.values()).sort((a, b) => a.t - b.t).slice(-MAX_BARS);
-            state.series[k] = clean;
-            coin.price = clean.at(-1).c;
-            DB.putSeries(k, clean);
-          }
+          if (all.length) { const map = new Map(); for (const b of all) map.set(b.t, b); const clean = Array.from(map.values()).sort((a, b) => a.t - b.t).slice(-MAX_BARS); state.series[k] = clean; coin.price = clean.at(-1).c; DB.putSeries(k, clean); }
         }
-      } catch (err) {
-        console.warn("REST load error:", coin.sym, tf, err);
-      }
+      } catch {}
     }
 
-    function clearWsTimers() {
-      if (wsPingTimer) { clearInterval(wsPingTimer); wsPingTimer = null; }
-      if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; }
-    }
+    function clearWsTimers() { if (wsPingTimer) { clearInterval(wsPingTimer); wsPingTimer = null; } if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; } }
 
     async function connectExchangeWS() {
-      const mySeq = ++reqSeq;
-      clearWsTimers();
+      const mySeq = ++reqSeq; clearWsTimers();
       if (activeWs) { try { activeWs.close(); } catch {} activeWs = null; }
-
-      const coin = state.active;
-      const tf = state.tf;
-      const apiTf = getEffectiveTfForApi(tf);
-      const exMode = coin.ex;
-
-      $("feedLabel").textContent = `${exMode} LOAD`;
-      $("feedDot").style.background = "#f59e0b";
-
+      const coin = state.active, tf = state.tf, apiTf = getEffectiveTfForApi(tf), exMode = coin.ex;
+      $("feedLabel").textContent = `${exMode} LOAD`; $("feedDot").style.background = "#f59e0b";
+      syncMode();
       await loadRestHistory(coin, tf);
       if (mySeq !== reqSeq) return;
       syncMode();
-
       try {
         if (exMode === "BYBIT") {
-          const cat = coin.mkt === "SPOT" ? "spot" : "linear";
-          const iv = tfToBybit[apiTf] || "5";
-          const ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`);
-          activeWs = ws;
+          const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[apiTf] || "5";
+          const ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`); activeWs = ws;
           ws.onopen = () => {
             if (mySeq !== reqSeq) { ws.close(); return; }
             ws.send(JSON.stringify({ op: "subscribe", args: [`kline.${iv}.${coin.sym}`, `tickers.${coin.sym}`] }));
-            $("feedLabel").textContent = `BYBIT ${coin.mkt}`;
-            $("feedDot").style.background = "#26a69a";
-            wsPingTimer = setInterval(() => {
-              if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ op: "ping" }));
-            }, 18000);
+            $("feedLabel").textContent = `BYBIT ${coin.mkt}`; $("feedDot").style.background = "#26a69a";
+            wsPingTimer = setInterval(() => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ op: "ping" })); }, 18000);
           };
           ws.onmessage = (ev) => {
             if (mySeq !== reqSeq) return;
-            const msg = JSON.parse(ev.data || "{}");
-            const k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null;
-            if (k) {
-              const arr = ensureSeries(coin, tf);
-              const bar = {
-                t: Math.floor(+k.start / 1000),
-                o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume
-              };
-              mergeBar(arr, bar);
-              coin.price = bar.c;
-              checkAlertsAndPositions(coin, bar.c);
-              if (isMobile() && state.mobileTab === "chart") drawMt5Chart();
-              else if (state.mode === "chart") drawMainChart();
-            }
+            const msg = JSON.parse(ev.data || "{}"), k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null;
+            if (k) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+k.start / 1000), o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }; mergeBar(arr, bar); coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") drawMt5Chart(); else if (state.mode === "chart") drawMainChart(); }
           };
-          ws.onclose = () => {
-            if (mySeq !== reqSeq) return;
-            clearWsTimers();
-            $("feedLabel").textContent = "RECONN...";
-            $("feedDot").style.background = "#ef5350";
-            wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 2000);
-          };
+          ws.onclose = () => { if (mySeq !== reqSeq) return; clearWsTimers(); $("feedLabel").textContent = "RECONN..."; $("feedDot").style.background = "#ef5350"; wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 2000); };
           ws.onerror = () => { try { ws.close(); } catch {} };
         } else {
-          const ch = `candle${tfToOkx[apiTf] || "5m"}`;
-          const ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public");
-          activeWs = ws;
+          const ch = `candle${tfToOkx[apiTf] || "5m"}`, ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public"); activeWs = ws;
           ws.onopen = () => {
             if (mySeq !== reqSeq) { ws.close(); return; }
             ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: ch, instId: coin.sym }] }));
-            $("feedLabel").textContent = `OKX ${coin.mkt}`;
-            $("feedDot").style.background = "#26a69a";
-            wsPingTimer = setInterval(() => {
-              if (ws.readyState === WebSocket.OPEN) ws.send("ping");
-            }, 18000);
+            $("feedLabel").textContent = `OKX ${coin.mkt}`; $("feedDot").style.background = "#26a69a";
+            wsPingTimer = setInterval(() => { if (ws.readyState === WebSocket.OPEN) ws.send("ping"); }, 18000);
           };
           ws.onmessage = (ev) => {
             if (mySeq !== reqSeq || ev.data === "pong") return;
-            const msg = JSON.parse(ev.data || "{}");
-            const r = msg?.data?.[0];
-            if (msg?.arg?.channel?.startsWith("candle") && r) {
-              const arr = ensureSeries(coin, tf);
-              const bar = {
-                t: Math.floor(+r[0] / 1000),
-                o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
-              };
-              mergeBar(arr, bar);
-              coin.price = bar.c;
-              checkAlertsAndPositions(coin, bar.c);
-              if (isMobile() && state.mobileTab === "chart") drawMt5Chart();
-              else if (state.mode === "chart") drawMainChart();
-            }
+            const msg = JSON.parse(ev.data || "{}"), r = msg?.data?.[0];
+            if (msg?.arg?.channel?.startsWith("candle") && r) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }; mergeBar(arr, bar); coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") drawMt5Chart(); else if (state.mode === "chart") drawMainChart(); }
           };
-          ws.onclose = () => {
-            if (mySeq !== reqSeq) return;
-            clearWsTimers();
-            $("feedLabel").textContent = "RECONN...";
-            $("feedDot").style.background = "#ef5350";
-            wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 2000);
-          };
+          ws.onclose = () => { if (mySeq !== reqSeq) return; clearWsTimers(); $("feedLabel").textContent = "RECONN..."; $("feedDot").style.background = "#ef5350"; wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 2000); };
           ws.onerror = () => { try { ws.close(); } catch {} };
         }
-      } catch {
-        $("feedLabel").textContent = "WS ERR";
-        wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 3000);
-      }
+      } catch { $("feedLabel").textContent = "WS ERR"; wsReconnectTimer = setTimeout(() => { if (mySeq === reqSeq) connectExchangeWS(); }, 3000); }
     }
 
-    /* ===== ЖИВОЙ WEBSOCKET-ПУЛ ДЛЯ КАРТОЧЕК СКРИНЕРА (умный реконнект, видимые карточки, точная синхронизация) ===== */
-    let gridWsPool = [];
-    let gridWsPingTimer = null;
-    let gridWsReconnectTimers = [];
-    let gridThrottleTimer = null;
-    let gridConnectDebounce = null;
-    let gridLastDrawTs = 0;
-    let gridObserver = null;
+    /* ===== WS-ПУЛ СКРИНЕРА ===== */
+    let gridWsPool = [], gridWsPingTimer = null, gridWsReconnectTimers = [], gridThrottleTimer = null, gridConnectDebounce = null, gridLastDrawTs = 0, gridObserver = null, gridWsSeq = 0;
     const gridVisibleSlots = new Set();
-    let gridWsSeq = 0;
-
-    function clearGridWsTimers() {
-      if (gridWsPingTimer) { clearInterval(gridWsPingTimer); gridWsPingTimer = null; }
-      if (gridConnectDebounce) { clearTimeout(gridConnectDebounce); gridConnectDebounce = null; }
-      while (gridWsReconnectTimers.length) clearTimeout(gridWsReconnectTimers.pop());
-    }
-
-    function updateGridWsFeedBadge() {
-      if (state.mode !== "grid") return;
-      const alive = gridWsPool.filter(w => w && w.readyState === WebSocket.OPEN).length;
-      const total = gridWsPool.length;
-      const lbl = $("feedLabel");
-      const dot = $("feedDot");
-      if (lbl) lbl.textContent = total > 0 ? `GRID ${alive}/${total}` : "GRID IDLE";
-      if (dot) dot.style.background = alive === total && total > 0 ? "#26a69a" : (alive > 0 ? "#f59e0b" : "#ef5350");
-    }
-
-    function closeGridWsPool() {
-      gridWsSeq++;
-      clearGridWsTimers();
-      for (const ws of gridWsPool) { try { ws.onclose = null; ws.close(); } catch {} }
-      gridWsPool = [];
-      if (gridObserver) { gridObserver.disconnect(); gridObserver = null; }
-      gridVisibleSlots.clear();
-    }
-
-    function scheduleGridDrawThrottled() {
-      const now = Date.now();
-      const elapsed = now - gridLastDrawTs;
-      if (elapsed >= 180) {
-        gridLastDrawTs = now;
-        scheduleGridDraw();
-      } else if (!gridThrottleTimer) {
-        gridThrottleTimer = setTimeout(() => {
-          gridThrottleTimer = null;
-          gridLastDrawTs = Date.now();
-          scheduleGridDraw();
-        }, 180 - elapsed);
-      }
-    }
-
+    function clearGridWsTimers() { if (gridWsPingTimer) { clearInterval(gridWsPingTimer); gridWsPingTimer = null; } if (gridConnectDebounce) { clearTimeout(gridConnectDebounce); gridConnectDebounce = null; } while (gridWsReconnectTimers.length) clearTimeout(gridWsReconnectTimers.pop()); }
+    function updateGridWsFeedBadge() { if (state.mode !== "grid") return; const alive = gridWsPool.filter(w => w && w.readyState === WebSocket.OPEN).length, total = gridWsPool.length; $("feedLabel").textContent = total > 0 ? `GRID ${alive}/${total}` : "GRID IDLE"; $("feedDot").style.background = alive === total && total > 0 ? "#26a69a" : (alive > 0 ? "#f59e0b" : "#ef5350"); }
+    function closeGridWsPool() { gridWsSeq++; clearGridWsTimers(); for (const ws of gridWsPool) { try { ws.onclose = null; ws.close(); } catch {} } gridWsPool = []; if (gridObserver) { gridObserver.disconnect(); gridObserver = null; } gridVisibleSlots.clear(); }
+    function scheduleGridDrawThrottled() { const now = Date.now(), elapsed = now - gridLastDrawTs; if (elapsed >= 180) { gridLastDrawTs = now; scheduleGridDraw(); } else if (!gridThrottleTimer) { gridThrottleTimer = setTimeout(() => { gridThrottleTimer = null; gridLastDrawTs = Date.now(); scheduleGridDraw(); }, 180 - elapsed); } }
     function setupGridVisibilityObserver() {
       if (gridObserver) { gridObserver.disconnect(); gridObserver = null; }
       gridVisibleSlots.clear();
-      if (!window.IntersectionObserver || !$("gridMode")) {
-        gridCardEntries.forEach(e => gridVisibleSlots.add(e.slotIdx));
-        return;
-      }
+      if (!window.IntersectionObserver || !$("gridMode")) { gridCardEntries.forEach(e => gridVisibleSlots.add(e.slotIdx)); return; }
       gridObserver = new IntersectionObserver((entries) => {
         for (const en of entries) {
-          const idx = Number(en.target.dataset.slotIdx);
-          if (!Number.isFinite(idx)) continue;
-          if (en.isIntersecting) {
-            gridVisibleSlots.add(idx);
-            const cardEntry = gridCardEntries.find(e => e.slotIdx === idx);
-            if (cardEntry) { cardEntry.dirty = true; scheduleGridDrawThrottled(); }
-          } else {
-            gridVisibleSlots.delete(idx);
-          }
+          const idx = Number(en.target.dataset.slotIdx); if (!Number.isFinite(idx)) continue;
+          if (en.isIntersecting) { gridVisibleSlots.add(idx); const ce = gridCardEntries.find(e => e.slotIdx === idx); if (ce) { ce.dirty = true; scheduleGridDrawThrottled(); } }
+          else gridVisibleSlots.delete(idx);
         }
       }, { root: $("gridMode"), threshold: 0.01 });
-      gridCardEntries.forEach(e => {
-        const card = e.cv?.parentElement;
-        if (card) { card.dataset.slotIdx = String(e.slotIdx); gridObserver.observe(card); }
-      });
+      gridCardEntries.forEach(e => { const card = e.cv?.parentElement; if (card) { card.dataset.slotIdx = String(e.slotIdx); gridObserver.observe(card); } });
     }
-
-    function connectGridWsPoolDebounced(delay = 220) {
-      if (gridConnectDebounce) clearTimeout(gridConnectDebounce);
-      gridConnectDebounce = setTimeout(() => {
-        gridConnectDebounce = null;
-        connectGridWsPool();
-      }, delay);
-    }
-
+    function connectGridWsPoolDebounced(delay = 220) { if (gridConnectDebounce) clearTimeout(gridConnectDebounce); gridConnectDebounce = setTimeout(() => { gridConnectDebounce = null; connectGridWsPool(); }, delay); }
     function connectGridWsPool() {
-      const mySeq = ++gridWsSeq;
-      clearGridWsTimers();
+      const mySeq = ++gridWsSeq; clearGridWsTimers();
       for (const ws of gridWsPool) { try { ws.onclose = null; ws.close(); } catch {} }
       gridWsPool = [];
       if (state.mode !== "grid") return;
-      const list = getGridCoins();
-      if (!list.length) { updateGridWsFeedBadge(); return; }
-
-      const bybitLinearArgs = [];
-      const bybitSpotArgs = [];
-      const okxArgs = [];
-      const subMap = new Map(); // exact key: ex:mkt:channelOrTopic:sym -> [{coin, tf, apiTf, slotIdx}]
-
-      const addSub = (mapKey, item) => {
-        if (!subMap.has(mapKey)) subMap.set(mapKey, []);
-        subMap.get(mapKey).push(item);
-      };
-
+      const list = getGridCoins(); if (!list.length) { updateGridWsFeedBadge(); return; }
+      const bybitLinearArgs = [], bybitSpotArgs = [], okxArgs = [], subMap = new Map();
+      const addSub = (k, item) => { if (!subMap.has(k)) subMap.set(k, []); subMap.get(k).push(item); };
       list.forEach((c, i) => {
-        const tf = state.slotTfs[i] || state.tf;
-        const apiTf = getEffectiveTfForApi(tf);
-        if (c.ex === "BYBIT") {
-          const iv = tfToBybit[apiTf] || "5";
-          const topic = `kline.${iv}.${c.sym}`;
-          const cat = c.mkt === "SPOT" ? "spot" : "linear";
-          addSub(`BYBIT:${cat}:${topic}`, { coin: c, tf, apiTf, slotIdx: i });
-          if (cat === "spot") bybitSpotArgs.push(topic);
-          else bybitLinearArgs.push(topic);
-        } else if (c.ex === "OKX") {
-          const ch = `candle${tfToOkx[apiTf] || "5m"}`;
-          addSub(`OKX:${c.mkt}:${ch}:${c.sym}`, { coin: c, tf, apiTf, slotIdx: i });
-          okxArgs.push({ channel: ch, instId: c.sym });
-        }
+        const tf = state.slotTfs[i] || state.tf, apiTf = getEffectiveTfForApi(tf);
+        if (c.ex === "BYBIT") { const topic = `kline.${tfToBybit[apiTf] || "5"}.${c.sym}`, cat = c.mkt === "SPOT" ? "spot" : "linear"; addSub(`BYBIT:${cat}:${topic}`, { coin: c, tf, apiTf, slotIdx: i }); (cat === "spot" ? bybitSpotArgs : bybitLinearArgs).push(topic); }
+        else if (c.ex === "OKX") { const ch = `candle${tfToOkx[apiTf] || "5m"}`; addSub(`OKX:${c.mkt}:${ch}:${c.sym}`, { coin: c, tf, apiTf, slotIdx: i }); okxArgs.push({ channel: ch, instId: c.sym }); }
       });
-
       const applyTickTargets = (targets, bar) => {
         let needDraw = false;
         for (const tgt of targets) {
           const arr = ensureSeries(tgt.coin, tgt.tf);
-          const barTfSec = getTfSeconds(tgt.apiTf);
-          const tgtTfSec = getTfSeconds(tgt.tf);
-          if (barTfSec === tgtTfSec || !arr.length) {
-            mergeBar(arr, bar);
-          } else {
-            const last = arr[arr.length - 1];
-            const bucketT = Math.floor(bar.t / tgtTfSec) * tgtTfSec;
-            if (last.t === bucketT) {
-              last.h = Math.max(last.h, bar.h);
-              last.l = Math.min(last.l, bar.l);
-              last.c = bar.c;
-              last.v = Math.max(last.v, bar.v);
-            } else if (bucketT > last.t) {
-              arr.push({ t: bucketT, o: bar.o, h: bar.h, l: bar.l, c: bar.c, v: bar.v });
-              if (arr.length > MAX_BARS) arr.shift();
-            }
-          }
-          tgt.coin.price = bar.c;
-          checkAlertsAndPositions(tgt.coin, bar.c);
-          if (gridVisibleSlots.size === 0 || gridVisibleSlots.has(tgt.slotIdx)) {
-            const entry = gridCardEntries.find(e => e.slotIdx === tgt.slotIdx);
-            if (entry) { entry.dirty = true; needDraw = true; }
-          }
+          if (getTfSeconds(tgt.apiTf) === getTfSeconds(tgt.tf) || !arr.length) mergeBar(arr, bar);
+          else { const last = arr[arr.length - 1], tgtSec = getTfSeconds(tgt.tf), bucketT = Math.floor(bar.t / tgtSec) * tgtSec; if (last.t === bucketT) { last.h = Math.max(last.h, bar.h); last.l = Math.min(last.l, bar.l); last.c = bar.c; last.v = Math.max(last.v, bar.v); } else if (bucketT > last.t) { arr.push({ t: bucketT, o: bar.o, h: bar.h, l: bar.l, c: bar.c, v: bar.v }); if (arr.length > MAX_BARS) arr.shift(); } }
+          tgt.coin.price = bar.c; checkAlertsAndPositions(tgt.coin, bar.c);
+          if (gridVisibleSlots.size === 0 || gridVisibleSlots.has(tgt.slotIdx)) { const entry = gridCardEntries.find(e => e.slotIdx === tgt.slotIdx); if (entry) { entry.dirty = true; needDraw = true; } }
         }
         if (needDraw) scheduleGridDrawThrottled();
       };
-
       const openBybit = (cat, args, attempt = 0) => {
-        const uniq = Array.from(new Set(args));
-        if (!uniq.length) return;
-        let ws;
-        try {
-          ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`);
-        } catch {
-          return;
-        }
-        const poolIdx = gridWsPool.length;
-        gridWsPool.push(ws);
-        ws.onopen = () => {
-          if (mySeq !== gridWsSeq || state.mode !== "grid") { try { ws.close(); } catch {} return; }
-          attempt = 0;
-          for (let i = 0; i < uniq.length; i += 10) {
-            ws.send(JSON.stringify({ op: "subscribe", args: uniq.slice(i, i + 10) }));
-          }
-          updateGridWsFeedBadge();
-        };
-        ws.onmessage = (ev) => {
-          if (mySeq !== gridWsSeq || state.mode !== "grid") return;
-          const msg = JSON.parse(ev.data || "{}");
-          const k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null;
-          if (!k) return;
-          const targets = subMap.get(`BYBIT:${cat}:${msg.topic}`);
-          if (!targets) return;
-          const bar = { t: Math.floor(+k.start / 1000), o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume };
-          applyTickTargets(targets, bar);
-        };
-        ws.onclose = () => {
-          if (mySeq !== gridWsSeq || state.mode !== "grid") return;
-          updateGridWsFeedBadge();
-          const backoff = Math.min(15000, 1500 * Math.pow(1.6, attempt));
-          const tid = setTimeout(() => {
-            if (mySeq !== gridWsSeq || state.mode !== "grid") return;
-            gridWsPool[poolIdx] = null;
-            openBybit(cat, uniq, attempt + 1);
-            Promise.all(uniq.map(topic => {
-              const tgs = subMap.get(`BYBIT:${cat}:${topic}`) || [];
-              return Promise.all(tgs.map(t => loadRestHistory(t.coin, t.tf)));
-            })).then(() => scheduleGridDrawThrottled());
-          }, backoff);
-          gridWsReconnectTimers.push(tid);
-        };
+        const uniq = Array.from(new Set(args)); if (!uniq.length) return;
+        let ws; try { ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`); } catch { return; }
+        const poolIdx = gridWsPool.length; gridWsPool.push(ws);
+        ws.onopen = () => { if (mySeq !== gridWsSeq || state.mode !== "grid") { try { ws.close(); } catch {} return; } attempt = 0; for (let i = 0; i < uniq.length; i += 10) ws.send(JSON.stringify({ op: "subscribe", args: uniq.slice(i, i + 10) })); updateGridWsFeedBadge(); };
+        ws.onmessage = (ev) => { if (mySeq !== gridWsSeq || state.mode !== "grid") return; const msg = JSON.parse(ev.data || "{}"), k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null; if (!k) return; const targets = subMap.get(`BYBIT:${cat}:${msg.topic}`); if (targets) applyTickTargets(targets, { t: Math.floor(+k.start / 1000), o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }); };
+        ws.onclose = () => { if (mySeq !== gridWsSeq || state.mode !== "grid") return; updateGridWsFeedBadge(); const tid = setTimeout(() => { if (mySeq !== gridWsSeq || state.mode !== "grid") return; gridWsPool[poolIdx] = null; openBybit(cat, uniq, attempt + 1); }, Math.min(15000, 1500 * Math.pow(1.6, attempt))); gridWsReconnectTimers.push(tid); };
         ws.onerror = () => { try { ws.close(); } catch {} };
       };
-
       const openOkx = (args, attempt = 0) => {
         if (!args.length) return;
-        let ws;
-        try {
-          ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public");
-        } catch {
-          return;
-        }
-        const poolIdx = gridWsPool.length;
-        gridWsPool.push(ws);
-        ws.onopen = () => {
-          if (mySeq !== gridWsSeq || state.mode !== "grid") { try { ws.close(); } catch {} return; }
-          attempt = 0;
-          ws.send(JSON.stringify({ op: "subscribe", args }));
-          updateGridWsFeedBadge();
-        };
-        ws.onmessage = (ev) => {
-          if (mySeq !== gridWsSeq || state.mode !== "grid" || ev.data === "pong") return;
-          const msg = JSON.parse(ev.data || "{}");
-          const r = msg?.data?.[0];
-          if (!msg?.arg?.channel?.startsWith("candle") || !r) return;
-          const targets = subMap.get(`OKX:FUT:${msg.arg.channel}:${msg.arg.instId}`) || subMap.get(`OKX:SPOT:${msg.arg.channel}:${msg.arg.instId}`);
-          if (!targets) return;
-          const bar = { t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] };
-          applyTickTargets(targets, bar);
-        };
-        ws.onclose = () => {
-          if (mySeq !== gridWsSeq || state.mode !== "grid") return;
-          updateGridWsFeedBadge();
-          const backoff = Math.min(15000, 1500 * Math.pow(1.6, attempt));
-          const tid = setTimeout(() => {
-            if (mySeq !== gridWsSeq || state.mode !== "grid") return;
-            gridWsPool[poolIdx] = null;
-            openOkx(args, attempt + 1);
-            Promise.all(args.map(a => {
-              const tgs = [...(subMap.get(`OKX:FUT:${a.channel}:${a.instId}`) || []), ...(subMap.get(`OKX:SPOT:${a.channel}:${a.instId}`) || [])];
-              return Promise.all(tgs.map(t => loadRestHistory(t.coin, t.tf)));
-            })).then(() => scheduleGridDrawThrottled());
-          }, backoff);
-          gridWsReconnectTimers.push(tid);
-        };
+        let ws; try { ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public"); } catch { return; }
+        const poolIdx = gridWsPool.length; gridWsPool.push(ws);
+        ws.onopen = () => { if (mySeq !== gridWsSeq || state.mode !== "grid") { try { ws.close(); } catch {} return; } attempt = 0; ws.send(JSON.stringify({ op: "subscribe", args })); updateGridWsFeedBadge(); };
+        ws.onmessage = (ev) => { if (mySeq !== gridWsSeq || state.mode !== "grid" || ev.data === "pong") return; const msg = JSON.parse(ev.data || "{}"), r = msg?.data?.[0]; if (!msg?.arg?.channel?.startsWith("candle") || !r) return; const targets = subMap.get(`OKX:FUT:${msg.arg.channel}:${msg.arg.instId}`) || subMap.get(`OKX:SPOT:${msg.arg.channel}:${msg.arg.instId}`); if (targets) applyTickTargets(targets, { t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }); };
+        ws.onclose = () => { if (mySeq !== gridWsSeq || state.mode !== "grid") return; updateGridWsFeedBadge(); const tid = setTimeout(() => { if (mySeq !== gridWsSeq || state.mode !== "grid") return; gridWsPool[poolIdx] = null; openOkx(args, attempt + 1); }, Math.min(15000, 1500 * Math.pow(1.6, attempt))); gridWsReconnectTimers.push(tid); };
         ws.onerror = () => { try { ws.close(); } catch {} };
       };
-
-      openBybit("linear", bybitLinearArgs);
-      openBybit("spot", bybitSpotArgs);
-      openOkx(okxArgs);
-      updateGridWsFeedBadge();
-
-      gridWsPingTimer = setInterval(() => {
-        for (const ws of gridWsPool) {
-          if (ws && ws.readyState === WebSocket.OPEN) {
-            ws.send(ws.url.includes("okx") ? "ping" : JSON.stringify({ op: "ping" }));
-          }
-        }
-        updateGridWsFeedBadge();
-      }, 18000);
+      openBybit("linear", bybitLinearArgs); openBybit("spot", bybitSpotArgs); openOkx(okxArgs); updateGridWsFeedBadge();
+      gridWsPingTimer = setInterval(() => { for (const ws of gridWsPool) if (ws && ws.readyState === WebSocket.OPEN) ws.send(ws.url.includes("okx") ? "ping" : JSON.stringify({ op: "ping" })); updateGridWsFeedBadge(); }, 18000);
     }
-
     async function syncGridFeeds() {
       if (state.mode !== "grid") { closeGridWsPool(); return; }
-      const list = getGridCoins();
-      setupGridVisibilityObserver();
-      await Promise.all(list.map(async (c, i) => {
-        const tf = state.slotTfs[i] || state.tf;
-        await loadRestHistory(c, tf);
-        const entry = gridCardEntries.find(e => e.slotIdx === i);
-        if (entry) entry.dirty = true;
-      }));
-      scheduleGridDraw();
-      connectGridWsPoolDebounced(180);
+      const list = getGridCoins(); setupGridVisibilityObserver();
+      await Promise.all(list.map(async (c, i) => { await loadRestHistory(c, state.slotTfs[i] || state.tf); const entry = gridCardEntries.find(e => e.slotIdx === i); if (entry) entry.dirty = true; }));
+      scheduleGridDraw(); connectGridWsPoolDebounced(180);
     }
 
-    const closeLanding = (mode) => { state.skipLanding = $("landingSkipChk").checked; if (mode) state.mode = mode; $("landingPage").classList.remove("open"); saveAll(); syncMode(); };
+    const closeLanding = (mode) => { state.skipLanding = $("landingSkipChk").checked; if (mode) state.mode = mode; $("landingPage").classList.remove("open"); saveAll(); syncMode(); connectExchangeWS(); };
     ["landingEnterBtn","heroEnterBtn"].forEach(id => $(id).onclick = () => closeLanding("chart"));
     ["landingGridBtn","heroGridBtn"].forEach(id => $(id).onclick = () => closeLanding("grid"));
     $("themeSel").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
@@ -2503,7 +2202,7 @@
     $("mt5ThemeSel").onchange = (e) => { applyTheme(e.target.value); saveAll(); };
 
     function placeOrUpdateTpSlLines(entryPrice, mode = "BOTH") {
-      const c = state.active, arr = ensureSeries(c, state.tf), idx = arr.length - 1, ts = arr[idx]?.t ?? Math.floor(Date.now() / 1000);
+      const c = state.active, arr = ensureSeries(c, state.tf), idx = Math.max(0, arr.length - 1), ts = arr[idx]?.t ?? Math.floor(Date.now() / 1000);
       const isShort = state.order.side === "SHORT", entry = Number(entryPrice || c.price || 100);
       const movePct = Math.max(0.1, Number($("twMovePct").value || 2)) / 100;
       const tp = Number($("twTp").value || $("mt5TpInput").value) || entry * (isShort ? (1 - movePct) : (1 + movePct));
@@ -2521,8 +2220,7 @@
       const lev = customLev ?? (state.order.inf ? 100 : Number(state.order.lev || 10));
       const margin = customMargin ?? Math.max(1, Number($("twMargin").value || 300));
       state.order.lev = lev; state.order.margin = margin;
-      if (customTp) $("twTp").value = String(customTp);
-      if (customSl) $("twSl").value = String(customSl);
+      if (customTp) $("twTp").value = String(customTp); if (customSl) $("twSl").value = String(customSl);
       state.entryManual = true;
       state.activePositions = state.activePositions.filter(x => x.pair !== keyOf(c));
       state.activePositions.unshift({ id: String(Date.now()), time: getMskTimeStr(), pair: keyOf(c), ex: c.ex, mkt: c.mkt, sym: c.sym, tf: state.tf, side, lev, margin, entry: p, exit: p, tp: Number(customTp || 0), sl: Number(customSl || 0), reason: "OPEN" });
@@ -2541,23 +2239,12 @@
     }
 
     $("enterTradeBtn").onclick = () => {
-      if (state.mode === "grid") {
-        const list = getGridCoins();
-        if (state.selectedGridSlot < 0 || !list[state.selectedGridSlot]) {
-          toast("Выберите график в скринере (нажмите на карточку монеты)");
-          return;
-        }
-        state.active = list[state.selectedGridSlot];
-        syncCoinSelect();
-      }
+      if (state.mode === "grid") { const list = getGridCoins(); if (state.selectedGridSlot < 0 || !list[state.selectedGridSlot]) { toast("Выберите график в скринере"); return; } state.active = list[state.selectedGridSlot]; syncCoinSelect(); }
       const p = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 1;
-      $("twEntry").value = fmtPrice(p);
-      $("twMargin").value = String(state.order.margin || 300);
-      $("twLevInf").checked = Boolean(state.order.inf);
+      $("twEntry").value = fmtPrice(p); $("twMargin").value = String(state.order.margin || 300); $("twLevInf").checked = Boolean(state.order.inf);
       if ($("twLevInput")) $("twLevInput").value = String(Math.max(1, Math.min(100, Number(state.order.lev || 10))));
       if ($("twLevRange")) $("twLevRange").value = String(Math.max(1, Math.min(100, Number(state.order.lev || 10))));
-      updateOrderCalc();
-      $("tradeWindow").classList.add("open");
+      updateOrderCalc(); $("tradeWindow").classList.add("open");
     };
     document.querySelectorAll(".tw-otab").forEach(b => b.onclick = () => { document.querySelectorAll(".tw-otab").forEach(x => x.classList.toggle("active", x === b)); state.order.kind = b.dataset.otype; });
     $("twLevCycleBtn").onclick = () => { const next = Math.min(100, Math.max(1, (Number(state.order.lev || 10) % 100) + 1)); state.order.lev = next; state.order.inf = false; $("twLevInf").checked = false; if ($("twLevInput")) $("twLevInput").value = String(next); if ($("twLevRange")) $("twLevRange").value = String(next); updateOrderCalc(); saveAll(); };
@@ -2569,376 +2256,324 @@
     $("twSellShortBtn").onclick = () => openTradeWithSide("SHORT");
     function toggleTpSlLine(role) {
       const c = state.active, k = keyOf(c), draws = getDraws(c);
-      if (draws.some(d => d.role === role)) {
-        state.drawings[k] = draws.filter(d => d.role !== role);
-        saveAll();
-        if (state.mode === "grid") renderGrid(); else drawMainChart();
-        drawMt5Chart();
-        toast(`${role} удалён с графика`);
-        return;
-      }
+      if (draws.some(d => d.role === role)) { state.drawings[k] = draws.filter(d => d.role !== role); saveAll(); if (state.mode === "grid") renderGrid(); else drawMainChart(); drawMt5Chart(); toast(`${role} удалён с графика`); return; }
       const arr = ensureSeries(c, state.tf), idx = Math.max(0, arr.length - 1), ts = arr[idx]?.t ?? Math.floor(Date.now() / 1000);
       const isShort = state.order.side === "SHORT", entry = Number($("twEntry").value) || arr[idx]?.c || c.price || 100;
       const movePct = Math.max(0.1, Number($("twMovePct").value || 2)) / 100;
-      const price = role === "TP"
-        ? (Number($("twTp").value || $("mt5TpInput").value) || entry * (isShort ? (1 - movePct) : (1 + movePct)))
-        : (Number($("twSl").value || $("mt5SlInput").value) || entry * (isShort ? (1 + movePct * 0.5) : (1 - movePct * 0.5)));
-      if (role === "TP") { $("twTp").value = fmtPrice(price); $("mt5TpInput").value = fmtPrice(price); }
-      else { $("twSl").value = fmtPrice(price); $("mt5SlInput").value = fmtPrice(price); }
+      const price = role === "TP" ? (Number($("twTp").value || $("mt5TpInput").value) || entry * (isShort ? (1 - movePct) : (1 + movePct))) : (Number($("twSl").value || $("mt5SlInput").value) || entry * (isShort ? (1 + movePct * 0.5) : (1 - movePct * 0.5)));
+      if (role === "TP") { $("twTp").value = fmtPrice(price); $("mt5TpInput").value = fmtPrice(price); } else { $("twSl").value = fmtPrice(price); $("mt5SlInput").value = fmtPrice(price); }
       draws.push({ id: `${role.toLowerCase()}_${Date.now()}`, role, type: "hline", i1: idx, p1: price, t1: ts, i2: idx + 1, p2: price, t2: ts, color: role === "TP" ? "#26a69a" : "#ef5350", style: "dashed" });
-      state.drawings[k] = draws;
-      saveAll();
-      if (state.mode === "grid") renderGrid(); else drawMainChart();
-      drawMt5Chart();
-      toast(`${role} добавлен на график (можно перетаскивать)`);
+      state.drawings[k] = draws; saveAll(); if (state.mode === "grid") renderGrid(); else drawMainChart(); drawMt5Chart();
     }
     $("twSetTpBtn").onclick = () => toggleTpSlLine("TP");
     $("twSetSlBtn").onclick = () => toggleTpSlLine("SL");
     $("twPlaceTpSlBtn").onclick = () => placeOrUpdateTpSlLines(Number($("twEntry").value) || state.active.price, "BOTH");
-    $("twSaveLinesBtn").onclick = () => { syncTradeLinesToInputs(); saveAll(); toast("TP/SL сохранены"); };
+    $("twSaveLinesBtn").onclick = () => { const c = state.active, k = keyOf(c), draws = getDraws(c), tp = Number($("twTp").value || 0), sl = Number($("twSl").value || 0); const tpLine = draws.find(d => d.role === "TP"), slLine = draws.find(d => d.role === "SL"); if (tpLine && tp > 0) tpLine.p1 = tpLine.p2 = tp; if (slLine && sl > 0) slLine.p1 = slLine.p2 = sl; const pos = state.activePositions.find(p => p.pair === k); if (pos) { if (tp > 0) pos.tp = tp; if (sl > 0) pos.sl = sl; } saveAll(); drawMainChart(); drawMt5Chart(); toast("TP/SL сохранены"); };
     $("twCheckNowBtn").onclick = closeActivePositionByMovePct;
-    $("twCloseBtn").onclick = () => $("tradeWindow").classList.remove("open");
     $("twCollapseBtn").onclick = () => $("tradeWindow").classList.toggle("collapsed");
-    $("twLevInf").oninput = () => { state.order.inf = $("twLevInf").checked; updateOrderCalc(); };
-    document.querySelectorAll(".lev-p").forEach(b => b.onclick = () => { document.querySelectorAll(".lev-p").forEach(x => x.classList.remove("active")); b.classList.add("active"); $("twLevInf").checked = false; state.order.inf = false; state.order.lev = Number(b.dataset.l); updateOrderCalc(); saveAll(); });
-    $("openDemoPhotoBtn").onclick = () => openPhoto(state.trades[0] || null);
+    $("twCloseBtn").onclick = () => $("tradeWindow").classList.remove("open");
 
-    $("exportJsonBtn").onclick = () => { const blob = new Blob([JSON.stringify(getSnapshot(), null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `iscreen-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href); };
-    $("importJsonBtn").onclick = () => $("importJsonInput").click();
-    $("importJsonInput").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const reader = new FileReader(); reader.onload = () => { try { applySnapshot(JSON.parse(String(reader.result || "{}"))); saveAll(); applyTheme(state.theme); syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar(); renderAlerts(); renderTrades(); syncMode(); toast("Бэкап импортирован"); } catch { toast("Ошибка чтения JSON"); } }; reader.readAsText(f); e.target.value = ""; };
+    (function enableDrag(el, handle) {
+      let dragging = false, sx = 0, sy = 0, bx = 0, by = 0, raf = 0, nx = 0, ny = 0;
+      const apply = () => { raf = 0; el.style.transform = `translate3d(${nx}px, ${ny}px, 0)`; };
+      handle.addEventListener("pointerdown", (e) => { if (e.target.closest("button,input,select")) return; dragging = true; sx = e.clientX; sy = e.clientY; handle.setPointerCapture?.(e.pointerId); });
+      handle.addEventListener("pointermove", (e) => { if (!dragging) return; nx = bx + (e.clientX - sx); ny = by + (e.clientY - sy); if (!raf) raf = requestAnimationFrame(apply); });
+      const stop = (e) => { if (!dragging) return; dragging = false; bx = nx; by = ny; try { handle.releasePointerCapture?.(e.pointerId); } catch {} };
+      handle.addEventListener("pointerup", stop); handle.addEventListener("pointercancel", stop);
+    })($("tradeWindow"), $("twDragHandle"));
+    (function enableFavDrag(box, grip) {
+      let dragging = false, sx = 0, sy = 0, bx = 0, by = 0, raf = 0, nx = 0, ny = 0;
+      const apply = () => { raf = 0; box.style.transform = `translate3d(${nx}px, ${ny}px, 0)`; };
+      grip.addEventListener("pointerdown", (e) => { e.preventDefault(); dragging = true; sx = e.clientX; sy = e.clientY; grip.setPointerCapture?.(e.pointerId); });
+      grip.addEventListener("pointermove", (e) => { if (!dragging) return; nx = bx + (e.clientX - sx); ny = by + (e.clientY - sy); if (!raf) raf = requestAnimationFrame(apply); });
+      const stop = (e) => { if (!dragging) return; dragging = false; bx = nx; by = ny; try { grip.releasePointerCapture?.(e.pointerId); } catch {} };
+      grip.addEventListener("pointerup", stop); grip.addEventListener("pointercancel", stop);
+    })($("favToolbar"), $("favGrip"));
 
-    const cv = $("chartCanvas"), mainTouches = new Map();
+    $("plusAlertBtn").onclick = (e) => { e.stopPropagation(); const p = Number($("plusAlertBtn").dataset.price || state.alertPreviewPrice || ensureSeries(state.active, state.tf).at(-1)?.c || 100); $("acPrice").value = fmtPrice(p); $("alertConfig").classList.add("open"); drawMainChart(); };
+    function updateAlertPrice(al, newPrice, lastClose) {
+      if (!al || !Number.isFinite(newPrice) || newPrice <= 0) return;
+      al.price = newPrice;
+      if (Number.isFinite(lastClose)) {
+        al.lastPrice = lastClose;
+        al.dir = newPrice >= lastClose ? "up" : "down";
+      }
+    }
+    if ($("acFollow")) $("acFollow").onchange = (e) => { $("acTrailWrap").style.display = e.target.checked ? "block" : "none"; };
+    $("acCancel").onclick = () => { $("alertConfig").classList.remove("open"); state.alertPreviewPrice = null; drawMainChart(); };
+    $("acCreate").onclick = () => { const p = Number($("acPrice").value); if (!p) return; const follow = Boolean($("acFollow")?.checked); const trailPct = Math.max(0.05, Number($("acTrailPct")?.value || 0.5)); state.alerts.unshift({ id: String(Date.now()), key: keyOf(state.active), price: p, lastPrice: ensureSeries(state.active, state.tf).at(-1)?.c || p, dir: $("acDir").value, remaining: $("acRepeat").value === "inf" ? Infinity : Number($("acRepeat").value), active: true, follow, trailPct }); $("alertConfig").classList.remove("open"); state.alertPreviewPrice = null; saveAll(); renderAlerts(); drawMainChart(); toast(follow ? `Алерт (follow ${trailPct}%) @ ${fmtPrice(p)}` : `Алерт создан @ ${fmtPrice(p)}`); };
+
+    function renderAlerts() {
+      const activeCnt = state.alerts.filter(a => a.active).length; $("alertCount").textContent = String(activeCnt);
+      $("alertsList").innerHTML = state.alerts.map(a => `<div class="alert-row ${a.active ? "" : "triggered"}"><div><strong class="mono">${a.key}</strong> · <span>${fmtPrice(a.price)}</span> <span class="pill">${a.dir}</span> <span class="pill">${a.active ? "Активен" : "Сработал"}</span></div><div style="display:flex;gap:6px"><button data-ajump="${a.id}">К графику</button><button data-adel="${a.id}" class="danger">✕</button></div></div>`).join("") || `<div style="color:var(--muted)">Оповещений нет</div>`;
+      document.querySelectorAll("[data-ajump]").forEach(b => b.onclick = () => { const al = state.alerts.find(x => x.id === b.dataset.ajump); if (!al) return; $("alertsModal").classList.remove("open"); openPairOnChart(al.key, al.price); });
+      document.querySelectorAll("[data-adel]").forEach(b => b.onclick = () => { state.alerts = state.alerts.filter(x => x.id !== b.dataset.adel); saveAll(); renderAlerts(); drawMainChart(); });
+    }
+    $("clearAllAlertsBtn").onclick = () => { state.alerts = []; saveAll(); renderAlerts(); drawMainChart(); toast("Все оповещения удалены"); };
+
+    function renderTrades() {
+      const rows = [...state.activePositions.map(p => ({ ...p, isOpen: true })), ...state.trades];
+      $("tradeCount").textContent = String(rows.length);
+      $("tradesTbody").innerHTML = rows.map((t, i) => {
+        const coin = coins.find(c => keyOf(c) === t.pair) || state.active, lastP = t.isOpen ? (ensureSeries(coin, state.tf).at(-1)?.c || t.entry) : (t.exit ?? t.entry);
+        const calc = calcTradePnl(t.entry, lastP, t.side, t.margin || 300, t.lev || 10), cls = calc.pnlUsd >= 0 ? "up" : "down";
+        return `<tr><td><img class="shot-thumb" data-shot="${i}" src="${buildPhotoImage(t, t.reason || "")}" /></td><td class="mono">${t.time}</td><td class="mono"><strong>${t.sym}</strong> · ${t.side}</td><td class="mono">${t.lev || 10}x / ${t.margin || 300}$</td><td class="mono" style="font-size:11px;color:var(--muted)">Vol ${fmtCompactVol(coin.vol)}<br>NATR ${Number(coin.natr || 6.083).toFixed(2)}%</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${fmtPrice(lastP)}</td><td class="mono ${cls}">${calc.movePct >= 0 ? "+" : ""}${calc.movePct.toFixed(2)}%</td><td class="mono ${cls}">${calc.pnlUsd >= 0 ? "+" : ""}${calc.pnlUsd.toFixed(2)}$</td><td>${t.isOpen ? '<span class="pill up">OPEN</span>' : `<span class="pill">${t.reason || "DONE"}</span>`}</td></tr>`;
+      }).join("") || `<tr><td colspan="10" style="color:var(--muted)">Сделок пока нет</td></tr>`;
+      document.querySelectorAll("[data-shot]").forEach(img => img.onclick = () => openPhoto(rows[Number(img.dataset.shot)]));
+    }
+
+    const cv = $("chartCanvas");
+    const mainTouches = new Map();
     let mainPinchDist = 0;
-    cv.oncontextmenu = (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf); if (x <= vt.plotW && y <= vt.plotH) { addRayAtPoint(state.active, vt.idxOf(x), vt.pOf(y)); drawMainChart(); } };
-    cv.onpointerleave = () => { state.crosshair = null; state.hoverAlertId = null; if (!$("alertConfig").classList.contains("open") && !$("plusAlertBtn").matches(":hover")) state.alertPreviewPrice = null; drawMainChart(); };
-    cv.onpointerdown = (e) => {
-      if (e.button === 2) return; mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    cv.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
+      if (state.drag && state.drag.kind === "draft") {
+        state.drag = null; state.draft = null; cv.classList.remove("grabbing");
+        toast("Отменено по ПКМ"); drawMainChart(); return;
+      }
+      if (tryDeleteRecentByRmb(state.active, x, y, vt)) { drawMainChart(); return; }
+      addRayAtPoint(state.active, vt.idxOf(x), vt.pOf(y));
+      drawMainChart();
+    });
+    cv.addEventListener("wheel", (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); applyWheelZoom(e, state, vt.arr.length, vt.plotW, drawMainChart, true); }, { passive: false });
+    cv.addEventListener("dblclick", (e) => {
+      const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
+      if ((e.clientX - r.left) > vt.plotW) {
+        state.offsetBars = 0; state.barSpacing = 6; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true;
+        drawMainChart(); connectExchangeWS();
+      }
+    });
+    cv.addEventListener("pointerdown", (e) => {
+      if (e.button === 2) return;
+      mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (mainTouches.size >= 2) { const pts = Array.from(mainTouches.values()); mainPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); state.drag = { kind: "pinch" }; return; }
-      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf), idx = vt.idxOf(x), price = vt.pOf(y);
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
+      const hitTpSl = getDraws().find(d => (d.role === "TP" || d.role === "SL" || d.role === "ENTRY") && Math.abs(vt.yOf(d.p1) - y) <= 8);
+      if (hitTpSl && x <= vt.plotW + vt.axisW) { state.drag = { kind: "tpsl", id: hitTpSl.id, x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {} return; }
       const hitAlert = state.alerts.filter(a => a.active && a.key === keyOf(state.active)).find(a => Math.abs(vt.yOf(a.price) - y) <= 8);
-      if (hitAlert && x <= vt.plotW + vt.axisW) { state.drag = { kind: "alert", id: hitAlert.id, x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); return; }
-      if (x > vt.plotW) { state.drag = { kind: "price", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); return; }
-      if (y > vt.plotH) { state.drag = { kind: "ribbon", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); return; }
-      if (e.shiftKey) { state.shiftMeasure = { i1: idx, p1: price, i2: idx, p2: price }; state.drag = { kind: "shift", x, y, ptrId: e.pointerId }; return; }
-      const list = getDraws();
-      for (let i = list.length - 1; i >= 0; i--) { const h = hitTestObject(list[i], x, y, vt); if (h) { state.tool = "cursor"; syncToolButtons(); state.selectedId = list[i].id; syncObjToolbar(); state.drag = { kind: "draw", id: list[i].id, handle: h, x, y, idx, price, ptrId: e.pointerId }; cv.classList.add("grabbing"); drawMainChart(); return; } }
-      if (state.tool === "cursor") { state.selectedId = null; syncObjToolbar(); state.drag = { kind: "camera", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); }
-      else { const sp = snapPoint(state.active, idx, price, state.tf); state.draft = { key: keyOf(state.active), id: String(Date.now()), type: state.tool, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + (state.tool === "ray" ? 20 : 0), p2: sp.p, t2: sp.t, fillColor: "#9ca3af", color: "#ffffff", style: "solid" }; }
-    };
-    cv.onpointermove = (e) => {
+      if (hitAlert && x <= vt.plotW + vt.axisW) { state.drag = { kind: "alert", id: hitAlert.id, x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {} return; }
+      if (e.shiftKey && state.tool === "cursor") { const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y)); state.shiftMeasure = { i1: sp.i, p1: sp.p, i2: sp.i, p2: sp.p }; state.drag = { kind: "shiftMeasure", ptrId: e.pointerId }; return; }
+      if (state.tool !== "cursor" && x <= vt.plotW && y <= vt.plotH) {
+        const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y));
+        const arr = ensureSeries(state.active, state.tf);
+        if (state.tool === "hline") { const obj = { id: `h_${Date.now()}`, type: "hline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid", createdAt: Date.now() }; getDraws().push(obj); state.selectedId = obj.id; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); drawMainChart(); return; }
+        if (state.tool === "vline") { const obj = { id: `v_${Date.now()}`, type: "vline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid", createdAt: Date.now() }; getDraws().push(obj); state.selectedId = obj.id; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); drawMainChart(); return; }
+        if (state.tool === "text") { const txt = prompt("Текст заметки:", "Note") || "Note"; const obj = { id: `tx_${Date.now()}`, type: "text", text: txt, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid", createdAt: Date.now() }; getDraws().push(obj); state.selectedId = obj.id; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); drawMainChart(); return; }
+        const i2Init = state.tool === "ray" ? Math.min(arr.length - 1, sp.i + 20) : sp.i;
+        state.draft = {
+          key: keyOf(state.active), id: `d_${Date.now()}`, type: state.tool,
+          i1: sp.i, p1: sp.p, t1: sp.t, i2: i2Init, p2: sp.p, t2: arr[i2Init]?.t ?? sp.t,
+          pts: state.tool === "pencil" ? [{ i: vt.idxOf(x), p: vt.pOf(y) }] : undefined,
+          fillColor: "#9ca3af", color: "#ffffff", style: "solid", createdAt: Date.now()
+        };
+        state.drag = { kind: "draft", ptrId: e.pointerId }; try { cv.setPointerCapture(e.pointerId); } catch {} return;
+      }
+      for (const o of [...getDraws()].reverse()) { const h = hitTestObject(o, x, y, vt); if (h) { state.selectedId = o.id; syncObjToolbar(); state.drag = { kind: "obj", mode: h, obj: o, x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {} drawMainChart(); return; } }
+      state.selectedId = null; syncObjToolbar();
+      state.drag = { kind: x > vt.plotW ? "price" : "cam", x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {}
+    });
+    cv.addEventListener("pointermove", (e) => {
       if (mainTouches.has(e.pointerId)) mainTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (mainTouches.size >= 2 && state.drag?.kind === "pinch") { const pts = Array.from(mainTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (mainPinchDist > 0) { const arrLen = ensureSeries(state.active, state.tf).length; requestZoom(state, state.barSpacing * (dist / mainPinchDist), state.offsetBars, drawMainChart, arrLen); } mainPinchDist = dist; return; }
-      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; state.crosshair = { x, y };
-      const vt = getTransformFor(state.active, r.width, r.height, state, state.tf), idx = vt.idxOf(x), price = vt.pOf(y);
-      if (x > vt.plotW - 140 && y > 10 && y < vt.plotH - 10) state.alertPreviewPrice = price;
-      else if (!$("alertConfig").classList.contains("open") && !$("plusAlertBtn").matches(":hover")) state.alertPreviewPrice = null;
-      if (state.drag?.kind === "shift") { state.shiftMeasure.i2 = idx; state.shiftMeasure.p2 = price; drawMainChart(); return; }
-      if (state.draft) {
-        const sp = snapPoint(state.active, idx, price, state.tf);
-        if (state.draft.type === "trend" && e.shiftKey) {
-          const arrDraft = ensureSeries(state.active, state.tf);
-          const di = sp.i - state.draft.i1;
-          const dir = di >= 0 ? 1 : -1;
-          const stepMag = Math.max(1, Math.abs(di));
+      if (mainTouches.size >= 2 && state.drag?.kind === "pinch") { const pts = Array.from(mainTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (mainPinchDist > 0) { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); requestZoom(state, state.barSpacing * (dist / mainPinchDist), state.offsetBars, drawMainChart, vt.arr.length); } mainPinchDist = dist; return; }
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
+      state.crosshair = { x, y };
+      const d = state.drag;
+      if (!d || d.ptrId !== e.pointerId) { drawMainChart(); return; }
+      if (d.kind === "tpsl") { const obj = getDraws().find(o => o.id === d.id); if (obj) { const newPrice = vt.pOf(y); if (Number.isFinite(newPrice) && newPrice > 0) { obj.p1 = newPrice; obj.p2 = newPrice; syncTradeLinesToInputs(); } } drawMainChart(); return; }
+      if (d.kind === "alert") { const al = state.alerts.find(a => a.id === d.id); if (al) updateAlertPrice(al, vt.pOf(y), vt.arr.at(-1)?.c); drawMainChart(); return; }
+      if (d.kind === "shiftMeasure" && state.shiftMeasure) { const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y)); state.shiftMeasure.i2 = sp.i; state.shiftMeasure.p2 = sp.p; drawMainChart(); return; }
+      if (d.kind === "draft" && state.draft) {
+        const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y));
+        if (state.draft.type === "pencil") { state.draft.pts = state.draft.pts || []; state.draft.pts.push({ i: vt.idxOf(x), p: vt.pOf(y) }); state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t; }
+        else if (state.draft.type === "ray") { state.draft.p1 = sp.p; state.draft.p2 = sp.p; state.draft.t1 = sp.t; }
+        else if (state.draft.type === "trend" && e.shiftKey) {
+          const di = sp.i - state.draft.i1, dir = di >= 0 ? 1 : -1, stepMag = Math.max(1, Math.abs(di));
           const pDelta = Math.abs(sp.p - state.draft.p1) || (state.draft.p1 * 0.01);
-          state.draft.i2 = Math.max(0, Math.min(arrDraft.length - 1, state.draft.i1 + dir * stepMag));
+          state.draft.i2 = Math.max(0, Math.min(vt.arr.length - 1, state.draft.i1 + dir * stepMag));
           state.draft.p2 = Math.max(1e-6, state.draft.p1 + (sp.p >= state.draft.p1 ? 1 : -1) * pDelta);
-          state.draft.t2 = arrDraft[state.draft.i2]?.t ?? sp.t;
-        } else {
-          state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t;
-        }
+          state.draft.t2 = vt.arr[state.draft.i2]?.t ?? sp.t;
+        } else { state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t; }
         drawMainChart(); return;
       }
-      if (!state.drag || state.drag.ptrId !== e.pointerId) { drawMainChart(); return; }
-      const d = state.drag;
-      if (d.kind === "alert") {
-        const al = state.alerts.find(a => a.id === d.id);
-        if (al) {
-          const newPrice = vt.pOf(y);
-          if (Number.isFinite(newPrice) && newPrice > 0) {
-            al.price = newPrice;
-            const last = vt.arr.at(-1);
-            if (last) al.dir = newPrice >= last.c ? "up" : "down";
-          }
+      if (d.kind === "obj") {
+        const o = d.obj, dp = vt.pOf(y) - vt.pOf(d.y), di = (x - d.x) / vt.spacing, arr = vt.arr, tfSec = getTfSeconds(state.tf);
+        if (o.role === "ENTRY" || o.role === "TP" || o.role === "SL") { o.p1 += dp; o.p2 = o.p1; syncTradeLinesToInputs(); }
+        else if (o.type === "longpos" || o.type === "shortpos") { const pDelta = vt.pOf(y) - vt.pOf(d.y); if (d.mode === "tp" || d.mode === "sl") o.p2 = Math.max(1e-6, o.p2 + pDelta); else { o.p1 = Math.max(1e-6, o.p1 + pDelta); o.p2 = Math.max(1e-6, o.p2 + pDelta); } }
+        else if (d.mode === "p1") { o.i1 += di; o.p1 += dp; o.t1 = arr[Math.max(0, Math.min(arr.length - 1, Math.round(o.i1)))]?.t ?? (o.t1 + di * tfSec); }
+        else if (d.mode === "p2") { o.i2 += di; o.p2 += dp; o.t2 = arr[Math.max(0, Math.min(arr.length - 1, Math.round(o.i2)))]?.t ?? (o.t2 + di * tfSec); }
+        else {
+          o.i1 += di; o.i2 += di; o.p1 += dp; o.p2 += dp;
+          if (Array.isArray(o.pts)) o.pts.forEach(pt => { pt.i += di; pt.p += dp; });
+          o.t1 = arr[Math.max(0, Math.min(arr.length - 1, Math.round(o.i1)))]?.t ?? (o.t1 + di * tfSec);
+          o.t2 = arr[Math.max(0, Math.min(arr.length - 1, Math.round(o.i2)))]?.t ?? (o.t2 + di * tfSec);
         }
         d.x = x; d.y = y; drawMainChart(); return;
       }
-      if (d.kind === "price") { state.autoPrice = false; state.priceMul = Math.max(0.05, Math.min(20, state.priceMul * Math.exp((y - d.y) * 0.008))); }
-      else if (d.kind === "ribbon") { state.barSpacing = Math.max(0.5, Math.min(48, state.barSpacing * Math.exp((x - d.x) * 0.01))); }
-      else if (d.kind === "camera") { state.offsetBars += (x - d.x) / vt.spacing; state.autoPrice = false; state.pricePan -= vt.pOf(y) - vt.pOf(d.y); clampView(state, vt.arr.length); }
-      else if (d.kind === "draw") {
-        const obj = getDraws().find(o => o.id === d.id);
-        if (obj) {
-          const arr = vt.arr;
-          if (obj.type === "ray") { const sp = snapPoint(state.active, idx, price, state.tf); obj.p1 = sp.p; obj.t1 = sp.t; }
-          else if (obj.type === "longpos" || obj.type === "shortpos") { if (d.handle === "move") { const dp = price - d.price; obj.p1 += dp; obj.p2 += dp; d.price = price; } else obj.p2 = price; }
-          else if (d.handle === "p1") { const sp = snapPoint(state.active, idx, price, state.tf); obj.i1 = sp.i; obj.p1 = sp.p; obj.t1 = sp.t; }
-          else if (d.handle === "p2") { const sp = snapPoint(state.active, idx, price, state.tf); obj.i2 = sp.i; obj.p2 = sp.p; obj.t2 = sp.t; }
-          else {
-            const di = Math.round(idx - d.idx), dp = price - d.price;
-            const idxs = syncObjectBarIndices(arr, obj);
-            const ni1 = Math.max(0, Math.min(arr.length - 1, idxs.i1 + di)), ni2 = Math.max(0, Math.min(arr.length - 1, idxs.i2 + di));
-            obj.i1 = ni1; obj.i2 = ni2; obj.t1 = arr[ni1]?.t ?? obj.t1; obj.t2 = arr[ni2]?.t ?? obj.t2; obj.p1 += dp; obj.p2 += dp; d.idx = idx; d.price = price;
-          }
-          if (obj.role) syncTradeLinesToInputs();
-        }
-      }
+      if (d.kind === "price") { state.autoPrice = false; state.priceMul = Math.max(0.05, Math.min(20, state.priceMul * Math.exp((y - d.y) * 0.01))); }
+      else { state.offsetBars += (x - d.x) / vt.spacing; state.pricePan -= vt.pOf(y) - vt.pOf(d.y); clampView(state, vt.arr.length); }
       d.x = x; d.y = y; drawMainChart();
-    };
-    const finishMainPointer = (e) => {
-      mainTouches.delete(e.pointerId); if (mainTouches.size < 2) mainPinchDist = 0; cv.classList.remove("grabbing");
-      if (state.drag?.kind === "alert") { saveAll(); renderAlerts(); }
-      if (state.drag?.kind === "draw") { syncTradeLinesToInputs(); saveAll(); }
-      if (state.drag?.kind === "shift") state.shiftMeasure = null;
-      if (state.draft) {
-        const arr = ensureSeries(state.active, state.tf);
-        if (state.draft.type === "ray") { state.draft.i2 = state.draft.i1 + 20; state.draft.t2 = state.draft.t1 + 20 * getTfSeconds(state.tf); }
-        if (state.draft.type === "longpos" || state.draft.type === "shortpos") { const base = state.draft.p1 || 100; state.draft.p2 = base * (state.draft.type === "longpos" ? 1.02 : 0.98); }
-        getDraws().push(state.draft); state.selectedId = state.draft.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll();
-      }
-      state.drag = null; drawMainChart();
-    };
-    cv.onpointerup = finishMainPointer; cv.onpointercancel = finishMainPointer;
-    cv.ondblclick = (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); if ((e.clientX - r.left) > vt.plotW) { state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; drawMainChart(); return; } $("cfgResetAll").click(); };
-    cv.onwheel = (e) => { const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); applyWheelZoom(e, state, vt.arr.length, vt.plotW, drawMainChart, true); };
-
-    /* MT5 canvas gestures: tap+hold -> radial wheel, pinch -> zoom, drag -> camera */
-    const mcv = $("mt5ChartCanvas"), mTouches = new Map();
-    let mPinch = 0, mDrag = null, mLongPressTimer = 0;
-    mcv.addEventListener("pointerdown", (e) => {
-      mTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (mTouches.size >= 2) {
-        clearTimeout(mLongPressTimer);
-        const pts = Array.from(mTouches.values());
-        mPinch = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        mDrag = { kind: "pinch" }; return;
-      }
-      const r = mcv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      const vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
-      if (mt5MeasureActive) {
-        mt5MeasureStart = { i: vt.idxOf(x), p: vt.pOf(y) };
-        mt5MeasureEnd = { ...mt5MeasureStart };
-        mDrag = { kind: "measure", ptrId: e.pointerId };
-        return;
-      }
-      if (state.tool !== "cursor") {
-        const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y), state.tf);
-        const p2 = state.tool === "longpos" ? sp.p * 1.02 : state.tool === "shortpos" ? sp.p * 0.98 : sp.p;
-        getDraws().push({ id: `m_${Date.now()}`, type: state.tool, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 20, p2, t2: sp.t, color: "#ffffff", style: "solid" });
-        state.tool = "cursor"; saveAll(); drawMt5Chart(); return;
-      }
-      mDrag = { kind: "cam", x, y, ptrId: e.pointerId };
-      clearTimeout(mLongPressTimer);
-      mLongPressTimer = setTimeout(() => {
-        if (mDrag && mDrag.kind === "cam") {
-          $("mt5RadialWheel").style.left = `${e.clientX}px`;
-          $("mt5RadialWheel").style.top = `${e.clientY}px`;
-          $("mt5RadialWheel").classList.add("open");
+    });
+    const endMainDrag = (e) => {
+      mainTouches.delete(e.pointerId); if (mainTouches.size < 2) mainPinchDist = 0;
+      if (state.drag?.ptrId === e.pointerId) {
+        if (state.drag.kind === "draft" && state.draft) {
+          const arr = ensureSeries(state.active, state.tf);
+          if (state.draft.type === "ray") { state.draft.i2 = Math.min(arr.length - 1, state.draft.i1 + 20); state.draft.p2 = state.draft.p1; state.draft.t2 = arr[state.draft.i2]?.t ?? state.draft.t1; }
+          if (state.draft.type === "longpos" || state.draft.type === "shortpos") { const base = state.draft.p1 || 100; state.draft.p2 = base * (state.draft.type === "longpos" ? 1.02 : 0.98); }
+          state.draft.createdAt = Date.now();
+          getDraws().push(state.draft); state.selectedId = state.draft.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll();
         }
-      }, 420);
-    });
-    mcv.addEventListener("pointermove", (e) => {
-      if (mTouches.has(e.pointerId)) mTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (mTouches.size >= 2 && mDrag?.kind === "pinch") {
-        const pts = Array.from(mTouches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (mPinch > 0) requestZoom(state, state.barSpacing * (dist / mPinch), state.offsetBars, drawMt5Chart, ensureSeries(state.active, state.tf).length);
-        mPinch = dist; return;
+        if (state.drag.kind === "alert") { saveAll(); renderAlerts(); }
+        if (state.drag.kind === "tpsl") { syncTradeLinesToInputs(); saveAll(); }
+        if (state.drag.kind === "obj") saveAll();
+        try { cv.releasePointerCapture(e.pointerId); } catch {}
+        state.drag = null; state.shiftMeasure = null;
       }
-      if (!mDrag || mDrag.ptrId !== e.pointerId) return;
-      const r = mcv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      const vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
-      if (mDrag.kind === "measure") {
-        mt5MeasureEnd = { i: vt.idxOf(x), p: vt.pOf(y) };
-        const pct = ((mt5MeasureEnd.p - mt5MeasureStart.p) / (mt5MeasureStart.p || 1)) * 100;
-        const bars = Math.round(mt5MeasureEnd.i - mt5MeasureStart.i);
-        $("mt5MeasureBadge").textContent = `${pct>=0?"+":""}${pct.toFixed(2)}% · ${bars} баров`;
-        $("mt5MeasureBadge").classList.add("open");
-        drawMt5Chart(); return;
-      }
-      if (Math.hypot(x - mDrag.x, y - mDrag.y) > 8) clearTimeout(mLongPressTimer);
-      state.offsetBars += (x - mDrag.x) / vt.spacing; state.autoPrice = false; state.pricePan -= vt.pOf(y) - vt.pOf(mDrag.y);
-      clampView(state, vt.arr.length); mDrag.x = x; mDrag.y = y; drawMt5Chart();
-    });
-    const endMt5Ptr = (e) => { mTouches.delete(e.pointerId); if (mTouches.size < 2) mPinch = 0; clearTimeout(mLongPressTimer); if (mDrag?.ptrId === e.pointerId) mDrag = null; };
-    mcv.addEventListener("pointerup", endMt5Ptr); mcv.addEventListener("pointercancel", endMt5Ptr);
+      cv.classList.remove("grabbing"); drawMainChart();
+    };
+    cv.addEventListener("pointerup", endMainDrag); cv.addEventListener("pointercancel", endMainDrag);
 
-    /* MT5 UI events */
+    /* MT5 Mobile events */
+    let mt5Drag = null, mt5Pinch = 0;
+    const mt5Touches = new Map();
+    const mt5Cv = $("mt5ChartCanvas");
+    mt5Cv.addEventListener("wheel", (e) => { const r = mt5Cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); applyWheelZoom(e, state, vt.arr.length, vt.plotW, drawMt5Chart, true); }, { passive: false });
+    mt5Cv.addEventListener("pointerdown", (e) => {
+      mt5Touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (mt5Touches.size >= 2) { const pts = Array.from(mt5Touches.values()); mt5Pinch = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); mt5Drag = { kind: "pinch" }; return; }
+      const r = mt5Cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
+      if (mt5MeasureActive) { const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y)); mt5MeasureStart = sp; mt5MeasureEnd = sp; mt5Drag = { kind: "measure", ptrId: e.pointerId }; return; }
+      if (state.tool !== "cursor" && x <= vt.plotW) {
+        const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y)), arr = ensureSeries(state.active, state.tf);
+        state.draft = { key: keyOf(state.active), id: `md_${Date.now()}`, type: state.tool, i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i, p2: sp.p, t2: sp.t, pts: state.tool === "pencil" ? [{ i: vt.idxOf(x), p: vt.pOf(y) }] : undefined, color: "#ffffff", style: "solid", createdAt: Date.now() };
+        mt5Drag = { kind: "draft", ptrId: e.pointerId }; return;
+      }
+      mt5Drag = { kind: x > vt.plotW ? "price" : "cam", x, y, ptrId: e.pointerId };
+    });
+    mt5Cv.addEventListener("pointermove", (e) => {
+      if (mt5Touches.has(e.pointerId)) mt5Touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (mt5Touches.size >= 2 && mt5Drag?.kind === "pinch") { const pts = Array.from(mt5Touches.values()), dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (mt5Pinch > 0) { const r = mt5Cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf); requestZoom(state, state.barSpacing * (dist / mt5Pinch), state.offsetBars, drawMt5Chart, vt.arr.length); } mt5Pinch = dist; return; }
+      if (!mt5Drag || mt5Drag.ptrId !== e.pointerId) return;
+      const r = mt5Cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
+      if (mt5Drag.kind === "measure" && mt5MeasureStart) { const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y)); mt5MeasureEnd = sp; const pct = ((sp.p - mt5MeasureStart.p) / (mt5MeasureStart.p || 1)) * 100; $("mt5MeasureBadge").textContent = `${pct>=0?"+":""}${pct.toFixed(2)}% · ${Math.round(sp.i - mt5MeasureStart.i)} bars`; $("mt5MeasureBadge").classList.add("open"); drawMt5Chart(); return; }
+      if (mt5Drag.kind === "draft" && state.draft) {
+        const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y));
+        if (state.draft.type === "pencil") { state.draft.pts = state.draft.pts || []; state.draft.pts.push({ i: vt.idxOf(x), p: vt.pOf(y) }); }
+        state.draft.i2 = sp.i; state.draft.p2 = sp.p; state.draft.t2 = sp.t; drawMt5Chart(); return;
+      }
+      if (mt5Drag.kind === "price") { state.autoPrice = false; state.priceMul = Math.max(0.05, Math.min(20, state.priceMul * Math.exp((y - mt5Drag.y) * 0.01))); }
+      else { state.offsetBars += (x - mt5Drag.x) / vt.spacing; state.pricePan -= vt.pOf(y) - vt.pOf(mt5Drag.y); clampView(state, vt.arr.length); }
+      mt5Drag.x = x; mt5Drag.y = y; drawMt5Chart();
+    });
+    const endMt5Drag = (e) => {
+      mt5Touches.delete(e.pointerId); if (mt5Touches.size < 2) mt5Pinch = 0;
+      if (mt5Drag?.kind === "draft" && state.draft) { getDraws().push(state.draft); state.draft = null; state.tool = "cursor"; saveAll(); }
+      mt5Drag = null; drawMt5Chart();
+    };
+    mt5Cv.addEventListener("pointerup", endMt5Drag); mt5Cv.addEventListener("pointercancel", endMt5Drag);
+
     document.querySelectorAll(".mt5-nav-btn").forEach(b => b.onclick = () => setMt5Tab(b.dataset.mt5tab));
-    $("mt5SearchInput").oninput = renderMt5Quotes;
-    $("mt5ExSel").onchange = (e) => setExchangeFilter(e.target.value);
-    $("mt5MktSel").onchange = (e) => { state.marketFilter = e.target.value; $("marketSel").value = state.marketFilter; renderMt5Quotes(); };
-    $("mt5MenuBtn").onclick = () => { $("mt5SideDrawer").classList.add("open"); $("mt5DrawerBackdrop").classList.add("open"); };
-    $("mt5CloseDrawerBtn").onclick = $("mt5DrawerBackdrop").onclick = () => { $("mt5SideDrawer").classList.remove("open"); $("mt5OrderSheet").classList.remove("open"); $("mt5DrawerBackdrop").classList.remove("open"); };
-    $("mt5ChartCfgBtn").onclick = () => { syncTvControls(); $("chartSettingsModal").classList.add("open"); };
+    $("mt5SearchInput").oninput = renderMt5Quotes; $("mt5ExSel").onchange = renderMt5Quotes; $("mt5MktSel").onchange = renderMt5Quotes;
+    $("mt5MenuBtn").onclick = () => { $("mt5DrawerBackdrop").classList.add("open"); $("mt5SideDrawer").classList.add("open"); };
+    const closeMt5Drawer = () => { $("mt5DrawerBackdrop").classList.remove("open"); $("mt5SideDrawer").classList.remove("open"); };
+    $("mt5CloseDrawerBtn").onclick = closeMt5Drawer; $("mt5DrawerBackdrop").onclick = closeMt5Drawer;
     $("mt5VolChk").onchange = (e) => { state.showVol = e.target.checked; saveAll(); drawMt5Chart(); };
     $("mt5GridChk").onchange = (e) => { state.showGrid = e.target.checked; saveAll(); drawMt5Chart(); };
     $("mt5MagnetChk").onchange = (e) => { state.magnet = e.target.checked; saveAll(); };
-    $("mt5ClearObjBtn").onclick = () => { state.drawings[keyOf(state.active)] = []; saveAll(); drawMt5Chart(); toast("Объекты очищены"); };
-    $("mt5MeasureBtn").onclick = () => {
-      mt5MeasureActive = !mt5MeasureActive;
-      $("mt5MeasureBtn").classList.toggle("active", mt5MeasureActive);
-      if (!mt5MeasureActive) { mt5MeasureStart = null; mt5MeasureEnd = null; $("mt5MeasureBadge").classList.remove("open"); drawMt5Chart(); }
-    };
-    $("mt5AlertBtn").onclick = () => {
-      const p = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 1;
-      createAlertForCoin(state.active, p);
-    };
-    const openMt5OrderSheet = () => {
-      const p = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 1;
-      $("mt5OrderTitle").textContent = `Сделка · ${state.active.sym}`;
-      $("mt5LevInput").value = String(state.order.lev || 10);
-      $("mt5MarginInput").value = String(state.order.margin || 300);
-      $("mt5TpInput").value = fmtPrice(p * 1.02);
-      $("mt5SlInput").value = fmtPrice(p * 0.99);
-      $("mt5OrderSheet").classList.add("open"); $("mt5DrawerBackdrop").classList.add("open");
-    };
-    $("mt5TradeMenuBtn").onclick = openMt5OrderSheet;
-    $("mt5OpenOrderSheetBtn").onclick = openMt5OrderSheet;
-    $("mt5CloseOrderSheetBtn").onclick = () => { $("mt5OrderSheet").classList.remove("open"); $("mt5DrawerBackdrop").classList.remove("open"); };
+    $("mt5ClearObjBtn").onclick = () => { state.drawings[keyOf(state.active)] = []; saveAll(); drawMt5Chart(); closeMt5Drawer(); };
+    $("mt5MeasureBtn").onclick = () => { mt5MeasureActive = !mt5MeasureActive; if (!mt5MeasureActive) { mt5MeasureStart = mt5MeasureEnd = null; $("mt5MeasureBadge").classList.remove("open"); } setMt5Tab("chart"); toast(mt5MeasureActive ? "Линейка включена" : "Линейка выключена"); };
+    $("mt5AlertBtn").onclick = () => { const p = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price; createAlertForCoin(state.active, p); setMt5Tab("chart"); };
+    $("mt5ChartCfgBtn").onclick = (e) => { const w = $("mt5RadialWheel"), rect = e.currentTarget.getBoundingClientRect(); w.style.left = `${Math.min(window.innerWidth - 115, Math.max(115, rect.left))}px`; w.style.top = `${Math.min(window.innerHeight - 130, Math.max(130, rect.bottom + 95))}px`; w.classList.toggle("open"); };
+    $("mt5WheelClose").onclick = () => { state.tool = "cursor"; $("mt5RadialWheel").classList.remove("open"); };
+    document.querySelectorAll("[data-mtool]").forEach(btn => btn.onclick = () => { state.tool = btn.dataset.mtool; $("mt5RadialWheel").classList.remove("open"); setMt5Tab("chart"); toast(`Инструмент: ${btn.textContent}`); });
+    const openMt5OrderSheet = () => { const p = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 1; $("mt5OrderTitle").textContent = `Сделка · ${state.active.sym}`; $("mt5TpInput").value = fmtPrice(p * 1.02); $("mt5SlInput").value = fmtPrice(p * 0.99); $("mt5OrderSheet").classList.add("open"); };
+    $("mt5TradeMenuBtn").onclick = openMt5OrderSheet; $("mt5OpenOrderSheetBtn").onclick = openMt5OrderSheet;
+    $("mt5CloseOrderSheetBtn").onclick = () => $("mt5OrderSheet").classList.remove("open");
     $("mt5PickLongBtn").onclick = () => { state.order.side = "LONG"; $("mt5PickLongBtn").classList.add("active"); $("mt5PickShortBtn").classList.remove("active"); };
     $("mt5PickShortBtn").onclick = () => { state.order.side = "SHORT"; $("mt5PickShortBtn").classList.add("active"); $("mt5PickLongBtn").classList.remove("active"); };
-    $("mt5SaveOrderBtn").onclick = () => {
-      const lev = Math.max(1, Number($("mt5LevInput").value || 10));
-      const margin = Math.max(1, Number($("mt5MarginInput").value || 300));
-      const tp = Number($("mt5TpInput").value || 0), sl = Number($("mt5SlInput").value || 0);
-      openTradeWithSide(state.order.side || "LONG", lev, margin, tp, sl);
-      $("mt5OrderSheet").classList.remove("open"); $("mt5DrawerBackdrop").classList.remove("open");
-      setMt5Tab("trade");
-    };
-    $("mt5WheelClose").onclick = () => $("mt5RadialWheel").classList.remove("open");
-    document.querySelectorAll("[data-mtool]").forEach(b => b.onclick = () => { state.tool = b.dataset.mtool; $("mt5RadialWheel").classList.remove("open"); toast(`Инструмент: ${b.textContent}`); });
+    $("mt5SaveOrderBtn").onclick = () => { openTradeWithSide(state.order.side || "LONG", Math.max(1, Number($("mt5LevInput").value || 10)), Math.max(1, Number($("mt5MarginInput").value || 300)), Number($("mt5TpInput").value || 0), Number($("mt5SlInput").value || 0)); $("mt5OrderSheet").classList.remove("open"); setMt5Tab("trade"); };
 
-    /* Desktop controls */
-    $("toggleFavBarBtn").onclick = () => { state.showFavToolbar = !state.showFavToolbar; saveAll(); renderToolsAndFavBar(); };
-    $("precisionSel").onchange = (e) => { state.precision = e.target.value; saveAll(); syncMode(); };
-    $("tfPencilBtn").onclick = () => { renderTfPicker(); const r = $("tfPencilBtn").getBoundingClientRect(); $("tfPickerPopover").style.left = `${Math.min(window.innerWidth - 252, r.left)}px`; $("tfPickerPopover").style.top = `${r.bottom + 6}px`; $("tfPickerPopover").classList.toggle("open"); };
-    $("closeTfPickerBtn").onclick = () => $("tfPickerPopover").classList.remove("open");
-    $("tfMoreSel").onchange = (e) => { if (e.target.value) setGlobalTf(e.target.value); };
+    document.querySelectorAll(".nav-btn[data-mode]").forEach(b => b.onclick = () => { state.mode = b.dataset.mode; saveAll(); syncMode(); if (state.mode === "grid") connectGridWsPoolDebounced(120); else connectExchangeWS(); });
     $("allExchangesBtn").onclick = () => setExchangeFilter("ALL");
     $("feedSourceSel").onchange = (e) => setExchangeFilter(e.target.value);
-    $("drExchange").onchange = (e) => setExchangeFilter(e.target.value);
     $("refreshCoinsBtn").onclick = () => fetchAllExchangeCoins(true);
-    $("reconnectWsBtn").onclick = () => connectExchangeWS();
-    $("drTabAll").onclick = () => { state.drawerTab = "all"; saveAll(); renderDrawer(); };
-    $("drTabFav").onclick = () => { state.drawerTab = "fav"; saveAll(); renderDrawer(); };
-    $("drFlagFilter").onchange = (e) => { state.drawerFlagFilter = e.target.value; saveAll(); renderDrawer(); };
-    $("marketSel").onchange = (e) => { state.marketFilter = e.target.value; $("drMarket").value = state.marketFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
-    $("quoteSel").onchange = (e) => { state.quoteFilter = e.target.value; $("drQuote").value = state.quoteFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
-    $("drMarket").onchange = (e) => { state.marketFilter = e.target.value; $("marketSel").value = state.marketFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
-    $("drQuote").onchange = (e) => { state.quoteFilter = e.target.value; $("quoteSel").value = state.quoteFilter; syncCoinSelect(); saveAll(); renderDrawer(); syncMode(); };
-    $("drAddBtn").onclick = () => addCustomCoin($("drAddEx").value, $("drAddMkt").value, $("drAddSym").value);
-    $("coinSel").onchange = (e) => { const list = filteredCoins(); state.active = (list.length ? list : coins)[Number(e.target.value)] || coins[0]; state.entryManual = false; syncObjToolbar(); drawMainChart(); connectExchangeWS(); };
-    document.querySelectorAll(".nav-btn[data-mode]").forEach(b => b.onclick = () => { state.mode = b.dataset.mode; syncMode(); });
+    $("reconnectWsBtn").onclick = () => { if (state.mode === "grid") connectGridWsPool(); else connectExchangeWS(); };
+    $("marketSel").onchange = (e) => { state.marketFilter = e.target.value; syncCoinSelect(); saveAll(); if (state.mode === "grid") renderGrid(); };
+    $("quoteSel").onchange = (e) => { state.quoteFilter = e.target.value; syncCoinSelect(); saveAll(); if (state.mode === "grid") renderGrid(); };
+    $("coinSel").onchange = (e) => { const list = filteredCoins(), src = list.length ? list : coins; state.active = src[Number(e.target.value)] || src[0]; state.entryManual = false; state.offsetBars = 0; state.pricePan = 0; state.autoPrice = true; syncMode(); connectExchangeWS(); };
+    $("tfMoreSel").onchange = (e) => { if (e.target.value) setGlobalTf(e.target.value); };
+    $("precisionSel").onchange = (e) => { state.precision = e.target.value; saveAll(); drawMainChart(); };
+    $("tfPencilBtn").onclick = (e) => { e.stopPropagation(); renderTfPicker(); $("tfPickerPopover").classList.toggle("open"); };
+    $("closeTfPickerBtn").onclick = () => $("tfPickerPopover").classList.remove("open");
+    $("toggleFavBarBtn").onclick = () => { state.showFavToolbar = !state.showFavToolbar; saveAll(); renderToolsAndFavBar(); };
     $("toggleMagnetBtn").onclick = () => { state.magnet = !state.magnet; $("cfgMagnet").checked = state.magnet; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); };
-    $("toggleSettingsBtn").onclick = () => { syncTvControls(); $("chartSettingsModal").classList.add("open"); };
-    document.querySelectorAll(".tv-tab").forEach(tab => tab.onclick = () => { document.querySelectorAll(".tv-tab").forEach(x => x.classList.toggle("active", x === tab)); $("tvTabCandles").classList.toggle("active", tab.dataset.tvtab === "candles"); $("tvTabIndicators").classList.toggle("active", tab.dataset.tvtab === "indicators"); $("tvTabCanvas").classList.toggle("active", tab.dataset.tvtab === "canvas"); });
-    $("chartStyleSel").onchange = (e) => { state.tv.chartType = e.target.value; $("tvChartType").value = e.target.value; saveAll(); syncMode(); };
-    $("tvChartType").onchange = (e) => { state.tv.chartType = e.target.value; $("chartStyleSel").value = e.target.value; saveAll(); syncMode(); };
-    [["tvUpBody","upBody"],["tvUpBorder","upBorder"],["tvUpWick","upWick"],["tvDownBody","downBody"],["tvDownBorder","downBorder"],["tvDownWick","downWick"],["tvLineColor","lineColor"],["tvEmaColor","emaColor"],["tvGridColor","gridColor"]].forEach(([id, key]) => { $(id).oninput = (e) => { state.tv[key] = e.target.value; saveAll(); syncMode(); }; });
-    $("tvEmaLen").oninput = (e) => { state.tv.emaLen = Math.max(2, Math.min(200, Number(e.target.value || 21))); saveAll(); syncMode(); };
-    $("cfgCountdown").onchange = (e) => { state.tv.countdown = e.target.checked; saveAll(); syncMode(); };
-    $("tvResetDefaults").onclick = () => { state.tv = { ...TV_DEFAULTS }; state.showEma = false; state.showVol = true; syncTvControls(); saveAll(); syncMode(); };
-    $("cfgVol").onchange = (e) => { state.showVol = e.target.checked; saveAll(); drawMainChart(); };
-    $("cfgEma").onchange = (e) => { state.showEma = e.target.checked; saveAll(); syncMode(); };
-    $("cfgGrid").onchange = (e) => { state.showGrid = e.target.checked; saveAll(); syncMode(); };
-    $("cfgMagnet").onchange = (e) => { state.magnet = e.target.checked; $("toggleMagnetBtn").classList.toggle("active", state.magnet); saveAll(); };
-    $("cfgAuto").onchange = (e) => { state.autoPrice = e.target.checked; if (state.autoPrice) state.pricePan = 0; drawMainChart(); };
     $("fitHistoryBtn").onclick = fitHistoryView;
-    $("cfgResetAll").onclick = () => { state.offsetBars = 0; state.barSpacing = 6; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true; state.slotViews = {}; saveAll(); syncMode(); };
-    $("resetViewBtn").onclick = () => $("cfgResetAll").click();
+    $("resetViewBtn").onclick = () => { state.autoPrice = true; state.offsetBars = 0; state.priceMul = 1; state.pricePan = 0; drawMainChart(); };
+    $("toggleSettingsBtn").onclick = () => { syncTvControls(); $("chartSettingsModal").classList.add("open"); };
+    $("toggleDrawerBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.toggle("open"); };
+    $("openCoinsBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.toggle("open"); };
+    $("openAlertsBtn").onclick = () => { renderAlerts(); $("alertsModal").classList.add("open"); };
+    $("openTradesBtn").onclick = () => { renderTrades(); $("tradesModal").classList.add("open"); };
     $("openObjectsBtn").onclick = () => { renderObjectsDrawer(); $("objectsDrawer").classList.toggle("open"); };
     $("closeObjectsBtn").onclick = () => $("objectsDrawer").classList.remove("open");
     $("clearAllObjBtn").onclick = () => { state.drawings[keyOf(state.active)] = []; state.selectedId = null; saveAll(); syncObjToolbar(); renderObjectsDrawer(); syncMode(); };
-    $("toggleDrawerBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.toggle("open"); };
-    $("openCoinsBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.add("open"); };
-    $("openAlertsBtn").onclick = () => { renderAlerts(); $("alertsModal").classList.add("open"); };
-    $("openTradesBtn").onclick = () => { renderTrades(); $("tradesModal").classList.add("open"); };
     $("openConstructorBtn").onclick = () => { $("gridCols").value = String(state.grid.cols); $("gridRows").value = String(state.grid.rows); $("constructorModal").classList.add("open"); };
-    $("applyGridBtn").onclick = () => { state.grid = { cols: Math.max(1, Math.min(6, Number($("gridCols").value))), rows: Math.max(1, Math.min(6, Number($("gridRows").value))) }; state.gridInitialized = true; state.gridSlots = state.gridSlots.slice(0, getGridCapacity()); $("constructorModal").classList.remove("open"); state.mode = "grid"; syncMode(); saveAll(); };
-    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
-    $("manualSaveBtn").onclick = () => showSaveOverlay(300);
+    $("applyGridBtn").onclick = () => { state.grid = { cols: Number($("gridCols").value), rows: Number($("gridRows").value) }; state.gridInitialized = true; saveAll(); $("constructorModal").classList.remove("open"); if (state.mode === "grid") renderGrid(); };
+    $("drTabAll").onclick = () => { state.drawerTab = "all"; renderDrawer(); };
+    $("drTabFav").onclick = () => { state.drawerTab = "fav"; renderDrawer(); };
+    ["drSearch","drExchange","drMarket","drQuote","drFlagFilter","drSort"].forEach(id => $(id).oninput = renderDrawer);
+    $("drAddBtn").onclick = () => { addCustomCoin($("drAddEx").value, $("drAddMkt").value, $("drAddSym").value); $("drAddSym").value = ""; };
+    $("drAddSym").onkeydown = (e) => { if (e.key === "Enter") $("drAddBtn").click(); };
+    $("manualSaveBtn").onclick = () => showSaveOverlay(320);
+    $("exportJsonBtn").onclick = () => { const blob = new Blob([JSON.stringify(getSnapshot(), null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `iscreen-backup-${Date.now()}.json`; a.click(); };
+    $("importJsonBtn").onclick = () => $("importJsonInput").click();
+    $("importJsonInput").onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { applySnapshot(JSON.parse(await f.text())); saveAll(); applyTheme(state.theme); syncTvControls(); syncCoinSelect(); renderTfFavBar(); renderAlerts(); renderTrades(); renderMt5All(); syncMode(); connectExchangeWS(); toast("Импортировано"); } catch { toast("Ошибка JSON"); } e.target.value = ""; };
+    $("shotBtn").onclick = () => { const url = buildPhotoImage(state.trades[0] || state.activePositions[0] || { pair: keyOf(state.active), entry: ensureSeries(state.active, state.tf).at(-1)?.c, exit: ensureSeries(state.active, state.tf).at(-1)?.c, side: state.order.side, lev: state.order.lev, margin: state.order.margin }, "SHOT"); const a = document.createElement("a"); a.href = url; a.download = `iscreen-${state.active.sym}.png`; a.click(); };
+    $("openDemoPhotoBtn").onclick = () => openPhoto(state.trades[0] || state.activePositions[0] || { pair: keyOf(state.active), entry: ensureSeries(state.active, state.tf).at(-1)?.c, exit: ensureSeries(state.active, state.tf).at(-1)?.c, side: state.order.side, lev: state.order.lev, margin: state.order.margin });
+    $("dlPhotoBtn").onclick = () => { const a = document.createElement("a"); a.href = $("photoCanvas").toDataURL("image/png"); a.download = `trade-card-${Date.now()}.png`; a.click(); };
     $("testSound").onclick = playSound1s;
-    $("dlPhotoBtn").onclick = () => { const a = document.createElement("a"); a.href = $("photoCanvas").toDataURL("image/png"); a.download = `${state.active.sym}_${state.tf}.png`; a.click(); };
-    $("shotBtn").onclick = () => openPhoto(state.trades[0] || null);
-    ["drSearch","drSort"].forEach(id => $(id).oninput = renderDrawer);
-    $("toggleReplayBtn").onclick = () => { state.replay.active = !state.replay.active; if (state.replay.active && state.replay.index == null) state.replay.index = Math.max(60, ensureSeries(state.active, state.tf).length - 40); $("replayBar").classList.toggle("open", state.replay.active); $("toggleReplayBtn").classList.toggle("active", state.replay.active); drawMainChart(); };
-    $("repPlay").onclick = () => { state.replay.playing = !state.replay.playing; $("repPlay").textContent = state.replay.playing ? "⏸ Пауза" : "▶ Старт"; };
-    $("repStep").onclick = () => { const full = ensureSeries(state.active, state.tf); state.replay.index = Math.min(full.length, (state.replay.index || 60) + 1); drawMainChart(); };
-    $("repBack").onclick = () => { state.replay.index = Math.max(40, (state.replay.index || 120) - 20); drawMainChart(); };
-    $("repSpeed").onchange = (e) => state.replay.speed = Number(e.target.value);
-
-    /* Плюсик оповещения: при наведении линия не пропадает */
-    $("plusAlertBtn").onmouseenter = () => { const p = Number($("plusAlertBtn").dataset.price || state.alertPreviewPrice || 0); if (p) { state.alertPreviewPrice = p; drawMainChart(); } };
-    $("plusAlertBtn").onmouseleave = () => { if (!$("alertConfig").classList.contains("open")) { state.alertPreviewPrice = null; drawMainChart(); } };
-    $("plusAlertBtn").onclick = () => { const p = Number($("plusAlertBtn").dataset.price || state.alertPreviewPrice || 0); state.alertPreviewPrice = p || null; $("acPrice").value = fmtPrice(p); $("alertConfig").classList.add("open"); drawMainChart(); };
-    $("acPrice").oninput = () => { state.alertPreviewPrice = Number($("acPrice").value) || state.alertPreviewPrice; drawMainChart(); };
-    $("acCancel").onclick = () => { state.alertPreviewPrice = null; $("alertConfig").classList.remove("open"); drawMainChart(); };
-    $("acCreate").onclick = () => { const price = Number($("acPrice").value); if (!price) return; const rep = $("acRepeat").value, c = state.active; state.alerts.unshift({ id: String(Date.now()), key: keyOf(c), price, lastPrice: c.price || price, dir: $("acDir").value, remaining: rep === "inf" ? Infinity : Number(rep), active: true }); state.alertPreviewPrice = null; $("alertConfig").classList.remove("open"); saveAll(); renderAlerts(); drawMainChart(); if (state.mode === "grid") renderGrid(); };
-
-    $("objDelete").onclick = () => { state.drawings[keyOf(state.active)] = getDraws().filter(o => o.id !== state.selectedId); state.selectedId = null; saveAll(); syncObjToolbar(); syncMode(); };
+    document.querySelectorAll(".tv-tab").forEach(b => b.onclick = () => { document.querySelectorAll(".tv-tab").forEach(x => x.classList.toggle("active", x === b)); document.querySelectorAll(".tv-sec").forEach(s => s.classList.toggle("active", s.id === "tvTab" + b.dataset.tvtab[0].toUpperCase() + b.dataset.tvtab.slice(1))); });
+    const bindTv = (id, fn) => $(id).oninput = (e) => { fn(e.target.value, e.target.checked); saveAll(); syncMode(); };
+    bindTv("chartStyleSel", v => state.tv.chartType = v); bindTv("tvChartType", v => state.tv.chartType = v);
+    bindTv("tvUpBody", v => state.tv.upBody = v); bindTv("tvUpBorder", v => state.tv.upBorder = v); bindTv("tvUpWick", v => state.tv.upWick = v);
+    bindTv("tvDownBody", v => state.tv.downBody = v); bindTv("tvDownBorder", v => state.tv.downBorder = v); bindTv("tvDownWick", v => state.tv.downWick = v);
+    bindTv("tvLineColor", v => state.tv.lineColor = v); bindTv("tvEmaLen", v => state.tv.emaLen = Math.max(2, Math.min(200, Number(v || 21)))); bindTv("tvEmaColor", v => state.tv.emaColor = v);
+    bindTv("tvGridColor", v => state.tv.gridColor = v); bindTv("cfgCountdown", (_, c) => state.tv.countdown = c);
+    bindTv("cfgVol", (_, c) => state.showVol = c); bindTv("cfgEma", (_, c) => state.showEma = c); bindTv("cfgGrid", (_, c) => state.showGrid = c);
+    bindTv("cfgMagnet", (_, c) => { state.magnet = c; $("toggleMagnetBtn").classList.toggle("active", c); }); bindTv("cfgAuto", (_, c) => state.autoPrice = c);
+    $("tvResetDefaults").onclick = () => { state.tv = { ...TV_DEFAULTS }; syncTvControls(); saveAll(); syncMode(); };
+    $("cfgResetAll").onclick = () => { state.barSpacing = 6; state.offsetBars = 0; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true; saveAll(); syncMode(); };
     $("objColor").oninput = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.color = e.target.value; saveAll(); syncMode(); } };
     $("objFill").oninput = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.fillColor = e.target.value; saveAll(); syncMode(); } };
     $("objStyle").onchange = (e) => { const o = getDraws().find(x => x.id === state.selectedId); if (o) { o.style = e.target.value; saveAll(); syncMode(); } };
-    window.onkeydown = (e) => { if (e.key === "Escape") { state.tool = "cursor"; state.selectedId = null; state.alertPreviewPrice = null; $("tfPickerPopover").classList.remove("open"); $("alertConfig").classList.remove("open"); syncToolButtons(); syncObjToolbar(); syncMode(); } if (e.key === "Delete" && state.selectedId) $("objDelete").click(); if (e.key.toLowerCase() === "r") $("cfgResetAll").click(); };
-    function renderAlerts() {
-      $("alertCount").textContent = String(state.alerts.filter(a => a.active).length);
-      $("alertsList").innerHTML = state.alerts.map(a => `<div class="alert-row ${a.active ? "" : "triggered"}"><div style="cursor:pointer" data-go-alert="${a.id}"><div class="mono"><strong>${a.key}</strong> · <strong>${fmtPrice(a.price)}</strong></div></div><div style="display:flex;gap:6px"><button data-go-alert="${a.id}">График</button><button data-da="${a.id}" class="danger">✕</button></div></div>`).join("") || `<div style="color:var(--muted)">Нет оповещений</div>`;
-      document.querySelectorAll("[data-go-alert]").forEach(el => el.onclick = () => { const al = state.alerts.find(x => x.id === el.dataset.goAlert); if (!al) return; $("alertsModal").classList.remove("open"); openPairOnChart(al.key, al.price); });
-      document.querySelectorAll("[data-da]").forEach(b => b.onclick = (e) => { e.stopPropagation(); state.alerts = state.alerts.filter(x => x.id !== b.dataset.da); saveAll(); renderAlerts(); drawMainChart(); });
-    }
-    $("clearAllAlertsBtn").onclick = () => { state.alerts = []; saveAll(); renderAlerts(); drawMainChart(); };
-    function renderTrades() {
-      $("tradeCount").textContent = String(state.trades.length + state.activePositions.length);
-      const makeTechHtml = (coin) => `<div class="mono" style="font-size:10px;line-height:1.35"><div>Vol: <strong>${fmtCompactVol(coin.vol)}</strong> · 24h: <strong class="${coin.chg>=0?"up":"down"}">${coin.chg>=0?"+":""}${Number(coin.chg||0).toFixed(1)}%</strong></div><div>VolR: <strong>${Number(coin.volRatio||4.54).toFixed(2)}%</strong> · NATR: <strong>${Number(coin.natr||6.083).toFixed(3)}%</strong></div><div>Trades: <strong>${fmtCompactTrades(coin.trades)}</strong> · Corr: <strong>${Number(coin.corr??-20.1).toFixed(1)}%</strong></div></div>`;
-      const openRows = state.activePositions.map(t => { const coin = coins.find(c => keyOf(c) === t.pair) || state.active, lastP = ensureSeries(coin, state.tf).at(-1)?.c || t.entry, calc = calcTradePnl(t.entry, lastP, t.side, t.margin || state.order.margin || 300, t.lev || state.order.lev || 10), cls = calc.pnlUsd >= 0 ? "up" : "down"; return `<tr><td>—</td><td class="mono">${t.time}</td><td class="mono"><strong>${baseCoinName(t.sym)}</strong> · ${t.side}</td><td class="mono">${t.lev||10}x / ${t.margin||300}$</td><td>${makeTechHtml(coin)}</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${fmtPrice(lastP)}</td><td class="mono ${cls}">${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%</td><td class="mono ${cls}">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$</td><td>OPEN</td></tr>`; });
-      const doneRows = state.trades.map((t, i) => { const coin = coins.find(c => keyOf(c) === t.pair) || state.active, calc = calcTradePnl(t.entry, t.exit ?? t.entry, t.side, t.margin || state.order.margin || 300, t.lev || state.order.lev || 10), cls = calc.pnlUsd >= 0 ? "up" : "down", src = buildPhotoImage(t, t.reason || ""); return `<tr><td><img class="shot-thumb" data-tidx="${i}" src="${src}" /></td><td class="mono">${t.time}</td><td class="mono"><strong>${baseCoinName(t.sym)}</strong> · ${t.side}</td><td class="mono">${t.lev||10}x / ${t.margin||300}$</td><td>${makeTechHtml(coin)}</td><td class="mono">${fmtPrice(t.entry)}</td><td class="mono">${fmtPrice(t.exit ?? t.tp ?? t.entry)}</td><td class="mono ${cls}">${calc.movePct>=0?"+":""}${calc.movePct.toFixed(2)}%</td><td class="mono ${cls}">${calc.pnlUsd>=0?"+":""}${calc.pnlUsd.toFixed(2)}$</td><td>${t.reason || "DONE"}</td></tr>`; });
-      $("tradesTbody").innerHTML = [...openRows, ...doneRows].join("") || `<tr><td colspan="10" style="color:var(--muted)">Сделок пока нет</td></tr>`;
-      document.querySelectorAll("[data-tidx]").forEach(img => img.onclick = () => openPhoto(state.trades[Number(img.dataset.tidx)]));
-    }
-    function makeDraggable(el, handle, storageKey) {
-      let drag = null;
-      const saved = (() => { try { return JSON.parse(localStorage.getItem(storageKey) || "null"); } catch { return null; } })();
-      if (saved && typeof saved.x === "number" && typeof saved.y === "number") el.style.transform = `translate3d(${saved.x}px, ${saved.y}px, 0)`;
-      handle.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button,input,select")) return;
-        const m = /translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(el.style.transform || "");
-        const bx = m ? parseFloat(m[1]) : 0, by = m ? parseFloat(m[2]) : 0;
-        drag = { sx: e.clientX, sy: e.clientY, bx, by, x: bx, y: by };
-        try { handle.setPointerCapture(e.pointerId); } catch {}
-      });
-      handle.addEventListener("pointermove", (e) => { if (!drag) return; drag.x = drag.bx + (e.clientX - drag.sx); drag.y = drag.by + (e.clientY - drag.sy); el.style.transform = `translate3d(${drag.x}px, ${drag.y}px, 0)`; });
-      const end = (e) => { if (!drag) return; try { handle.releasePointerCapture(e.pointerId); } catch {} safeSetItem(storageKey, JSON.stringify({ x: drag.x, y: drag.y })); drag = null; };
-      handle.addEventListener("pointerup", end); handle.addEventListener("pointercancel", end);
-    }
-
-    (async () => {
-      await DB.open();
-      populateThemeSelects(); renderLandingBars(); loadAll();
-      $("landingSkipChk").checked = Boolean(state.skipLanding);
-      if (state.skipLanding) $("landingPage").classList.remove("open");
-      applyTheme(state.theme); syncTvControls(); renderToolsAndFavBar(); syncCoinSelect(); renderTfFavBar(); renderAlerts(); renderTrades();
-      makeDraggable($("tradeWindow"), $("twDragHandle"), "tifiscreener_tw_pos_v1");
-      makeDraggable($("favToolbar"), $("favGrip"), "tifiscreener_fav_pos_v1");
-      makeDraggable($("objToolbar"), $("objToolbar"), "tifiscreener_obj_pos_v1");
-      syncMode();
-      setMt5Tab("quotes");
-      connectExchangeWS();
-      fetchAllExchangeCoins(false);
-    })();
-
+    $("objDelete").onclick = () => { state.drawings[keyOf(state.active)] = getDraws().filter(x => x.id !== state.selectedId); state.selectedId = null; saveAll(); syncObjToolbar(); syncMode(); };
+    $("toggleReplayBtn").onclick = () => { state.replay.active = !state.replay.active; const arr = ensureSeries(state.active, state.tf); state.replay.index = state.replay.active ? Math.max(20, arr.length - 40) : null; state.replay.playing = false; $("replayBar").classList.toggle("open", state.replay.active); drawMainChart(); };
+    $("repStep").onclick = () => { const arr = ensureSeries(state.active, state.tf); state.replay.index = Math.min(arr.length, (state.replay.index || 20) + 1); drawMainChart(); };
+    $("repBack").onclick = () => { state.replay.index = Math.max(20, (state.replay.index || 60) - 20); drawMainChart(); };
+    $("repPlay").onclick = () => { state.replay.playing = !state.replay.playing; $("repPlay").textContent = state.replay.playing ? "❚❚ Пауза" : "▶ Старт"; };
+    $("repSpeed").onchange = (e) => state.replay.speed = Number(e.target.value || 1);
     setInterval(() => {
-      if (state.replay.active && state.replay.playing) {
-        const full = ensureSeries(state.active, state.tf);
-        state.replay.index = (state.replay.index || 60) + state.replay.speed;
-        if (state.replay.index >= full.length) { state.replay.index = full.length; state.replay.playing = false; $("repPlay").textContent = "▶ Старт"; }
-        drawMainChart();
-      }
+      if (state.replay.active && state.replay.playing) { const arr = ensureSeries(state.active, state.tf); if ((state.replay.index || 20) < arr.length) { state.replay.index += state.replay.speed; drawMainChart(); } else { state.replay.playing = false; $("repPlay").textContent = "▶ Старт"; } }
       if (isMobile() && state.mobileTab === "chart") drawMt5Chart();
       else if (state.mode === "chart") drawMainChart();
-      if ($("tradesModal").classList.contains("open") && state.activePositions.length) renderTrades();
-      if (state.mode === "grid" && Math.floor(Date.now() / 1000) % 30 === 0) { if (!gridWsPool.some(w => w.readyState === WebSocket.OPEN)) syncGridFeeds(); }
+      else if (state.mode === "grid") { gridCardEntries.forEach(e => e.dirty = true); scheduleGridDraw(); }
     }, 1000);
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") { document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open")); $("alertConfig").classList.remove("open"); $("tfPickerPopover").classList.remove("open"); $("mt5RadialWheel").classList.remove("open"); state.draft = null; state.drag = null; } if ((e.key === "Delete" || e.key === "Backspace") && state.selectedId && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { state.drawings[keyOf(state.active)] = getDraws().filter(x => x.id !== state.selectedId); state.selectedId = null; saveAll(); syncObjToolbar(); syncMode(); } });
     window.addEventListener("resize", () => { renderToolsAndFavBar(); syncMode(); });
+
+    (async function boot() {
+      await DB.open(); populateThemeSelects(); loadAll();
+      $("marketSel").value = state.marketFilter; $("quoteSel").value = state.quoteFilter; $("landingSkipChk").checked = state.skipLanding;
+      $("feedSourceSel").value = state.feedSource; $("drExchange").value = state.feedSource; $("mt5ExSel").value = state.feedSource;
+      $("allExchangesBtn").classList.toggle("active", state.feedSource === "ALL");
+      syncTvControls(); syncCoinSelect(); renderTfFavBar(); renderLandingBars(); renderAlerts(); renderTrades(); renderMt5All();
+      if (isMobile() || state.skipLanding) { $("landingPage").classList.remove("open"); applyTheme(state.theme); connectExchangeWS(); }
+      else { $("landingPage").classList.add("open"); document.documentElement.setAttribute("data-theme", state.theme); $("landingThemeSel").value = state.theme; }
+      fetchAllExchangeCoins(false);
+    })();
   </script>
 </body>
 </html>
