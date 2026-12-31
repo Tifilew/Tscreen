@@ -148,6 +148,10 @@
 
     .stage { flex: 1; position: relative; min-width: 0; display: flex; flex-direction: column; }
     .ohlc-strip { position: absolute; left: 10px; top: 8px; z-index: 12; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 4px; padding: 4px 9px; font-size: 11px; max-width: calc(100% - 110px); pointer-events: none; }
+    .chart-coin-badge { position: absolute; right: 86px; top: 8px; z-index: 14; display: inline-flex; align-items: center; gap: 6px; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px 4px 10px; font-size: 13px; font-weight: 800; color: #ffffff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); letter-spacing: 0.3px; }
+    .copy-sym-btn { height: 22px; min-width: 24px; padding: 0 6px; font-size: 11px; border-radius: 4px; background: var(--btn-active-bg); color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border: none; }
+    .copy-sym-btn:hover { background: var(--btn-hover-bg); }
+    .mt5-coin-badge { position: absolute; right: 64px; top: 8px; z-index: 8; display: inline-flex; align-items: center; gap: 5px; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 5px 3px 8px; font-size: 12px; font-weight: 800; color: #ffffff; }
     .metrics-box { position: absolute; left: 10px; top: 40px; z-index: 11; pointer-events: none; font-size: 11px; line-height: 1.48; background: var(--overlay-bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; min-width: 196px; }
     .metrics-title { font-weight: 700; color: #ffffff; margin-bottom: 4px; font-size: 11px; }
     .metrics-row { display: flex; justify-content: space-between; gap: 10px; }
@@ -457,6 +461,10 @@
 
       <div class="stage">
         <div id="ohlcStrip" class="ohlc-strip mono"></div>
+        <div id="chartCoinBadge" class="chart-coin-badge mono">
+          <span id="chartCoinName">SOLUSDT</span>
+          <button id="copyCoinSymBtn" class="copy-sym-btn" title="Копировать название монеты">📋</button>
+        </div>
         <div id="metricsBox" class="metrics-box mono"></div>
         <div id="centerPnlBadge" class="center-pnl-badge mono"></div>
 
@@ -616,6 +624,10 @@
         <div class="mt5-tf-strip" id="mt5TfStrip"></div>
         <div class="mt5-chart-wrap">
           <div id="mt5HudBadge" class="mt5-hud-badge mono"></div>
+          <div id="mt5CoinBadge" class="mt5-coin-badge mono">
+            <span id="mt5CoinName">SOLUSDT</span>
+            <button id="mt5CopyCoinBtn" class="copy-sym-btn" title="Копировать название монеты">📋</button>
+          </div>
           <div id="mt5MeasureBadge" class="mt5-measure-badge mono"></div>
           <canvas id="mt5ChartCanvas"></canvas>
         </div>
@@ -1472,20 +1484,33 @@
     }
 
     function drawPriceRibbonBadge(ctx, vt, price, up, timerStr) {
-      const ly = Math.max(16, Math.min(vt.plotH - 16, vt.yOf(price)));
+      const hasTimer = Boolean(timerStr);
+      const boxH = hasTimer ? 34 : 20;
+      const halfH = boxH / 2;
+      const ly = Math.max(halfH + 2, Math.min(vt.plotH - halfH - 2, vt.yOf(price)));
       const bg = up ? (state.tv.upBody || "#26a69a") : (state.tv.downBody || "#ef5350");
       ctx.save();
       ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = bg;
-      ctx.fillRect(vt.plotW, ly - 15, vt.axisW, 30);
+      ctx.fillRect(vt.plotW, ly - halfH, vt.axisW, boxH);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(vt.plotW + 0.5, ly - halfH + 0.5, vt.axisW - 1, boxH - 1);
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 10px monospace";
-      ctx.fillText(fmtPrice(price), vt.plotW + 4, ly - 2);
-      if (timerStr) {
-        ctx.font = "10px monospace";
-        ctx.fillText(timerStr, vt.plotW + 4, ly + 11);
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
+      const cx = vt.plotW + vt.axisW / 2;
+      if (hasTimer) {
+        ctx.font = "bold 10.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.fillText(fmtPrice(price), cx, ly - 7);
+        ctx.font = "600 10px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.fillText(timerStr, cx, ly + 8);
+      } else {
+        ctx.font = "bold 10.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.fillText(fmtPrice(price), cx, ly);
       }
       ctx.restore();
     }
@@ -1529,6 +1554,8 @@
         ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(vt.plotW, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, vt.plotH); ctx.stroke(); ctx.setLineDash([]);
         drawAxisTag(ctx, vt.plotW, vt.axisW, cy, fmtPrice(vt.pOf(cy)), cssVar("--panel-2"), "#ffffff"); ctx.restore();
       }
+      const coinNameEl = $("chartCoinName");
+      if (coinNameEl) coinNameEl.textContent = state.active.sym;
       const last = vt.arr.at(-1);
       const timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
       if (last) {
@@ -2060,6 +2087,8 @@
       }
       ctx.fillStyle = cssVar("--panel"); ctx.fillRect(vt.plotW, 0, vt.axisW, vt.plotH);
       drawTimeAxis30m(ctx, vt, r.width);
+      const mt5NameEl = $("mt5CoinName");
+      if (mt5NameEl) mt5NameEl.textContent = state.active.sym;
       const last = vt.arr.at(-1), timerStr = state.tv.countdown ? getCandleCountdown(state.tf) : "";
       if (last) {
         drawPriceRibbonBadge(ctx, vt, last.c, last.c >= last.o, timerStr);
@@ -2727,6 +2756,28 @@
       $("openCoinsBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.toggle("open"); }; $("toggleDrawerBtn").onclick = () => { renderDrawer(); $("coinsDrawer").classList.toggle("open"); };
       $("openAlertsBtn").onclick = () => { renderAlerts(); $("alertsModal").classList.add("open"); };
       $("openTradesBtn").onclick = () => { renderTrades(); $("tradesModal").classList.add("open"); };
+      const copySym = (sym) => {
+        const text = String(sym || "");
+        if (!text) return;
+        const done = () => toast(`Скопировано: ${text}`);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); } catch {}
+            ta.remove(); done();
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch {}
+          ta.remove(); done();
+        }
+      };
+      if ($("copyCoinSymBtn")) $("copyCoinSymBtn").onclick = (e) => { e.stopPropagation(); copySym(state.active.sym); };
+      if ($("mt5CopyCoinBtn")) $("mt5CopyCoinBtn").onclick = (e) => { e.stopPropagation(); copySym(state.active.sym); };
       $("openObjectsBtn").onclick = () => { renderObjectsDrawer(); $("objectsDrawer").classList.toggle("open"); }; $("closeObjectsBtn").onclick = () => $("objectsDrawer").classList.remove("open");
       $("clearAllObjBtn").onclick = () => { state.drawings[keyOf(state.active)] = []; state.selectedId = null; saveAll(); renderObjectsDrawer(); syncMode(); };
       $("openConstructorBtn").onclick = () => $("constructorModal").classList.add("open");
