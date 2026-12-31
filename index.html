@@ -985,57 +985,52 @@
       return `0:${String(rem).padStart(2, "0")}`;
     }
 
-    /* ===== ПЛАВНЫЙ ЗУМ БЕЗ СКАЧКОВ ===== */
+    /* ===== СВОБОДНЫЙ ЗУМ БЕЗ ДЁРГАНЬЯ (КАК В TRADINGVIEW) ===== */
     const smoothTargets = new WeakMap();
     let zoomRaf = 0;
     function requestZoom(view, targetSpacing, targetOffset, drawFn, arrLen, anchorBarIdx = null, anchorX = null, plotW = null) {
-      let t = smoothTargets.get(view);
-      if (!t) { t = { barSpacing: view.barSpacing ?? 6, offsetBars: view.offsetBars ?? 0, drawFn, arrLen, anchorBarIdx, anchorX, plotW }; smoothTargets.set(view, t); }
-      t.barSpacing = Math.max(0.25, Math.min(48, targetSpacing));
-      t.offsetBars = Math.max(-Math.max(240, arrLen * 1.5), Math.min(Math.max(200, arrLen - 5), targetOffset));
-      t.drawFn = drawFn; t.arrLen = arrLen;
-      if (anchorBarIdx !== null) { t.anchorBarIdx = anchorBarIdx; t.anchorX = anchorX; t.plotW = plotW; }
-      if (!zoomRaf) zoomRaf = requestAnimationFrame(stepSmoothZoom);
+      view.barSpacing = Math.max(0.25, Math.min(48, targetSpacing));
+      if (anchorBarIdx !== null && anchorX !== null && plotW != null) {
+        const rightAnchorX = plotW - view.barSpacing * 2;
+        const newAnchorBar = anchorBarIdx + (rightAnchorX - anchorX) / view.barSpacing;
+        view.offsetBars = (arrLen - 1) - newAnchorBar;
+      } else {
+        view.offsetBars = targetOffset;
+      }
+      clampView(view, arrLen);
+      smoothTargets.delete(view);
+      if (!zoomRaf) {
+        zoomRaf = requestAnimationFrame(() => {
+          zoomRaf = 0;
+          drawFn();
+        });
+      }
     }
     function stepSmoothZoom() {
       zoomRaf = 0;
-      let anyActive = false;
-      const views = [state, ...Object.values(state.slotViews)];
-      for (const v of views) {
-        const t = smoothTargets.get(v);
-        if (!t) continue;
-        const dSp = t.barSpacing - (v.barSpacing ?? 6);
-        if (Math.abs(dSp) > 0.008) {
-          v.barSpacing = (v.barSpacing ?? 6) + dSp * 0.28;
-          anyActive = true;
-          if (t.anchorBarIdx !== null && t.plotW != null) {
-            const rightAnchorX = t.plotW - v.barSpacing * 2;
-            const newAnchorBar = t.anchorBarIdx + (rightAnchorX - t.anchorX) / v.barSpacing;
-            v.offsetBars = (t.arrLen - 1) - newAnchorBar;
-          }
-        } else { v.barSpacing = t.barSpacing; smoothTargets.delete(v); }
-        clampView(v, t.arrLen);
-        t.drawFn();
-      }
-      if (anyActive) zoomRaf = requestAnimationFrame(stepSmoothZoom);
     }
     function applyWheelZoom(e, view, arrLen, plotW, drawFn, isMain) {
       e.preventDefault();
-      const rect = e.currentTarget.getBoundingClientRect(), mx = e.clientX - rect.left;
-      const clampedDelta = Math.max(-120, Math.min(120, e.deltaY));
-      const factor = Math.exp((clampedDelta / 120) * 0.14);
+      const rect = e.currentTarget.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const clampedDelta = Math.max(-160, Math.min(160, e.deltaY));
+      const factor = Math.exp((clampedDelta / 160) * 0.12);
       if (e.shiftKey || mx > plotW) {
         if (isMain) state.autoPrice = false;
         view.priceMul = Math.max(0.05, Math.min(20, (view.priceMul || 1) * factor));
-        drawFn(); return;
+        drawFn();
+        return;
       }
       if (e.altKey) {
-        view.offsetBars = (view.offsetBars || 0) + (clampedDelta / 120) * 35;
-        clampView(view, arrLen); drawFn(); return;
+        view.offsetBars = (view.offsetBars || 0) + (clampedDelta / 160) * 30;
+        clampView(view, arrLen);
+        drawFn();
+        return;
       }
-      const curSpacing = view.barSpacing ?? 6, curTarget = smoothTargets.get(view);
-      const nextSpacing = Math.max(0.25, Math.min(48, (curTarget ? curTarget.barSpacing : curSpacing) / factor));
-      const rightAnchorX = plotW - curSpacing * 2, anchorBar = (arrLen - 1) - (view.offsetBars || 0);
+      const curSpacing = view.barSpacing ?? 6;
+      const nextSpacing = Math.max(0.25, Math.min(48, curSpacing / factor));
+      const rightAnchorX = plotW - curSpacing * 2;
+      const anchorBar = (arrLen - 1) - (view.offsetBars || 0);
       const idxAtMouse = anchorBar - (rightAnchorX - mx) / curSpacing;
       requestZoom(view, nextSpacing, view.offsetBars || 0, drawFn, arrLen, idxAtMouse, mx, plotW);
     }
@@ -1272,8 +1267,8 @@
 
     function clampView(view, arrLen) {
       view.barSpacing = Math.max(0.25, Math.min(48, view.barSpacing ?? 6));
-      const maxBack = Math.max(200, arrLen - 5);
-      const maxRightSpace = 1e9;
+      const maxBack = Math.max(500, arrLen * 2);
+      const maxRightSpace = Math.max(500, arrLen * 2);
       view.offsetBars = Math.max(-maxRightSpace, Math.min(maxBack, view.offsetBars ?? 0));
       view.priceMul = Math.max(0.05, Math.min(20, view.priceMul ?? 1));
       view.pricePan = Math.max(-1e12, Math.min(1e12, view.pricePan ?? 0));
