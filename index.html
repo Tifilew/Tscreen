@@ -794,6 +794,20 @@
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px"><button id="dlPhotoBtn" class="primary">Скачать PNG</button></div>
     </div>
   </div>
+    <div id="confirmTradeModal" class="modal-bg">
+    <div class="modal-box" style="width:min(380px, 100%)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>Подтверждение сделки</strong>
+        <button data-close="confirmTradeModal">✕</button>
+      </div>
+      <div style="font-size:13px;margin-bottom:12px;color:var(--muted)">Вы уверены, что хотите открыть сделку?</div>
+      <div id="confirmTradeInfo" class="mono" style="background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.7;margin-bottom:14px"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="confirmTradeCancel">Отмена</button>
+        <button id="confirmTradeOk" class="primary">Подтвердить</button>
+      </div>
+    </div>
+  </div>
   <div id="toasts"></div>
 
   <script>
@@ -1567,14 +1581,35 @@
         $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()}</strong> <span style="color:var(--muted)">Загрузка...</span>`;
       }
       const c = state.active;
+      const btcCoin = coins.find(x => x.sym === "BTCUSDT" || x.sym === "BTC-USDT-SWAP");
+      const btcArr = btcCoin ? ensureSeries(btcCoin, state.tf) : [];
+      if (btcArr.length > 20 && vt.arr.length > 20 && c !== btcCoin) {
+        const n = Math.min(60, btcArr.length - 1, vt.arr.length - 1);
+        const rA = [], rB = [];
+        for (let i = 1; i <= n; i++) {
+          const a0 = vt.arr[vt.arr.length - 1 - i].c, a1 = vt.arr[vt.arr.length - i].c;
+          const b0 = btcArr[btcArr.length - 1 - i].c, b1 = btcArr[btcArr.length - i].c;
+          if (a0 && b0) { rA.push((a1 - a0) / a0); rB.push((b1 - b0) / b0); }
+        }
+        if (rA.length > 5) {
+          const mA = rA.reduce((s, v) => s + v, 0) / rA.length;
+          const mB = rB.reduce((s, v) => s + v, 0) / rB.length;
+          let num = 0, dA = 0, dB = 0;
+          for (let i = 0; i < rA.length; i++) {
+            const da = rA[i] - mA, db = rB[i] - mB;
+            num += da * db; dA += da * da; dB += db * db;
+          }
+          c.corr = (dA && dB) ? (num / Math.sqrt(dA * dB)) * 100 : 0;
+        }
+      } else if (c === btcCoin) { c.corr = 100; }
       $("metricsBox").innerHTML = `
         <div class="metrics-title">Тех. данные о монете</div>
         <div class="metrics-row"><span>Объём (24h):</span><strong class="mono">${fmtCompactVol(c.vol)}</strong></div>
         <div class="metrics-row"><span>Изм. цены (24h):</span><strong class="mono ${c.chg >= 0 ? "up" : "down"}">${c.chg >= 0 ? "+" : ""}${Number(c.chg || 0).toFixed(2)}%</strong></div>
-        <div class="metrics-row"><span>Волатильность:</span><strong class="mono">${Number(c.volRatio || 4.54).toFixed(2)}%</strong></div>
-        <div class="metrics-row"><span>NATR:</span><strong class="mono">${Number(c.natr || 6.083).toFixed(3)}%</strong></div>
-        <div class="metrics-row"><span>Сделки (24h):</span><strong class="mono">${fmtCompactTrades(c.trades)}</strong></div>
-        <div class="metrics-row"><span>Корреляция:</span><strong class="mono ${Number(c.corr ?? -20.1) >= 0 ? "up" : "down"}">${Number(c.corr ?? -20.1).toFixed(2)}%</strong></div>
+        <div class="metrics-row"><span>Волатильность:</span><strong class="mono">${Number(c.volRatio || 0).toFixed(2)}%</strong></div>
+        <div class="metrics-row"><span>NATR:</span><strong class="mono">${Number(c.natr || 0).toFixed(3)}%</strong></div>
+        <div class="metrics-row"><span>Сделки (24h):</span><strong class="mono">${c.trades ? fmtCompactTrades(c.trades) : "—"}</strong></div>
+        <div class="metrics-row"><span>Корреляция:</span><strong class="mono ${Number(c.corr || 0) >= 0 ? "up" : "down"}">${c.corr != null ? Number(c.corr).toFixed(2) + "%" : "—"}</strong></div>
       `;
       const openPos = state.activePositions.find(p => p.pair === keyOf(c)), badge = $("centerPnlBadge");
       if (openPos && last) {
@@ -1908,7 +1943,7 @@
       if (!tf) return;
       state.tf = tf;
       Object.keys(state.slotTfs).forEach(k => { state.slotTfs[k] = tf; });
-      state.offsetBars = 0; state.barSpacing = 6; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true;
+      state.offsetBars = -28; state.barSpacing = 4.8; state.priceMul = 1; state.pricePan = 0; state.autoPrice = true;
       state.slotViews = {};
       renderTfFavBar(); renderMt5TfStrip(); saveAll(); syncMode(); connectExchangeWS();
     }
@@ -2134,9 +2169,9 @@
           ]);
           const [lin, spot] = await Promise.all([linRes.json(), spotRes.json()]);
           const lt = linTick ? await linTick.json().catch(() => null) : null, st = spotTick ? await spotTick.json().catch(() => null) : null;
-          for (const t of (lt?.result?.list || [])) tickers.set(`BYBIT:FUT:${t.symbol}`, { price: +t.lastPrice || 1, chg: (+t.price24hPcnt || 0) * 100, vol: +t.turnover24h || 0 });
+          for (const t of (lt?.result?.list || [])) tickers.set(`BYBIT:FUT:${t.symbol}`, { price: +t.lastPrice || 1, chg: (+t.price24hPcnt || 0) * 100, vol: +t.turnover24h || 0, trades: +(t.volume24h || 0) });
           for (const t of (st?.result?.list || [])) tickers.set(`BYBIT:SPOT:${t.symbol}`, { price: +t.lastPrice || 1, chg: (+t.price24hPcnt || 0) * 100, vol: +t.turnover24h || 0 });
-          for (const it of (lin?.result?.list || [])) { if (it.status !== "Trading") continue; const tk = tickers.get(`BYBIT:FUT:${it.symbol}`); results.push({ ex: "BYBIT", mkt: "FUT", quote: it.quoteCoin || detectQuote(it.symbol), sym: it.symbol, price: tk?.price ?? 1, chg: tk?.chg ?? 0, vol: tk?.vol ?? 0, trades: 0, volRatio: 2.5, natr: 3.1, corr: 0 }); }
+          for (const it of (lin?.result?.list || [])) { if (it.status !== "Trading") continue; const tk = tickers.get(`BYBIT:FUT:${it.symbol}`); results.push({ ex: "BYBIT", mkt: "FUT", quote: it.quoteCoin || detectQuote(it.symbol), sym: it.symbol, price: tk?.price ?? 1, chg: tk?.chg ?? 0, vol: tk?.vol ?? 0, trades: tk?.trades ?? 0, volRatio: Math.abs(tk?.chg ?? 0), natr: Math.abs(tk?.chg ?? 0) * 0.6, corr: 0 }); }
           for (const it of (spot?.result?.list || [])) { if (it.status !== "Trading") continue; const tk = tickers.get(`BYBIT:SPOT:${it.symbol}`); results.push({ ex: "BYBIT", mkt: "SPOT", quote: it.quoteCoin || detectQuote(it.symbol), sym: it.symbol, price: tk?.price ?? 1, chg: tk?.chg ?? 0, vol: tk?.vol ?? 0, trades: 0, volRatio: 2.1, natr: 2.4, corr: 0 }); }
         })().catch(() => {}),
         (async () => {
@@ -2169,19 +2204,145 @@
       const coin = coins.find(c => keyOf(c) === tr?.pair) || state.active;
       const arr = ensureSeries(coin, state.tf), lastBar = arr.at(-1) || { c: coin.price || 100 };
       const entry = Number(tr?.entry ?? lastBar.c), exit = Number(tr?.exit ?? tr?.tp ?? lastBar.c);
+      const tp = Number(tr?.tp || 0), sl = Number(tr?.sl || 0);
       const side = tr?.side || state.order.side || "LONG", lev = Number(tr?.lev || state.order.lev || 10), margin = Number(tr?.margin || state.order.margin || 300);
       const calc = calcTradePnl(entry, exit, side, margin, lev);
+
       const cv = $("photoCanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
-      ctx.fillStyle = cssVar("--photo-bg"); ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = cssVar("--photo-bg");
+      ctx.fillRect(0, 0, W, H);
+
       const pnlColor = calc.pnlUsd >= 0 ? "#26a69a" : "#ef5350";
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px monospace"; ctx.fillText(`${baseCoinName(coin.sym)} ${tr?.tf || state.tf}`, W * 0.5 - 175, 46);
-      ctx.fillStyle = pnlColor; ctx.font = "bold 26px monospace"; ctx.fillText(`${calc.movePct >= 0 ? "+" : ""}${calc.movePct.toFixed(2)}%`, W * 0.5 + 15, 46); ctx.fillText(`${calc.pnlUsd >= 0 ? "+" : ""}${calc.pnlUsd.toFixed(2)}$`, W * 0.5 + 145, 46);
-      const plotX = 324, plotY = 76, plotW = W - 430, plotH = H - 150, slice = arr.slice(-65), minP = Math.min(...slice.map(x => x.l)), maxP = Math.max(...slice.map(x => x.h)) || 1;
-      const yOf = (p) => plotY + plotH - ((p - minP) / (maxP - minP || 1)) * (plotH - 20) - 10;
-      ctx.strokeStyle = "#2b3242"; ctx.strokeRect(plotX, plotY, plotW, plotH);
-      const bw = Math.max(3, (plotW / slice.length) * 0.65);
-      slice.forEach((b, i) => { const x = plotX + (i + 0.5) * (plotW / slice.length), up = b.c >= b.o; ctx.strokeStyle = up ? "#26a69a" : "#ef5350"; ctx.fillStyle = up ? "#26a69a" : "#ef5350"; ctx.beginPath(); ctx.moveTo(x, yOf(b.h)); ctx.lineTo(x, yOf(b.l)); ctx.stroke(); ctx.fillRect(x - bw * 0.5, Math.min(yOf(b.o), yOf(b.c)), bw, Math.max(2, Math.abs(yOf(b.c) - yOf(b.o)))); });
-      ctx.fillStyle = "#e5e7eb"; ctx.font = "14px monospace"; ctx.fillText(`${coin.sym} · ${side} · ${lev}x · Margin ${margin}$ · Entry ${fmtPrice(entry)} · Exit ${fmtPrice(exit)}${reason ? " · " + reason : ""}`, 24, H - 22);
+
+      // Top header: pair, +/% move, PnL $
+      const headerText = `${baseCoinName(coin.sym)} ${tr?.tf || state.tf}   `;
+      const pctText = `${calc.movePct >= 0 ? "+" : ""}${calc.movePct.toFixed(2)}%   `;
+      const usdText = `${calc.pnlUsd >= 0 ? "+" : ""}${calc.pnlUsd.toFixed(2)}$`;
+      ctx.font = "bold 24px monospace";
+      const fullW = ctx.measureText(headerText + pctText + usdText).width;
+      let hx = (W - fullW) / 2;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(headerText, hx, 44); hx += ctx.measureText(headerText).width;
+      ctx.fillStyle = pnlColor;
+      ctx.fillText(pctText, hx, 44); hx += ctx.measureText(pctText).width;
+      ctx.fillText(usdText, hx, 44);
+
+      // Zoomed-out chart with free space on the right
+      const plotX = 56, plotY = 72, plotW = W - 112, plotH = H - 134;
+      const chartAreaW = plotW * 0.78;
+      const slice = arr.slice(-220);
+      const pricesForRange = [...slice.map(x => x.l), ...slice.map(x => x.h), entry, exit];
+      if (tp > 0) pricesForRange.push(tp);
+      if (sl > 0) pricesForRange.push(sl);
+      const rawMin = Math.min(...pricesForRange.filter(Number.isFinite));
+      const rawMax = Math.max(...pricesForRange.filter(Number.isFinite)) || 1;
+      const pad = Math.max((rawMax - rawMin) * 0.14, rawMax * 0.002);
+      const minP = rawMin - pad, maxP = rawMax + pad;
+      const yOf = (p) => plotY + plotH - ((p - minP) / (maxP - minP || 1)) * (plotH - 18) - 9;
+
+      ctx.strokeStyle = "#2b3242";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(plotX, plotY, plotW, plotH);
+
+      // Subtle TP & SL dashed lines with small almost-transparent English labels above
+      const drawTpSlLine = (price, label, col) => {
+        if (!Number.isFinite(price) || price <= 0) return;
+        const y = yOf(price);
+        if (y < plotY || y > plotY + plotH) return;
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(plotX, y);
+        ctx.lineTo(plotX + plotW, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = "11px monospace";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+        ctx.textAlign = "left";
+        ctx.fillText(`${label} ${fmtPrice(price)}`, plotX + 8, y - 4);
+        ctx.restore();
+      };
+      drawTpSlLine(tp, "TP", "rgba(38, 166, 154, 0.35)");
+      drawTpSlLine(sl, "SL", "rgba(239, 83, 80, 0.35)");
+
+      if (slice.length > 0) {
+        const stepX = chartAreaW / slice.length;
+        const bw = Math.max(1.4, stepX * 0.62);
+        slice.forEach((b, i) => {
+          const x = plotX + (i + 0.5) * stepX;
+          const up = b.c >= b.o;
+          const col = up ? "#26a69a" : "#ef5350";
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(x, yOf(b.h));
+          ctx.lineTo(x, yOf(b.l));
+          ctx.stroke();
+          const yO = yOf(b.o), yC = yOf(b.c);
+          ctx.fillRect(x - bw * 0.5, Math.min(yO, yC), bw, Math.max(1.4, Math.abs(yC - yO)));
+        });
+
+        // Entry = green triangle, Exit = red triangle
+        const entryIdx = Math.max(0, Math.floor(slice.length * 0.52));
+        const exitIdx = Math.max(0, slice.length - 6);
+        const entryX = plotX + (entryIdx + 0.5) * stepX;
+        const exitX = plotX + (exitIdx + 0.5) * stepX;
+        const entryY = yOf(entry);
+        const exitY = yOf(exit);
+
+        const drawTriangle = (x, y, label, color, pointUp) => {
+          ctx.save();
+          ctx.fillStyle = color;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          if (pointUp) {
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - 8, y + 14);
+            ctx.lineTo(x + 8, y + 14);
+          } else {
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - 8, y - 14);
+            ctx.lineTo(x + 8, y - 14);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.font = "bold 11px monospace";
+          ctx.fillStyle = color;
+          ctx.textAlign = "center";
+          ctx.fillText(label, x, pointUp ? y + 27 : y - 19);
+          ctx.restore();
+        };
+
+        drawTriangle(entryX, entryY, `ENTRY ${fmtPrice(entry)}`, "#22c55e", true);
+        drawTriangle(exitX, exitY, `EXIT ${fmtPrice(exit)}`, "#ef4444", false);
+      }
+
+      // Coin info on photo: 24h volume & 24h % change
+      const chg24 = Number(coin.chg || 0);
+      const vol24 = fmtCompactVol(coin.vol || 0);
+      ctx.save();
+      ctx.fillStyle = "rgba(10, 12, 18, 0.85)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.fillRect(plotX + 12, plotY + 12, 240, 52);
+      ctx.strokeRect(plotX + 12, plotY + 12, 240, 52);
+      ctx.font = "12px monospace";
+      ctx.fillStyle = "#e5e7eb";
+      ctx.textAlign = "left";
+      ctx.fillText(`Vol 24h: ${vol24}`, plotX + 22, plotY + 33);
+      ctx.fillStyle = chg24 >= 0 ? "#26a69a" : "#ef5350";
+      ctx.fillText(`24h Change: ${chg24 >= 0 ? "+" : ""}${chg24.toFixed(2)}%`, plotX + 22, plotY + 53);
+      ctx.restore();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#e5e7eb";
+      ctx.font = "14px monospace";
+      ctx.fillText(`${coin.sym} · ${side} · ${lev}x · Margin ${margin}$ · Entry ${fmtPrice(entry)} · Exit ${fmtPrice(exit)}${reason ? " · " + reason : ""}`, 56, H - 22);
       return cv.toDataURL("image/png");
     }
     function openPhoto(tr) { buildPhotoImage(tr, tr?.reason || ""); $("photoModal").classList.add("open"); }
@@ -2505,10 +2666,7 @@
     }
     function renderTrades() {
       $("tradeCount").textContent = String(state.trades.length + state.activePositions.length);
-      const rows = [
-        ...state.activePositions.map((p, i) => ({ ...p, _openIdx: i, _isOpen: true })),
-        ...state.trades.map((t, i) => ({ ...t, _histIdx: i, _isOpen: false }))
-      ];
+      const rows = state.trades.map((t, i) => ({ ...t, _histIdx: i, _isOpen: false }));
       $("tradesTbody").innerHTML = rows.map((t, i) => {
         const coin = coins.find(c => keyOf(c) === t.pair) || state.active, lastP = ensureSeries(coin, state.tf).at(-1)?.c || t.entry;
         const exitP = t._isOpen ? lastP : (t.exit ?? t.tp ?? t.entry), calc = calcTradePnl(t.entry, exitP, t.side, t.margin || state.order.margin || 300, t.lev || state.order.lev || 10);
@@ -2535,6 +2693,24 @@
       else { const idx = Math.max(0, ensureSeries(state.active, state.tf).length - 1); draws.push({ id: `line_${role}_${Date.now()}`, type: "hline", role, i1: idx, p1: p, i2: idx + 1, p2: p, color: col, style: "dashed" }); }
       syncTradeLinesToInputs(); saveAll(); syncMode();
     }
+    let pendingOrderSide = null;
+    function requestOpenOrder(side) {
+      const c = state.active;
+      const lastBar = ensureSeries(c, state.tf).at(-1);
+      const entry = Number($("twEntry").value) || lastBar?.c || c.price || 100;
+      const lev = state.order.inf ? 100 : Number(state.order.lev || 10);
+      const margin = Math.max(1, Number($("twMargin").value || state.order.margin || 300));
+      pendingOrderSide = side;
+      const sideCol = side === "LONG" ? "var(--up)" : "var(--down)";
+      $("confirmTradeInfo").innerHTML =
+        `<div>Пара: <strong>${c.sym}</strong></div>` +
+        `<div>Направление: <strong style="color:${sideCol}">${side}</strong></div>` +
+        `<div>Сумма (маржа): <strong>${margin}$</strong></div>` +
+        `<div>Плечо: <strong>${state.order.inf ? "∞" : lev + "x"}</strong></div>` +
+        `<div>Цена входа: <strong>${fmtPrice(entry)}</strong></div>`;
+      $("confirmTradeModal").classList.add("open");
+    }
+
     function openOrder(side) {
       const c = state.active, k = keyOf(c), lastBar = ensureSeries(c, state.tf).at(-1), entry = Number($("twEntry").value) || lastBar?.c || c.price || 100;
       const lev = state.order.inf ? 100 : Number(state.order.lev || 10), margin = Math.max(1, Number($("twMargin").value || state.order.margin || 300));
@@ -2545,8 +2721,6 @@
       const pos = { id: String(Date.now()), pair: k, sym: c.sym, tf: state.tf, side, lev, margin, entry, tp, sl, time: getMskTimeStr() };
       state.activePositions = state.activePositions.filter(p => p.pair !== k); state.activePositions.unshift(pos);
       setTpSlLine("ENTRY", entry); setTpSlLine("TP", tp); setTpSlLine("SL", sl);
-      const shot = buildPhotoImage({ ...pos, exit: tp, reason: "OPEN" }, "OPEN");
-      state.trades.unshift({ ...pos, exit: tp, reason: "OPEN", shot });
       saveAll(); renderTrades(); renderMt5All(); toast(`${side} ${c.sym} @ ${fmtPrice(entry)}`, () => $("tradesModal").classList.add("open"), "trade-hit");
     }
 
@@ -2664,7 +2838,7 @@
       cv.addEventListener("dblclick", (e) => {
         const r = cv.getBoundingClientRect(), vt = getTransformFor(state.active, r.width, r.height, state, state.tf);
         if ((e.clientX - r.left) > vt.plotW) {
-          state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; state.offsetBars = 0; state.barSpacing = 6;
+          state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; state.offsetBars = -28; state.barSpacing = 4.8;
           drawMainChart(); loadRestHistory(state.active, state.tf, drawMainChart);
         }
       });
@@ -2700,7 +2874,7 @@
         state.order.lev = Math.max(1, Number($("mt5LevInput").value || 10)); state.order.margin = Math.max(1, Number($("mt5MarginInput").value || 300));
         $("twLevInput").value = String(state.order.lev); $("twLevRange").value = String(state.order.lev); $("twMargin").value = String(state.order.margin);
         $("twTp").value = $("mt5TpInput").value; $("twSl").value = $("mt5SlInput").value;
-        openOrder(state.order.side || "LONG"); closeDrawer(); setMt5Tab("trade");
+        closeDrawer(); setMt5Tab("trade"); requestOpenOrder(state.order.side || "LONG");
       };
       $("mt5WheelClose").onclick = () => $("mt5RadialWheel").classList.remove("open");
       document.querySelectorAll("[data-mtool]").forEach(btn => btn.onclick = () => { state.tool = btn.dataset.mtool; $("mt5RadialWheel").classList.remove("open"); toast(`Инструмент: ${btn.textContent}`); });
@@ -2800,7 +2974,7 @@
       $("toggleMagnetBtn").onclick = () => { state.magnet = !state.magnet; $("cfgMagnet").checked = state.magnet; saveAll(); renderToolsAndFavBar(); };
       $("toggleReplayBtn").onclick = () => { state.replay.active = !state.replay.active; state.replay.playing = false; if (state.replay.active) state.replay.index = Math.max(20, ensureSeries(state.active, state.tf).length - 60); $("replayBar").classList.toggle("open", state.replay.active); drawMainChart(); };
       $("fitHistoryBtn").onclick = fitHistoryView;
-      $("resetViewBtn").onclick = () => { state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; state.offsetBars = 0; state.barSpacing = 6; drawMainChart(); };
+      $("resetViewBtn").onclick = () => { state.autoPrice = true; state.priceMul = 1; state.pricePan = 0; state.offsetBars = -28; state.barSpacing = 4.8; drawMainChart(); };
       $("toggleSettingsBtn").onclick = () => { syncTvControls(); $("chartSettingsModal").classList.add("open"); };
       $("enterTradeBtn").onclick = () => { const tw = $("tradeWindow"), open = !tw.classList.contains("open"); tw.classList.toggle("open", open); if (open) { const c = state.active, lastP = ensureSeries(c, state.tf).at(-1)?.c || c.price || 100; if (!state.entryManual) $("twEntry").value = fmtPrice(lastP); $("twLevInput").value = String(state.order.lev || 10); $("twLevRange").value = String(state.order.lev || 10); $("twMargin").value = String(state.order.margin || 300); $("twTp").value = fmtPrice(lastP * 1.03); $("twSl").value = fmtPrice(lastP * 0.985); updateOrderCalc(); } };
       $("twCloseBtn").onclick = () => $("tradeWindow").classList.remove("open"); $("twCollapseBtn").onclick = () => $("tradeWindow").classList.toggle("collapsed");
@@ -2813,7 +2987,13 @@
       $("twSetTpBtn").onclick = () => setTpSlLine("TP", $("twTp").value); $("twSetSlBtn").onclick = () => setTpSlLine("SL", $("twSl").value);
       $("twPlaceTpSlBtn").onclick = () => { setTpSlLine("TP", $("twTp").value); setTpSlLine("SL", $("twSl").value); };
       $("twSaveLinesBtn").onclick = () => { setTpSlLine("TP", $("twTp").value); setTpSlLine("SL", $("twSl").value); toast("TP/SL сохранены"); };
-      $("twBuyLongBtn").onclick = () => openOrder("LONG"); $("twSellShortBtn").onclick = () => openOrder("SHORT");
+      $("twBuyLongBtn").onclick = () => requestOpenOrder("LONG");
+      $("twSellShortBtn").onclick = () => requestOpenOrder("SHORT");
+      $("confirmTradeCancel").onclick = () => { pendingOrderSide = null; $("confirmTradeModal").classList.remove("open"); };
+      $("confirmTradeOk").onclick = () => {
+        $("confirmTradeModal").classList.remove("open");
+        if (pendingOrderSide) { const s = pendingOrderSide; pendingOrderSide = null; openOrder(s); }
+      };
       $("twCheckNowBtn").onclick = () => { const pos = state.activePositions.find(p => p.pair === keyOf(state.active)); if (!pos) return toast("Нет открытой позиции"); const move = Math.max(0.2, Number($("twMovePct").value || 2)), lastP = ensureSeries(state.active, state.tf).at(-1)?.c || pos.entry, exitP = pos.side === "LONG" ? lastP * (1 + move / 100) : lastP * (1 - move / 100); state.trades.unshift({ ...pos, exit: exitP, reason: `MOVE ${move}%`, time: getMskTimeStr() }); state.activePositions = state.activePositions.filter(p => p !== pos); saveAll(); renderTrades(); renderMt5All(); syncMode(); };
       $("shotBtn").onclick = () => { const lastP = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 100; openPhoto({ pair: keyOf(state.active), sym: state.active.sym, tf: state.tf, side: state.order.side, lev: state.order.lev, margin: state.order.margin, entry: lastP, exit: lastP * 1.01, reason: "SHOT" }); };
       $("dlPhotoBtn").onclick = () => { const a = document.createElement("a"); a.href = $("photoCanvas").toDataURL("image/png"); a.download = `trade-${state.active.sym}-${Date.now()}.png`; a.click(); };
