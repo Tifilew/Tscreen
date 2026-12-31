@@ -513,7 +513,7 @@
 
         <div id="tradeWindow">
           <div id="twDragHandle" class="tw-head">
-            <span id="twTitle" class="mono">Трейдинг · RIVERUSDT</span>
+            <span id="twTitle" class="mono">Трейдинг · BTCUSDT</span>
             <div style="display:flex;gap:6px"><button id="twCollapseBtn" style="width:24px;height:24px;padding:0">—</button><button id="twCloseBtn" style="width:24px;height:24px;padding:0">✕</button></div>
           </div>
           <div class="tw-body">
@@ -528,7 +528,7 @@
               <button class="tw-otab" data-otype="TRAILING">Лимитный со следованием</button>
             </div>
             <div class="tw-field"><label>Стоим.</label><input id="twMargin" type="number" step="any" value="300" /><span class="unit">USDT</span></div>
-            <div class="tw-meta-line"><span>Количество</span><span id="twQtyLabel" class="mono">-- / --RIVER</span></div>
+            <div class="tw-meta-line"><span>Количество</span><span id="twQtyLabel" class="mono">-- / --BTC</span></div>
             <div class="tw-field"><label>Цена</label><input id="twEntry" type="number" step="any" value="0" /><span id="twPriceUnit" class="unit">USDT</span></div>
             <div class="tw-meta-line"><span>Цена</span><span id="twLivePrice" class="mono">-- / --USDT</span></div>
             <div class="tw-tpsl-bar">
@@ -589,7 +589,7 @@
         <div style="padding:8px 10px;border-bottom:1px solid var(--border);display:flex;gap:6px">
           <select id="drAddEx" style="height:26px;padding:0 6px"><option value="BYBIT">BYBIT</option><option value="OKX">OKX</option></select>
           <select id="drAddMkt" style="height:26px;padding:0 6px"><option value="FUT">FUT</option><option value="SPOT">SPOT</option></select>
-          <input id="drAddSym" type="text" placeholder="RIVERUSDT" style="flex:1;min-width:70px;height:26px" />
+          <input id="drAddSym" type="text" placeholder="BTCUSDT" style="flex:1;min-width:70px;height:26px" />
           <button id="drAddBtn" class="primary" style="height:26px;padding:0 9px">+</button>
         </div>
         <div id="drList" style="overflow:auto;flex:1"></div>
@@ -813,10 +813,10 @@
     ];
     const MOBILE_TFS = ["1m", "5m", "15m", "1h", "4h", "1d"];
     const DEFAULT_COINS = [
-      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "SOLUSDT", price: 142.4, chg: -14.2, vol: 2.4e9, trades: 4.1e6, volRatio: 3.8, natr: 4.9, corr: 74 },
-      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "RIVERUSDT", price: 6.25, chg: 23.24, vol: 6.18e8, trades: 7.5e6, volRatio: 4.54, natr: 6.083, corr: -20.1 },
-      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "BTCUSDT", price: 47424, chg: -2.91, vol: 8.8e9, trades: 4.2e6, volRatio: 2.18, natr: 1.42, corr: 100 },
-      { ex: "OKX", mkt: "FUT", quote: "USDT", sym: "BTC-USDT-SWAP", price: 47438, chg: -2.85, vol: 5.4e9, trades: 3.1e6, volRatio: 2.05, natr: 1.39, corr: 99 }
+      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "BTCUSDT", price: 0, chg: 0, vol: 0, trades: 0, volRatio: 0, natr: 0, corr: 100 },
+      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "ETHUSDT", price: 0, chg: 0, vol: 0, trades: 0, volRatio: 0, natr: 0, corr: 0 },
+      { ex: "BYBIT", mkt: "FUT", quote: "USDT", sym: "SOLUSDT", price: 0, chg: 0, vol: 0, trades: 0, volRatio: 0, natr: 0, corr: 0 },
+      { ex: "OKX", mkt: "FUT", quote: "USDT", sym: "BTC-USDT-SWAP", price: 0, chg: 0, vol: 0, trades: 0, volRatio: 0, natr: 0, corr: 100 }
     ];
     const TOOLS = [
       { id: "cursor", label: "Курсор", t: "Перекрестие", svg: '<circle cx="12" cy="12" r="2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>', sep: true },
@@ -1485,31 +1485,30 @@
 
     function drawPriceRibbonBadge(ctx, vt, price, up, timerStr) {
       const hasTimer = Boolean(timerStr);
-      const boxH = hasTimer ? 34 : 20;
-      const halfH = boxH / 2;
-      const ly = Math.max(halfH + 2, Math.min(vt.plotH - halfH - 2, vt.yOf(price)));
-      const bg = up ? (state.tv.upBody || "#26a69a") : (state.tv.downBody || "#ef5350");
+      const ly = Math.max(18, Math.min(vt.plotH - 18, vt.yOf(price)));
+      const col = up ? (state.tv.upBody || "#26a69a") : (state.tv.downBody || "#ef5350");
       ctx.save();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(vt.plotW, ly); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = bg;
-      ctx.fillRect(vt.plotW, ly - halfH, vt.axisW, boxH);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
       ctx.lineWidth = 1;
-      ctx.strokeRect(vt.plotW + 0.5, ly - halfH + 0.5, vt.axisW - 1, boxH - 1);
-      ctx.fillStyle = "#ffffff";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(0, ly);
+      ctx.lineTo(vt.plotW, ly);
+      ctx.stroke();
+      ctx.setLineDash([]);
       ctx.textBaseline = "middle";
       ctx.textAlign = "center";
       const cx = vt.plotW + vt.axisW / 2;
       if (hasTimer) {
-        ctx.font = "bold 10.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.font = "bold 11px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.fillStyle = col;
         ctx.fillText(fmtPrice(price), cx, ly - 7);
-        ctx.font = "600 10px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.font = "bold 10.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.fillStyle = "#ffffff";
         ctx.fillText(timerStr, cx, ly + 8);
       } else {
-        ctx.font = "bold 10.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.font = "bold 11px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        ctx.fillStyle = col;
         ctx.fillText(fmtPrice(price), cx, ly);
       }
       ctx.restore();
@@ -1561,7 +1560,7 @@
       if (last) {
         const up = last.c >= last.o;
         drawPriceRibbonBadge(ctx, vt, last.c, up, timerStr);
-        $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()} (${vt.sliceLen}/${vt.arr.length} баров)</strong> <span class="${up ? "up" : "down"}">O ${fmtPrice(last.o)} H ${fmtPrice(last.h)} L ${fmtPrice(last.l)} C ${fmtPrice(last.c)}</span>`;
+        $("ohlcStrip").innerHTML = `<strong>${state.active.ex}·${state.active.sym}·${state.tf.toUpperCase()} </strong> <span class="${up ? "up" : "down"}">O ${fmtPrice(last.o)} H ${fmtPrice(last.h)} L ${fmtPrice(last.l)} C ${fmtPrice(last.c)}</span>`;
         if ($("tradeWindow").classList.contains("open")) { if (!state.entryManual) $("twEntry").value = fmtPrice(last.c); updateOrderCalc(); }
       } else {
         drawPriceRibbonBadge(ctx, vt, state.active.price || 0, true, timerStr);
@@ -2156,8 +2155,8 @@
       ]);
       if (!results.length) return;
       const merged = new Map();
-      coins.filter(c => c.custom).forEach(c => merged.set(keyOf(c), c));
-      results.forEach(c => { if (!merged.has(keyOf(c))) merged.set(keyOf(c), c); });
+      results.forEach(c => { merged.set(keyOf(c), c); });
+      coins.filter(c => c.custom).forEach(c => { if (!merged.has(keyOf(c))) merged.set(keyOf(c), c); });
       coins = Array.from(merged.values());
       const freshActive = coins.find(c => keyOf(c) === keyOf(state.active));
       if (freshActive) state.active = freshActive;
