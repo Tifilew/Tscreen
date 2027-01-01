@@ -808,6 +808,19 @@
       </div>
     </div>
   </div>
+    <div id="confirmTpSlModal" class="modal-bg">
+    <div class="modal-box" style="width:min(380px, 100%)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>Сохранить изменения?</strong>
+        <button id="confirmTpSlClose">✕</button>
+      </div>
+      <div id="confirmTpSlInfo" class="mono" style="background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.7;margin-bottom:14px"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="confirmTpSlCancel">Отмена</button>
+        <button id="confirmTpSlOk" class="primary">Сохранить</button>
+      </div>
+    </div>
+  </div>
   <div id="toasts"></div>
 
   <script>
@@ -1849,7 +1862,7 @@
           gm.querySelectorAll(".grid-card").forEach((el, idx) => el.classList.toggle("selected", idx === i));
           const hitTpSl = getDraws(c).find(d => (d.role === "TP" || d.role === "SL" || d.role === "ENTRY") && Math.abs(vt.yOf(d.p1) - y) <= 8);
           if (hitTpSl && x <= vt.plotW + vt.axisW) {
-            cardDrag = { kind: "tpsl", id: hitTpSl.id, x, y, ptrId: e.pointerId };
+            cardDrag = { kind: "tpsl", id: hitTpSl.id, x, y, origP1: hitTpSl.p1, ptrId: e.pointerId };
             cv.classList.add("grabbing"); try { cv.setPointerCapture(e.pointerId); } catch {}
             return;
           }
@@ -1953,7 +1966,14 @@
               gToolsBar.querySelectorAll("[data-gt]").forEach(b => b.classList.toggle("active", b.dataset.gt === "magnet" ? state.magnet : b.dataset.gt === state.tool));
             }
             if (cardDrag.kind === "alert") { saveAll(); renderAlerts(); }
-            if (cardDrag.kind === "tpsl") { syncTradeLinesToInputs(); saveAll(); }
+            if (cardDrag.kind === "tpsl") {
+              const movedObj = getDraws(c).find(o => o.id === cardDrag.id);
+              if (movedObj && (movedObj.role === "TP" || movedObj.role === "SL") && Math.abs(movedObj.p1 - cardDrag.origP1) > 1e-12) {
+                openConfirmTpSl(c, movedObj, cardDrag.origP1, movedObj.p1);
+              } else {
+                syncTradeLinesToInputs(); saveAll();
+              }
+            }
             try { cv.releasePointerCapture(e.pointerId); } catch {}
             cardDrag = null;
           }
@@ -3124,6 +3144,54 @@
         state.activePositions.splice(idx, 1); saveAll(); renderTrades(); renderMt5All(); syncMode();
       });
     }
+    let pendingTpSlMove = null;
+    function ensureDefaultTpSl(coin = state.active) {
+      if (!coin) return;
+      const draws = getDraws(coin);
+      const arr = ensureSeries(coin, state.tf);
+      const lastP = Number(arr.at(-1)?.c || coin.price || 0);
+      if (!Number.isFinite(lastP) || lastP <= 0) return;
+      const pos = state.activePositions.find(p => p.pair === keyOf(coin));
+      const baseP = Number(pos?.entry || lastP);
+      const isShort = pos?.side === "SHORT";
+      let changed = false;
+      if (!draws.find(d => d.role === "TP")) {
+        const tpP = Number(pos?.tp) > 0 ? Number(pos.tp) : (isShort ? baseP * 0.97 : baseP * 1.03);
+        const idx = Math.max(0, arr.length - 1);
+        draws.push({ id: `line_TP_${Date.now()}_${Math.random().toString(36).slice(2,6)}`, type: "hline", role: "TP", i1: idx, p1: tpP, i2: idx + 1, p2: tpP, color: "#26a69a", style: "dashed" });
+        changed = true;
+      }
+      if (!draws.find(d => d.role === "SL")) {
+        const slP = Number(pos?.sl) > 0 ? Number(pos.sl) : (isShort ? baseP * 1.015 : baseP * 0.985);
+        const idx = Math.max(0, arr.length - 1);
+        draws.push({ id: `line_SL_${Date.now()}_${Math.random().toString(36).slice(2,6)}`, type: "hline", role: "SL", i1: idx, p1: slP, i2: idx + 1, p2: slP, color: "#ef5350", style: "dashed" });
+        changed = true;
+      }
+      if (changed && coin === state.active) {
+        syncTradeLinesToInputs();
+        saveAll();
+      }
+    }
+    function openConfirmTpSl(coin, obj, oldPrice, newPrice) {
+      const draws = getDraws(coin);
+      const pos = state.activePositions.find(p => p.pair === keyOf(coin));
+      const entryLine = draws.find(d => d.role === "ENTRY");
+      const lastP = Number(ensureSeries(coin, state.tf).at(-1)?.c || coin.price || oldPrice || newPrice || 1);
+      const refPrice = Number(pos?.entry || entryLine?.p1 || lastP || 1);
+      const rawPct = ((newPrice - refPrice) / refPrice) * 100;
+      const signedPct = (pos?.side === "SHORT" ? -rawPct : rawPct);
+      const pctStr = `${signedPct >= 0 ? "+" : ""}${signedPct.toFixed(2)}%`;
+      const roleLabel = obj.role === "TP" ? "Take Profit (TP)" : obj.role === "SL" ? "Stop Loss (SL)" : obj.role;
+      const roleColor = obj.role === "TP" ? "var(--up)" : obj.role === "SL" ? "var(--down)" : "var(--text)";
+      const pctColor = signedPct >= 0 ? "var(--up)" : "var(--down)";
+      pendingTpSlMove = { coin, obj, oldPrice, newPrice };
+      $("confirmTpSlInfo").innerHTML =
+        `<div>Пара: <strong>${coin.sym}</strong></div>` +
+        `<div>Линия: <strong style="color:${roleColor}">${roleLabel}</strong></div>` +
+        `<div>Было: <strong>${fmtPrice(oldPrice)}</strong> → Стало: <strong>${fmtPrice(newPrice)}</strong></div>` +
+        `<div>Отклонение: <strong style="color:${pctColor}">${pctStr}</strong></div>`;
+      $("confirmTpSlModal").classList.add("open");
+    }
     function setTpSlLine(role, price) {
       const draws = getDraws(), p = Number(price || ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 100);
       const col = role === "TP" ? "#26a69a" : role === "SL" ? "#ef5350" : "#38bdf8";
@@ -3204,7 +3272,7 @@
         const hitAlert = state.alerts.filter(a => a.active && a.key === keyOf(state.active)).find(a => Math.abs(vt.yOf(a.price) - y) <= 8);
         if (hitAlert && x <= vt.plotW + vt.axisW) { state.drag = { kind: "alert", id: hitAlert.id, x, y, ptrId: e.pointerId }; cv.classList.add("grabbing"); cv.setPointerCapture(e.pointerId); return; }
         const draws = getDraws();
-        for (let i = draws.length - 1; i >= 0; i--) { const o = draws[i], mode = hitTestObject(o, x, y, vt); if (mode) { state.selectedId = o.id; syncObjToolbar(); const idxs = syncObjectBarIndices(vt.arr, o); state.drag = { kind: "obj", mode, id: o.id, x, y, i1: idxs.i1, p1: o.p1, i2: idxs.i2, p2: o.p2, ptrId: e.pointerId }; cv.classList.add("grabbing"); cv.setPointerCapture(e.pointerId); drawMainChart(); return; } }
+        for (let i = draws.length - 1; i >= 0; i--) { const o = draws[i], mode = hitTestObject(o, x, y, vt); if (mode) { state.selectedId = o.id; syncObjToolbar(); const idxs = syncObjectBarIndices(vt.arr, o); state.drag = { kind: "obj", mode, id: o.id, x, y, i1: idxs.i1, p1: o.p1, i2: idxs.i2, p2: o.p2, origP1: o.p1, ptrId: e.pointerId }; cv.classList.add("grabbing"); cv.setPointerCapture(e.pointerId); drawMainChart(); return; } }
         if (state.tool !== "cursor" && y <= vt.plotH) {
           const sp = snapPoint(state.active, vt.idxOf(x), vt.pOf(y), state.tf);
           if (state.tool === "hline") { const o = { id: `h_${Date.now()}`, type: "hline", i1: sp.i, p1: sp.p, t1: sp.t, i2: sp.i + 1, p2: sp.p, t2: sp.t, color: "#ffffff", style: "solid", createdAt: Date.now() }; draws.push(o); state.selectedId = o.id; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll(); drawMainChart(); return; }
@@ -3266,7 +3334,15 @@
             getDraws().push(dr); state.selectedId = dr.id; state.draft = null; state.tool = "cursor"; syncToolButtons(); syncObjToolbar(); saveAll();
           }
           if (state.drag.kind === "shiftMeasure") state.shiftMeasure = null;
-          if (state.drag.kind === "alert" || state.drag.kind === "obj") saveAll();
+          if (state.drag.kind === "obj") {
+            const movedObj = getDraws().find(o => o.id === state.drag.id);
+            if (movedObj && (movedObj.role === "TP" || movedObj.role === "SL") && Math.abs(movedObj.p1 - state.drag.origP1) > 1e-12) {
+              openConfirmTpSl(state.active, movedObj, state.drag.origP1, movedObj.p1);
+            } else {
+              saveAll();
+            }
+          }
+          if (state.drag.kind === "alert") saveAll();
           try { cv.releasePointerCapture(e.pointerId); } catch {} state.drag = null;
         }
         cv.classList.remove("grabbing"); drawMainChart();
@@ -3432,6 +3508,28 @@
       $("confirmTradeOk").onclick = () => {
         $("confirmTradeModal").classList.remove("open");
         if (pendingOrderSide) { const s = pendingOrderSide; pendingOrderSide = null; openOrder(s); }
+      };
+      const cancelTpSlMove = () => {
+        $("confirmTpSlModal").classList.remove("open");
+        if (pendingTpSlMove) {
+          pendingTpSlMove.obj.p1 = pendingTpSlMove.oldPrice;
+          pendingTpSlMove.obj.p2 = pendingTpSlMove.oldPrice;
+          syncTradeLinesToInputs();
+          pendingTpSlMove = null;
+          syncMode();
+        }
+      };
+      $("confirmTpSlCancel").onclick = cancelTpSlMove;
+      $("confirmTpSlClose").onclick = cancelTpSlMove;
+      $("confirmTpSlOk").onclick = () => {
+        $("confirmTpSlModal").classList.remove("open");
+        if (pendingTpSlMove) {
+          syncTradeLinesToInputs();
+          saveAll();
+          toast(`${pendingTpSlMove.obj.role} сохранён: ${fmtPrice(pendingTpSlMove.newPrice)}`);
+          pendingTpSlMove = null;
+          syncMode();
+        }
       };
       $("twCheckNowBtn").onclick = () => { const pos = state.activePositions.find(p => p.pair === keyOf(state.active)); if (!pos) return toast("Нет открытой позиции"); const move = Math.max(0.2, Number($("twMovePct").value || 2)), lastP = ensureSeries(state.active, state.tf).at(-1)?.c || pos.entry, exitP = pos.side === "LONG" ? lastP * (1 + move / 100) : lastP * (1 - move / 100); state.trades.unshift({ ...pos, exit: exitP, reason: `MOVE ${move}%`, time: getMskTimeStr() }); state.activePositions = state.activePositions.filter(p => p !== pos); saveAll(); renderTrades(); renderMt5All(); syncMode(); };
       $("shotBtn").onclick = () => { const lastP = ensureSeries(state.active, state.tf).at(-1)?.c || state.active.price || 100; openPhoto({ pair: keyOf(state.active), sym: state.active.sym, tf: state.tf, side: state.order.side, lev: state.order.lev, margin: state.order.margin, entry: lastP, exit: lastP * 1.01, reason: "SHOT" }); };
