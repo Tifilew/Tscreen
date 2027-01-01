@@ -1118,6 +1118,7 @@
     function renderLandingBars() { const h = [36, 48, 42, 60, 74, 65, 88, 70, 58, 82, 96, 84, 72, 92, 110, 102]; $("lpBars").innerHTML = h.map((v, i) => `<div class="lp-bar" style="height:${v}%;background:${i === 0 || v >= h[i - 1] ? "var(--up)" : "var(--down)"}"></div>`).join(""); }
     function showSaveOverlay(ms = 300) { saveAll(); $("savingOverlay").classList.add("open"); setTimeout(() => $("savingOverlay").classList.remove("open"), ms); toast("Сохранено локально"); }
     window.addEventListener("beforeunload", () => saveAll());
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncBackgroundAlertSockets(); connectExchangeWS(); } });
 
     function playSound1s() {
       try {
@@ -1134,7 +1135,7 @@
           osc.type = "sine";
           osc.frequency.setValueAtTime(n.f, now + n.t);
           g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.exponentialRampToValueAtTime(0.22, now + n.t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.55, now + n.t + 0.015);
           g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
           osc.connect(g);
           g.connect(ctx.destination);
@@ -2446,17 +2447,24 @@
         const lastBar = ensureSeries(coin, state.tf).at(-1);
         const barLow = lastBar ? Math.min(lastBar.l, price) : price;
         const barHigh = lastBar ? Math.max(lastBar.h, price) : price;
-        const touchedFromBelow = prev <= oldPrice && barHigh >= a.price;
-        const touchedFromAbove = prev >= oldPrice && barLow <= a.price;
+        const eps = Math.max(a.price * 1e-6, 1e-8);
+        const touchedExact = Math.abs(price - a.price) <= eps || (barLow <= a.price && barHigh >= a.price);
+        const touchedFromBelow = (prev <= oldPrice + eps && barHigh >= a.price - eps) || (prev < a.price && price >= a.price - eps);
+        const touchedFromAbove = (prev >= oldPrice - eps && barLow <= a.price + eps) || (prev > a.price && price <= a.price + eps);
         const crossed =
-          (a.dir === "up" && (touchedFromBelow || (prev < a.price && price >= a.price))) ||
-          (a.dir === "down" && (touchedFromAbove || (prev > a.price && price <= a.price))) ||
-          (a.dir === "both" && (touchedFromBelow || touchedFromAbove || (barLow <= a.price && barHigh >= a.price)));
+          (a.dir === "up" && (touchedFromBelow || touchedExact)) ||
+          (a.dir === "down" && (touchedFromAbove || touchedExact)) ||
+          (a.dir === "both" && (touchedFromBelow || touchedFromAbove || touchedExact));
         a.lastPrice = price;
         if (crossed) {
           a.triggeredAt = getMskTimeStr();
           playSound1s();
-          toast(`Алерт ${coin.sym} @ ${fmtPrice(a.price)}`, () => openPairOnChart(a.key, a.price));
+          const tvMsg = `${coin.sym} цена пересекла отметку ${fmtPrice(a.price)}`;
+          toast(tvMsg, () => openPairOnChart(a.key, a.price));
+          if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+            const n = new Notification(coin.sym, { body: `Цена пересекла отметку ${fmtPrice(a.price)}` });
+            n.onclick = () => { window.focus(); openPairOnChart(a.key, a.price); n.close(); };
+          }
           if (a.remaining !== Infinity) { a.remaining -= 1; if (a.remaining <= 0) a.active = false; }
           saveAll(); renderAlerts(); alertMoved = true;
         }
@@ -2474,7 +2482,8 @@
       }
     }
 
-    let activeWs = null, wsPingTimer = null, wsReconnectTimer = null, reqSeq = 0;
+    let activeWs = null, wsPingTimer = null, wsReconnectTimer = null, wsWatchdogTimer = null, reqSeq = 0;
+    let lastWsTickAt = 0, wsRestSyncInFlight = false;
     const tfToBybit = { "1m": "1", "5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
     const tfToOkx = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" };
     const tfToBinance = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1d": "1d" };
@@ -2660,7 +2669,72 @@
       return promise;
     }
 
-    function clearWsTimers() { if (wsPingTimer) { clearInterval(wsPingTimer); wsPingTimer = null; } if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; } }
+    function clearWsTimers() { if (wsPingTimer) { clearInterval(wsPingTimer); wsPingTimer = null; } if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; } if (wsWatchdogTimer) { clearInterval(wsWatchdogTimer); wsWatchdogTimer = null; } }
+
+    
+    async function syncLatestBarsRest(coin, tf, seq) {
+      if (wsRestSyncInFlight || seq !== reqSeq || !coin) return;
+      wsRestSyncInFlight = true;
+      try {
+        const apiTf = getEffectiveTfForApi(tf);
+        const arr = ensureSeries(coin, tf);
+        let newBars = [];
+        if (coin.ex === "BINANCE") {
+          const iv = tfToBinance[apiTf] || "5m";
+          const baseUrl = coin.mkt === "SPOT" ? "https://api.binance.com/api/v3/klines" : "https://fapi.binance.com/fapi/v1/klines";
+          const res = await fetch(`${baseUrl}?symbol=${coin.sym}&interval=${iv}&limit=5`, { signal: AbortSignal.timeout(4000) });
+          const list = await res.json().catch(() => []);
+          if (Array.isArray(list)) newBars = list.map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+        } else if (coin.ex === "BYBIT") {
+          const cat = coin.mkt === "SPOT" ? "spot" : "linear", iv = tfToBybit[apiTf] || "5";
+          const res = await fetch(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${coin.sym}&interval=${iv}&limit=5`, { signal: AbortSignal.timeout(4000) });
+          const j = await res.json().catch(() => null);
+          const list = j?.result?.list || [];
+          newBars = list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+        } else if (coin.ex === "OKX") {
+          const bar = tfToOkx[apiTf] || "5m";
+          const res = await fetch(`https://www.okx.com/api/v5/market/candles?instId=${coin.sym}&bar=${bar}&limit=5`, { signal: AbortSignal.timeout(4000) });
+          const j = await res.json().catch(() => null);
+          const list = j?.data || [];
+          newBars = list.slice().reverse().map(r => ({ t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+        }
+        if (seq !== reqSeq) return;
+        let updated = false;
+        for (const b of newBars) {
+          if (mergeBar(arr, b)) updated = true;
+        }
+        if (newBars.length) {
+          const lp = newBars.at(-1).c;
+          if (Number.isFinite(lp) && lp > 0) {
+            coin.price = lp;
+            checkAlertsAndPositions(coin, lp);
+          }
+          if (updated) {
+            if (isMobile() && state.mobileTab === "chart") scheduleMt5Draw();
+            else if (state.mode === "grid") { gridCardEntries.forEach(e => e.dirty = true); scheduleGridDraw(); }
+            else scheduleMainDraw();
+          }
+        }
+      } catch {} finally {
+        wsRestSyncInFlight = false;
+      }
+    }
+
+    function startWsWatchdog(coin, tf, mySeq) {
+      if (wsWatchdogTimer) { clearInterval(wsWatchdogTimer); wsWatchdogTimer = null; }
+      lastWsTickAt = Date.now();
+      wsWatchdogTimer = setInterval(() => {
+        if (mySeq !== reqSeq) { clearInterval(wsWatchdogTimer); wsWatchdogTimer = null; return; }
+        if (coin.ex === "FXPRO") return;
+        const staleMs = Date.now() - lastWsTickAt;
+        // Каждые 2 секунды фоновое обновление свежими реальными барами от задержек
+        syncLatestBarsRest(coin, tf, mySeq);
+        // Если WS закрыт или завис без тиков > 4.5 сек — тихий авто-реконнект
+        if (!activeWs || activeWs.readyState !== WebSocket.OPEN || staleMs > 4500) {
+          connectExchangeWS();
+        }
+      }, 2000);
+    }
 
     async function connectExchangeWS() {
       const mySeq = ++reqSeq; clearWsTimers();
@@ -2668,6 +2742,8 @@
       activeHistoryControllers.clear();
       if (activeWs) { try { activeWs.close(); } catch {} activeWs = null; }
       const coin = state.active, tf = state.tf, apiTf = getEffectiveTfForApi(tf), exMode = coin.ex;
+      lastWsTickAt = Date.now();
+      startWsWatchdog(coin, tf, mySeq);
       $("feedLabel").textContent = `${exMode} LOAD`; $("feedDot").style.background = "#f59e0b";
       syncMode();
       loadRestHistory(coin, tf, () => {
@@ -2687,6 +2763,7 @@
           };
           ws.onmessage = (ev) => {
             if (mySeq !== reqSeq) return;
+            lastWsTickAt = Date.now();
             const msg = JSON.parse(ev.data || "{}"), k = msg?.k;
             if (k) {
               const arr = ensureSeries(coin, tf);
@@ -2724,6 +2801,7 @@
           };
           ws.onmessage = (ev) => {
             if (mySeq !== reqSeq) return;
+            lastWsTickAt = Date.now();
             const msg = JSON.parse(ev.data || "{}"), k = msg?.topic?.startsWith("kline.") ? msg?.data?.[0] : null;
             if (k) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+k.start / 1000), o: +k.open, h: +k.high, l: +k.low, c: +k.close, v: +k.volume }; if (mergeBar(arr, bar)) { coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") scheduleMt5Draw(); else if (state.mode === "chart") scheduleMainDraw(); } }
             const tk = msg?.topic?.startsWith("tickers.") ? msg?.data : null;
@@ -2749,6 +2827,7 @@
           };
           ws.onmessage = (ev) => {
             if (mySeq !== reqSeq || ev.data === "pong") return;
+            lastWsTickAt = Date.now();
             const msg = JSON.parse(ev.data || "{}"), r = msg?.data?.[0];
             if (msg?.arg?.channel?.startsWith("candle") && r) { const arr = ensureSeries(coin, tf), bar = { t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }; if (mergeBar(arr, bar)) { coin.price = bar.c; checkAlertsAndPositions(coin, bar.c); if (isMobile() && state.mobileTab === "chart") scheduleMt5Draw(); else if (state.mode === "chart") scheduleMainDraw(); } }
           };
@@ -2849,8 +2928,172 @@
       connectGridWsPoolDebounced(160);
     }
 
+    
+    /* ===== ФОНОВЫЙ МОНИТОРИНГ ВСЕХ ГРАФИКОВ И АЛЕРТОВ (ДАЖЕ КОГДА ГРАФИК ЗАКРЫТ) ===== */
+    let bgAlertWsMap = new Map();
+    let bgAlertPingTimer = null;
+    let bgRestFallbackTimer = null;
+    let bgRestBusy = false;
+
+    function getBackgroundTrackedCoins() {
+      const needed = new Map();
+      // 1) Все монеты с активными оповещениями
+      state.alerts.forEach(a => {
+        if (!a.active) return;
+        const coin = coins.find(c => keyOf(c) === a.key);
+        if (coin) needed.set(keyOf(coin), coin);
+      });
+      // 2) Все монеты с открытыми позициями
+      state.activePositions.forEach(p => {
+        const coin = coins.find(c => keyOf(c) === p.pair);
+        if (coin) needed.set(keyOf(coin), coin);
+      });
+      // 3) Все монеты, добавленные в скринер (сетку)
+      state.gridSlots.forEach(k => {
+        const coin = coins.find(c => keyOf(c) === k);
+        if (coin) needed.set(keyOf(coin), coin);
+      });
+      // 4) Активная монета
+      if (state.active) needed.set(keyOf(state.active), state.active);
+      return needed;
+    }
+
+    function applyBgPriceTick(coin, price, bar = null) {
+      if (!coin || !Number.isFinite(price) || price <= 0) return;
+      coin.price = price;
+      const tf = state.tf;
+      const arr = ensureSeries(coin, tf);
+      if (bar) {
+        mergeBar(arr, bar);
+      } else if (arr.length) {
+        const last = arr[arr.length - 1];
+        last.c = price;
+        if (price > last.h) last.h = price;
+        if (price < last.l) last.l = price;
+      }
+      // Проверка алертов и позиций в реальном времени даже если график не открыт
+      checkAlertsAndPositions(coin, price);
+      // Если открыт этот график — плавно перерисовываем без лагов
+      if (state.mode === "grid") {
+        const ce = gridCardEntries.find(e => keyOf(e.coin) === keyOf(coin));
+        if (ce) { ce.dirty = true; scheduleGridDrawThrottled(); }
+      } else if (keyOf(coin) === keyOf(state.active)) {
+        if (isMobile() && state.mobileTab === "chart") scheduleMt5Draw();
+        else scheduleMainDraw();
+      }
+    }
+
+    function syncBackgroundAlertSockets() {
+      const needed = getBackgroundTrackedCoins();
+      // Закрываем сокеты только для монет, которые больше не в алертах/позициях/скринере
+      for (const [k, ws] of bgAlertWsMap.entries()) {
+        if (!needed.has(k)) {
+          try { ws.onclose = null; ws.close(); } catch {}
+          bgAlertWsMap.delete(k);
+        }
+      }
+      // Открываем живые WebSocket-потоки для всех нужных монет
+      for (const [k, coin] of needed.entries()) {
+        if (bgAlertWsMap.has(k)) continue;
+        if (coin.ex === "FXPRO") continue;
+        try {
+          let ws = null;
+          if (coin.ex === "BINANCE") {
+            const iv = tfToBinance[getEffectiveTfForApi(state.tf)] || "5m";
+            const wsBase = coin.mkt === "SPOT" ? "wss://stream.binance.com:9443/ws" : "wss://fstream.binance.com/ws";
+            ws = new WebSocket(`${wsBase}/${coin.sym.toLowerCase()}@kline_${iv}`);
+            ws.onmessage = (ev) => {
+              const msg = JSON.parse(ev.data || "{}"), kr = msg?.k;
+              if (kr) {
+                const bar = { t: Math.floor(+kr.t / 1000), o: +kr.o, h: +kr.h, l: +kr.l, c: +kr.c, v: +kr.v };
+                applyBgPriceTick(coin, bar.c, bar);
+              }
+            };
+          } else if (coin.ex === "BYBIT") {
+            const cat = coin.mkt === "SPOT" ? "spot" : "linear";
+            const iv = tfToBybit[getEffectiveTfForApi(state.tf)] || "5";
+            ws = new WebSocket(`wss://stream.bybit.com/v5/public/${cat}`);
+            ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [`kline.${iv}.${coin.sym}`, `tickers.${coin.sym}`] })); };
+            ws.onmessage = (ev) => {
+              const msg = JSON.parse(ev.data || "{}");
+              if (msg?.topic?.startsWith("kline.")) {
+                const kr = msg?.data?.[0];
+                if (kr) {
+                  const bar = { t: Math.floor(+kr.start / 1000), o: +kr.open, h: +kr.high, l: +kr.low, c: +kr.close, v: +kr.volume };
+                  applyBgPriceTick(coin, bar.c, bar);
+                }
+              } else if (msg?.topic?.startsWith("tickers.")) {
+                const lp = msg?.data?.lastPrice != null ? +msg.data.lastPrice : NaN;
+                if (Number.isFinite(lp) && lp > 0) applyBgPriceTick(coin, lp);
+              }
+            };
+          } else if (coin.ex === "OKX") {
+            const ch = `candle${tfToOkx[getEffectiveTfForApi(state.tf)] || "5m"}`;
+            ws = new WebSocket("wss://ws.okx.com:8443/ws/v5/public");
+            ws.onopen = () => { ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: ch, instId: coin.sym }, { channel: "tickers", instId: coin.sym }] })); };
+            ws.onmessage = (ev) => {
+              if (ev.data === "pong") return;
+              const msg = JSON.parse(ev.data || "{}");
+              const r = msg?.data?.[0];
+              if (msg?.arg?.channel?.startsWith("candle") && r) {
+                const bar = { t: Math.floor(+r[0] / 1000), o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] };
+                applyBgPriceTick(coin, bar.c, bar);
+              } else if (msg?.arg?.channel === "tickers" && r?.last != null) {
+                const lp = +r.last;
+                if (Number.isFinite(lp) && lp > 0) applyBgPriceTick(coin, lp);
+              }
+            };
+          }
+          if (ws) {
+            ws.onclose = () => { bgAlertWsMap.delete(k); setTimeout(syncBackgroundAlertSockets, 2500); };
+            ws.onerror = () => { try { ws.close(); } catch {} };
+            bgAlertWsMap.set(k, ws);
+          }
+        } catch {}
+      }
+      if (!bgAlertPingTimer) {
+        bgAlertPingTimer = setInterval(() => {
+          for (const ws of bgAlertWsMap.values()) {
+            if (!ws || ws.readyState !== WebSocket.OPEN) continue;
+            try { ws.send(ws.url.includes("okx.com") ? "ping" : JSON.stringify({ op: "ping" })); } catch {}
+          }
+        }, 18000);
+      }
+      if (!bgRestFallbackTimer) {
+        // Фоновый REST-пульс каждые 3 сек для всех отслеживаемых монет (если вкладка свёрнута или WS моргнул)
+        bgRestFallbackTimer = setInterval(async () => {
+          if (bgRestBusy) return;
+          bgRestBusy = true;
+          try {
+            const list = Array.from(getBackgroundTrackedCoins().values()).slice(0, 12);
+            await Promise.all(list.map(async (coin) => {
+              if (coin.ex === "FXPRO") return;
+              try {
+                if (coin.ex === "BINANCE") {
+                  const baseUrl = coin.mkt === "SPOT" ? "https://api.binance.com/api/v3/ticker/price" : "https://fapi.binance.com/fapi/v1/ticker/price";
+                  const j = await (await fetch(`${baseUrl}?symbol=${coin.sym}`, { signal: AbortSignal.timeout(3000) })).json();
+                  const p = +j?.price;
+                  if (Number.isFinite(p) && p > 0) applyBgPriceTick(coin, p);
+                } else if (coin.ex === "BYBIT") {
+                  const cat = coin.mkt === "SPOT" ? "spot" : "linear";
+                  const j = await (await fetch(`https://api.bybit.com/v5/market/tickers?category=${cat}&symbol=${coin.sym}`, { signal: AbortSignal.timeout(3000) })).json();
+                  const p = +j?.result?.list?.[0]?.lastPrice;
+                  if (Number.isFinite(p) && p > 0) applyBgPriceTick(coin, p);
+                } else if (coin.ex === "OKX") {
+                  const j = await (await fetch(`https://www.okx.com/api/v5/market/ticker?instId=${coin.sym}`, { signal: AbortSignal.timeout(3000) })).json();
+                  const p = +j?.data?.[0]?.last;
+                  if (Number.isFinite(p) && p > 0) applyBgPriceTick(coin, p);
+                }
+              } catch {}
+            }));
+          } finally { bgRestBusy = false; }
+        }, 3000);
+      }
+    }
+
     function renderAlerts() {
       const active = state.alerts.filter(a => a.active); $("alertCount").textContent = String(active.length);
+      if (typeof syncBackgroundAlertSockets === "function") syncBackgroundAlertSockets();
       $("alertsList").innerHTML = state.alerts.map(a => `<div class="alert-row ${a.active ? "" : "triggered"}"><div><strong class="mono">${a.key}</strong> · ${a.follow ? "↻ " : ""}${fmtPrice(a.price)} · <span class="mono">${a.remaining === Infinity ? "∞" : a.remaining}</span>${a.triggeredAt ? ` · <span class="mono">${a.triggeredAt}</span>` : ""}</div><div style="display:flex;gap:6px"><button data-ajump="${a.id}" style="height:24px">График</button><button data-adel="${a.id}" class="danger" style="height:24px">✕</button></div></div>`).join("") || `<div style="color:var(--muted)">Нет оповещений</div>`;
       document.querySelectorAll("[data-ajump]").forEach(b => b.onclick = () => { const a = state.alerts.find(x => x.id === b.dataset.ajump); if (a) { $("alertsModal").classList.remove("open"); openPairOnChart(a.key, a.price); } });
       document.querySelectorAll("[data-adel]").forEach(b => b.onclick = () => { state.alerts = state.alerts.filter(x => x.id !== b.dataset.adel); saveAll(); renderAlerts(); syncMode(); });
@@ -3199,6 +3442,7 @@
       $("acCancel").onclick = () => { $("alertConfig").classList.remove("open"); drawMainChart(); };
       $("acCreate").onclick = () => {
         const p = Number($("acPrice").value); if (!p) return;
+        if (typeof Notification !== "undefined" && Notification.permission === "default") { Notification.requestPermission().catch(() => {}); }
         const rep = $("acRepeat").value, follow = $("acFollow").checked, trailPct = Math.max(0.05, Number($("acTrailPct").value || 0.5));
         const lastBarPrice = ensureSeries(state.active, state.tf).at(-1)?.c ?? state.active.price ?? p;
         state.alerts.unshift({ id: String(Date.now()), key: keyOf(state.active), price: p, lastPrice: lastBarPrice, dir: $("acDir").value, remaining: rep === "inf" ? Infinity : Number(rep), follow, trailPct, active: true });
@@ -3248,6 +3492,7 @@
       $("gridCols").value = String(state.grid.cols); $("gridRows").value = String(state.grid.rows);
       syncTvControls(); syncCoinSelect(); renderTfFavBar(); renderTfPicker(); renderAlerts(); renderTrades(); bindAllEvents();
       if (state.skipLanding || isMobile()) { $("landingPage").classList.remove("open"); syncMode(); connectExchangeWS(); }
+      syncBackgroundAlertSockets();
       fetchAllExchangeCoins(false);
     })();
   </script>
